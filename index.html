@@ -295,7 +295,7 @@ details.ex .sol.caderno{border-top:0;margin-top:6px}
 
 /* ---------- modo apresentação (TV / projetor) ---------- */
 .abtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-left:8px;flex:none}.abtn:hover{border-color:var(--blue)}.abtn svg{width:18px;height:18px}
-@media(max-width:700px){.abtn span{display:none}.abtn{padding:0 9px}}
+@media(max-width:1450px){.abtn span{display:none}.abtn{padding:0 9px}}@media(min-width:701px){.top{flex-wrap:nowrap}}.abtn{margin-left:0}
 body.apres header,body.apres .side,body.apres .toc,body.apres nav.bot,body.apres .scrim{display:none!important}
 body.apres .shell{display:block;max-width:none}
 body.apres main{zoom:var(--z,1.4);max-width:min(1240px,calc(100vw / var(--z,1.4)));padding:28px 28px 90px}
@@ -303,6 +303,7 @@ body.apres .fig{min-height:calc(66vh / var(--z,1.4))}body.apres .sim.tall .fig{m
 .abar{position:fixed;top:12px;right:12px;z-index:90;display:none;gap:6px;padding:6px;border-radius:14px;background:rgba(8,18,30,.92);border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.45);transition:opacity .4s}
 body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:none}body.apres.ocioso{cursor:none}
 .abar button{min-width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;padding:0 10px}.abar button:hover{border-color:var(--blue);color:var(--blue)}.abar .zv{display:grid;place-items:center;min-width:52px;color:var(--mute);font-size:14px;font-weight:700}
+.abtn.ig{text-decoration:none;color:#fff;border:0;background:linear-gradient(45deg,#f9a03f,#e1306c 50%,#8a3ab9)}.abtn.ig:hover{filter:brightness(1.1)}
 @media print{.abar,.abtn{display:none!important}}
 </style>
 </head>
@@ -312,7 +313,7 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 <a class="brand" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>Física com Prof. Renildo</a>
 <nav class="main" aria-label="Seções"><a href="#aulas">Sumário</a><a href="#simuladores">Laboratório</a><a href="#listas">Exercícios</a><a href="#linha-do-tempo">Linha do tempo</a></nav>
 <button type="button" class="sbtn" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
-<button type="button" class="abtn" data-apres title="Modo apresentação (TV ou projetor)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Apresentar</span></button>
+<a class="abtn ig" href="https://www.instagram.com/renildo.msoares/" target="_blank" rel="noopener" title="Instagram do Prof. Renildo (@renildo.msoares)" aria-label="Instagram do Prof. Renildo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><button type="button" class="abtn" data-apres title="Modo apresentação (TV ou projetor)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Apresentar</span></button>
 </div></header>
 <div class="abar" role="toolbar" aria-label="Modo apresentação"><button type="button" data-ap="prev" title="Capítulo anterior (←)">◀</button><button type="button" data-ap="next" title="Próximo capítulo (→)">▶</button><button type="button" data-ap="menos" title="Diminuir (−)">A−</button><span class="zv"></span><button type="button" data-ap="mais" title="Aumentar (+)">A+</button><button type="button" data-ap="full" title="Tela cheia (F)">⛶</button><button type="button" data-ap="sair" title="Sair (Esc)">✕ Sair</button></div>
 <div class="shell"><aside id="side" class="side" aria-label="Sumário do livro"></aside><main id="app"></main><nav id="toc" class="toc" aria-label="Neste capítulo"></nav></div>
