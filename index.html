@@ -308,6 +308,8 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 .redes{display:flex;flex-wrap:wrap;gap:8px}.rede{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:#fff}.rede svg{width:18px;height:18px}.rede.ig{background:linear-gradient(45deg,#f9a03f,#e1306c 50%,#8a3ab9)}
 @media(max-width:560px){.autor{grid-template-columns:1fr;text-align:center}.avatar{margin:auto}.redes{justify-content:center}}
 .card.vol{text-decoration:none;color:inherit;border-color:var(--blue);background:linear-gradient(135deg,rgba(63,208,232,.14),var(--panel))}.card.vol:hover{transform:translateY(-2px)}.vol .vgo{display:inline-block;margin-top:6px;color:var(--blue);font-weight:700}
+.vis{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.vis span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:4px}.vis button{font-size:14px;padding:6px 12px;min-height:38px}.vis button[aria-pressed=true],.tools button[aria-pressed=true]{background:rgba(63,208,232,.18);border-color:var(--blue);color:var(--blue)}.vis button[aria-pressed=true]::before{content:'✓ '}.tools.acts button{font-size:15px}
+.phet{margin-top:16px;padding:14px 16px;border:1px dashed var(--line);border-radius:14px}.phet b{color:var(--sun)}.phet p{margin:4px 0 10px;color:var(--mute);font-size:14px}.phet div{display:flex;flex-wrap:wrap;gap:8px}.phet a{padding:8px 14px;border-radius:999px;background:var(--panel2);color:var(--blue);text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line)}.phet a:hover{border-color:var(--blue)}
 @media print{.abar,.abtn{display:none!important}}
 </style>
 </head>
@@ -342,13 +344,14 @@ function readColors(){for(const k of['bg','ink','blue','coral','mute','soft','ok
 const byId=id=>T.find(t=>t.id===id);
 
 /* ---------- utilidades de desenho ---------- */
-function arrow(c,x1,y1,x2,y2,col,w=3,lab){const L=Math.hypot(x2-x1,y2-y1);if(L<2)return;const a=Math.atan2(y2-y1,x2-x1),h=Math.min(12,L*.45);
+let VIEW={vec:1,val:1};
+function arrow(c,x1,y1,x2,y2,col,w=3,lab){if(!VIEW.vec)return;const L=Math.hypot(x2-x1,y2-y1);if(L<2)return;const a=Math.atan2(y2-y1,x2-x1),h=Math.min(12,L*.45);
  c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2-h*.7*Math.cos(a),y2-h*.7*Math.sin(a));c.stroke();
  c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-.42),y2-h*Math.sin(a-.42));c.lineTo(x2-h*Math.cos(a+.42),y2-h*Math.sin(a+.42));c.closePath();c.fill();
  if(lab){c.font='bold 14px Atkinson Hyperlegible,sans-serif';c.fillText(lab,x2+6*Math.cos(a)+(Math.cos(a)<-.3?-c.measureText(lab).width:0),y2+6*Math.sin(a)+5)}}
 function cvZ(cv,r){const w=cv.offsetWidth;return w>1&&r.width>1?Math.max(.5,Math.min(4,r.width/w)):1}
 function txt(c,s,x,y,col,size=14,bold=true,align='left'){c.fillStyle=col;c.font=(bold?'bold ':'')+size+'px Atkinson Hyperlegible,sans-serif';c.textAlign=align;c.fillText(s,x,y);c.textAlign='left'}
-function hud(c,x,y,L){c.save();let w=0;L.forEach(l=>{c.font='bold '+(l[2]||13)+'px Atkinson Hyperlegible,sans-serif';w=Math.max(w,c.measureText(l[0]).width)});const h=L.reduce((a,l)=>a+(l[2]||13)+7,0)+10;
+function hud(c,x,y,L){if(!VIEW.val)return;c.save();let w=0;L.forEach(l=>{c.font='bold '+(l[2]||13)+'px Atkinson Hyperlegible,sans-serif';w=Math.max(w,c.measureText(l[0]).width)});const h=L.reduce((a,l)=>a+(l[2]||13)+7,0)+10;
  c.fillStyle='rgba(5,12,22,.9)';c.strokeStyle='rgba(63,208,232,.35)';c.lineWidth=1;c.beginPath();c.roundRect(x,y,w+20,h,8);c.fill();c.stroke();let yy=y+6;L.forEach(l=>{yy+=(l[2]||13)+4;txt(c,l[0],x+10,yy,l[1],l[2]||13);yy+=3});c.restore()}
 function dot(c,x,y,r,col){if(r>=6){const sb=c.shadowBlur;c.shadowBlur=0;blob(c,[[x,y,r]],col,Math.max(1.5,r*.16));c.shadowBlur=sb;return}c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
 function line(c,x1,y1,x2,y2,col,w=2,dash){c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
@@ -502,7 +505,7 @@ muv:{nome:'Carro em MUV e o gráfico v × t',tema:'muv',
   txt(c,'área = ΔS',G.X(tt/2)-30,G.Y(V(tt/2)/2)+4,C.coral,13)},
  res:s=>{const tm=10,tin=s.a?-s.v0/s.a:-1;return[[fmt(s.v0+s.a*tm)+' m/s','velocidade em 10 s'],[fmt(s.v0*tm+s.a*50)+' m','ΔS em 10 s'],[tin>0&&tin<tm?fmt(tin)+' s':'—','inversão de sentido (v = 0)']]},
  nota:'A inclinação da reta v × t é a aceleração. A área colorida é o deslocamento. Com v e a de sinais opostos o movimento é retardado.'},
-queda:{nome:'Queda livre e lançamento vertical',tema:'queda',
+queda:{nome:'Queda livre e lançamento vertical',ppm(W,H,s){const Hm=s.h0+s.v0**2/20;return(H-34-40)/Math.max(Hm*1.12+2,10)},org(W,H){return[W*.2,H-34]},tema:'queda',
  ctr:[['h0','Altura inicial',0,100,5,40,'m'],['v0','Velocidade inicial para cima',0,40,1,10,'m/s']],
  draw(c,W,H,s){const Hm=s.h0+s.v0**2/20,tf=(s.v0+Math.sqrt(s.v0**2+2*g*s.h0))/g,cyc=tf+1.2,t=s.t%cyc,tt=Math.min(t,tf),h=s.h0+s.v0*tt-g*tt*tt/2;
   const top=40,y0=H-34,k=(y0-top)/Math.max(Hm*1.12+2,10),Y=m=>y0-m*k,bw=Math.min(150,W*.26),bxl=W*.2,bx=bxl+bw+18;
@@ -515,21 +518,55 @@ queda:{nome:'Queda livre e lançamento vertical',tema:'queda',
   hud(c,10,10,[['t = '+fmt(tt)+' s','#fff',14],['h = '+fmt(Math.max(0,h))+' m','#ffc94a',14]])},
  res:s=>{const tf=(s.v0+Math.sqrt(s.v0**2+2*g*s.h0))/g;return[[fmt(s.v0/g)+' s','tempo de subida'],[fmt(tf)+' s','tempo até o chão'],[fmt(Math.sqrt(s.v0**2+2*g*s.h0))+' m/s','velocidade ao tocar o chão']]},
  nota:'Com velocidade inicial 0 temos queda livre. Os pontinhos marcam a posição em intervalos de tempo iguais: veja como se aproximam no topo.'},
-obliquo:{nome:'Lançamento oblíquo',tema:'lancamentos',
- ctr:[['v0','Velocidade inicial',5,30,1,20,'m/s'],['ang','Ângulo de lançamento',0,85,5,45,'°']],
- draw(c,W,H,s){const a=s.ang*D2R,v0=s.v0,Tv=2*v0*Math.sin(a)/g||0,A=v0*v0*Math.sin(2*a)/g,Hm=(v0*Math.sin(a))**2/(2*g);
-  const pad=46,maxR=900/g,maxH=900/(2*g),k=Math.min((W-pad-20)/maxR,(H-pad-56)/maxH),X=x=>pad+x*k,Y=y=>H-pad-y*k;
-  scene(c,W,Y(0),{ground:'#3f9a46'});c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;for(let m=0;m<=maxR;m+=10){if(X(m)>W-24)break;c.beginPath();c.moveTo(X(m),Y(0)+2);c.lineTo(X(m),Y(0)+10);c.stroke();txt(c,m+' m',X(m),Y(0)+26,'#eaffea',12,false,'center')}
-  const comp=(90-s.ang)*D2R;if(s.ang>0&&s.ang!==45){c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1.5;c.setLineDash([3,6]);c.beginPath();const T2=2*v0*Math.sin(comp)/g;for(let i=0;i<=60;i++){const t=T2*i/60;const x=v0*Math.cos(comp)*t,y=v0*Math.sin(comp)*t-g*t*t/2;i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))}c.stroke();c.setLineDash([])}
-  c.strokeStyle='#ffffff';c.lineWidth=2.5;c.setLineDash([7,6]);c.beginPath();for(let i=0;i<=80;i++){const t=Tv*i/80,x=v0*Math.cos(a)*t,y=v0*Math.sin(a)*t-g*t*t/2;i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))}c.stroke();c.setLineDash([]);
-  const gx=X(A);if(A>3&&gx<W-10){c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(gx,Y(0));c.lineTo(gx,Y(0)-34);c.lineTo(gx+22,Y(0)-34);c.lineTo(gx+22,Y(0));c.stroke()}
-  const cyc=Tv+1,t=Tv?Math.min(s.t%cyc,Tv):0,bx=v0*Math.cos(a)*t,by=Math.max(0,v0*Math.sin(a)*t-g*t*t/2);
-  person(c,X(0)-16,Y(0),82,{pose:t<0.25?'kick':'stand',shirt:'#ffd400',pants:'#1747d1',dir:1});
-  arrow(c,X(0)+4,Y(0)-6,X(0)+4+44*Math.cos(a),Y(0)-6-44*Math.sin(a),'#ff7a45',3);
-  soccer(c,X(bx),Y(by)-8,8,t*6);arrow(c,X(bx),Y(by)-8,X(bx)+v0*Math.cos(a)*2.2,Y(by)-8,'#1747d1',2.5,'vₓ');arrow(c,X(bx),Y(by)-8,X(bx),Y(by)-8-(v0*Math.sin(a)-g*t)*2.2,'#c0392b',2.5,'vᵧ');
-  hud(c,10,10,[['vₓ constante (MU) · vᵧ muda (MUV)','#fff',13],['alcance A = '+fmt(A)+' m','#ffc94a',14],...(s.ang>0&&s.ang!==45?[['pontilhado claro: '+(90-s.ang)+'° (mesmo alcance)','#dfefff',12]]:[])])},
- res:s=>{const a=s.ang*D2R;return[[fmt(s.v0**2*Math.sin(2*a)/g)+' m','alcance'],[fmt((s.v0*Math.sin(a))**2/20)+' m','altura máxima'],[fmt(2*s.v0*Math.sin(a)/g)+' s','tempo de voo']]},
- nota:'Teste 45°: é o maior alcance. Depois compare 30° com 60°. No topo, vy = 0 e só resta vx.'},
+obliquo:{nome:'Lançamento oblíquo',live:true,sub:'Arraste a ponta da seta laranja para mirar e toque em Chutar!',tema:'lancamentos',
+ ctr:[['v0','Velocidade inicial',5,30,1,20,'m/s'],['ang','Ângulo de lançamento',0,85,1,45,'°'],['pl','Onde vamos chutar?',['🌎 Terra','🌕 Lua','🪐 Júpiter'],0]],
+ G:[10,1.6,25],GN:['Terra','Lua','Júpiter'],
+ btns:[['⚽ Chutar!',s=>SIMS.obliquo.kick(s)],['🎯 Novo alvo',s=>{SIMS.obliquo.novo(s)}],['Apagar rastros',s=>{s.hist=[]}]],
+ reset(s){s.hist=[];s.hits=0;s.tries=0;s.alvoPl=-1},
+ init(s){s.hist=s.hist||[];s.hits=s.hits||0;s.tries=s.tries||0;if(s.alvoPl!==s.pl){s.alvoPl=s.pl;s.hist=[];SIMS.obliquo.novo(s)}s.sh=null;s.lastEnd=0},
+ geo(W,H,s){const G=SIMS.obliquo.G[s.pl],pad=46,maxR=900/G,maxH=900/(2*G),k=Math.min((W-pad-20)/maxR,(H-pad-60)/maxH);return{G,k,maxR,X:x=>pad+x*k,Y:y=>H-pad-y*k}},
+ ppm(W,H,s){return SIMS.obliquo.geo(W,H,s).k},org(W,H,s){const q=SIMS.obliquo.geo(W,H,s);return[q.X(0),q.Y(0)]},
+ tol(s){return Math.max(1.2,900/SIMS.obliquo.G[s.pl]*.022)},
+ novo(s){const maxR=900/SIMS.obliquo.G[s.pl];let a;do{a=Math.round(maxR*(.22+Math.random()*.68))}while(s.alvo!=null&&Math.abs(a-s.alvo)<maxR*.08);s.alvo=a},
+ kick(s){if(s.sh&&!s.sh.done)return;s.sh={t0:s.t,v0:s.v0,ang:s.ang,G:SIMS.obliquo.G[s.pl]};s.tries++},
+ pointer(type,x,y,s,W,H){const q=SIMS.obliquo.geo(W,H,s),ox=q.X(0)+4,oy=q.Y(0)-6,L=s.v0*3,a=s.ang*D2R,tx=ox+L*Math.cos(a),ty=oy-L*Math.sin(a);
+  if(type==='down'){if(Math.hypot(x-tx,y-ty)<28){s.aim=1;return true}if(x<q.X(0)+14&&x>q.X(0)-40&&y>q.Y(0)-100&&y<q.Y(0)+4){SIMS.obliquo.kick(s);return true}return false}
+  if(type==='move'&&s.aim){const dx=x-ox,dy=oy-y;s.ang=Math.round(Math.max(0,Math.min(85,Math.atan2(dy,dx)/D2R)));s.v0=Math.round(Math.max(5,Math.min(30,Math.hypot(dx,dy)/3)));return true}
+  if(type==='up')s.aim=0},
+ draw(c,W,H,s){const S=SIMS.obliquo,q=S.geo(W,H,s),{G,k,X,Y,maxR}=q,gy=Y(0),tol=S.tol(s);
+  if(s.auto&&!s.sh&&s.t-(s.lastEnd||0)>1.2)S.kick(s);
+  if(s.pl===1){space(c,W,gy);blob(c,[[W*.8,gy*.28,22]],'#3f8cff',2,{line:'#0a0f1e'});c.save();c.beginPath();c.arc(W*.8,gy*.28,22,0,7);c.clip();c.fillStyle='#4cc46a';c.beginPath();c.ellipse(W*.8-7,gy*.28-5,10,7,.4,0,7);c.ellipse(W*.8+9,gy*.28+9,7,5,0,0,7);c.fill();c.restore();
+   c.fillStyle='#b9bfc8';c.fillRect(0,gy,W,H-gy);c.fillStyle='#9aa1ab';for(let i=0;i<9;i++){c.beginPath();c.ellipse((i*137)%W+20,gy+14+(i*7)%22,18+(i%3)*8,5,0,0,7);c.fill();ink(c,1.5)}c.beginPath();c.moveTo(0,gy);c.lineTo(W,gy);ink(c,2.5)}
+  else if(s.pl===2){const sk=c.createLinearGradient(0,0,0,gy);sk.addColorStop(0,'#c4682f');sk.addColorStop(1,'#ffd3a0');c.fillStyle=sk;c.fillRect(0,0,W,gy);c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=10;for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,gy*(.12+i*.14));c.bezierCurveTo(W*.3,gy*(.08+i*.14),W*.6,gy*(.18+i*.14),W,gy*(.1+i*.14));c.stroke()}
+   c.fillStyle='#d9955a';c.fillRect(0,gy,W,H-gy);c.fillStyle='#c27e45';for(let i=0;i<14;i++)c.fillRect((i*97)%W,gy+10+(i*13)%30,22,4);c.beginPath();c.moveTo(0,gy);c.lineTo(W,gy);ink(c,2.5)}
+  else scene(c,W,gy,{ground:'#3f9a46'});
+  const lc=s.pl===1?'#2b3140':'#eaffea';c.strokeStyle=s.pl===1?'rgba(30,35,50,.6)':'rgba(255,255,255,.55)';c.lineWidth=2;const stp=[5,10,20,25,50,100].find(v=>v*k>=48)||100;for(let m=0;m<=maxR;m+=stp){if(X(m)>W-24)break;c.beginPath();c.moveTo(X(m),gy+2);c.lineTo(X(m),gy+10);c.stroke();txt(c,m+' m',X(m),gy+26,lc,12,false,'center')}
+  // alvo
+  const ax=X(s.alvo),aw=Math.max(14,tol*k);[[1,'#ff4d4d'],[.66,'#ffffff'],[.33,'#ff4d4d']].forEach(([f,col])=>{c.beginPath();c.ellipse(ax,gy+3,aw*f,Math.max(4,aw*f*.28),0,0,7);c.fillStyle=col;c.fill();ink(c,1.8)});
+  c.beginPath();c.rect(ax-1.5,gy-46,3,46);c.fillStyle='#8a5a34';c.fill();ink(c,1.5);c.beginPath();c.moveTo(ax+1.5,gy-46);c.lineTo(ax+26,gy-39);c.lineTo(ax+1.5,gy-32);c.closePath();c.fillStyle='#ffd23f';c.fill();ink(c,1.6);txt(c,s.alvo+' m',ax+4,gy-52,s.pl===1?'#fff':INK,12,true,'center');
+  // rastros de chutes anteriores
+  s.hist.forEach((h,i)=>{const a=h.ang*D2R,T=2*h.v0*Math.sin(a)/h.G;c.strokeStyle='rgba(255,255,255,'+(.45+.1*i)+')';c.lineWidth=2.5;c.setLineDash([5,6]);c.beginPath();for(let j=0;j<=50;j++){const t=T*j/50,x=h.v0*Math.cos(a)*t,y=h.v0*Math.sin(a)*t-h.G*t*t/2;j?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))}c.stroke();c.setLineDash([])});
+  // chute em andamento
+  let bx=0,by=0,vx=0,vy=0,tt=0,fly=false;const sh=s.sh;
+  if(sh){const a=sh.ang*D2R,T=2*sh.v0*Math.sin(a)/sh.G;tt=Math.min(s.t-sh.t0,T);fly=!sh.done;bx=sh.v0*Math.cos(a)*tt;by=Math.max(0,sh.v0*Math.sin(a)*tt-sh.G*tt*tt/2);vx=sh.v0*Math.cos(a);vy=sh.v0*Math.sin(a)-sh.G*tt;
+   c.strokeStyle='#ffffff';c.lineWidth=3;c.beginPath();for(let j=0;j<=60;j++){const t=tt*j/60,x=sh.v0*Math.cos(a)*t,y=sh.v0*Math.sin(a)*t-sh.G*t*t/2;j?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))}c.stroke();
+   const dtm=T/10;for(let t=dtm;t<tt;t+=dtm){const x=sh.v0*Math.cos(a)*t,y=sh.v0*Math.sin(a)*t-sh.G*t*t/2;c.beginPath();c.arc(X(x),Y(y),3.5,0,7);c.fillStyle='#ffd23f';c.fill();ink(c,1.2)}
+   if(!sh.done&&s.t-sh.t0>=T){sh.done=1;sh.A=sh.v0*sh.v0*Math.sin(2*a)/sh.G;sh.hit=Math.abs(sh.A-s.alvo)<=tol;if(sh.hit)s.hits++;sh.tEnd=s.t;s.hist.push({v0:sh.v0,ang:sh.ang,G:sh.G});if(s.hist.length>5)s.hist.shift()}
+   if(sh.done&&s.t-sh.tEnd>1.6){s.lastEnd=s.t;s.sh=null}}
+  // menino e mira
+  const kicking=sh&&s.t-sh.t0<.25;person(c,X(0)-16,gy,82,{pose:kicking?'kick':'stand',shirt:'#ffd400',pants:'#1747d1',dir:1,helmet:s.pl===1});
+  const ox=X(0)+4,oy=gy-6,L=s.v0*3,a0=s.ang*D2R,tx=ox+L*Math.cos(a0),ty=oy-L*Math.sin(a0);
+  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.5;c.beginPath();c.arc(ox,oy,26,-a0,0);c.stroke();txt(c,s.ang+'°',ox+30,oy-8,s.pl===1?'#fff':INK,12,true);
+  c.beginPath();c.moveTo(ox,oy);c.lineTo(tx,ty);ink(c,7);c.strokeStyle='#ff7a45';c.lineWidth=4;c.stroke();
+  c.beginPath();c.arc(tx,ty,s.aim?12:10,0,7);c.fillStyle=s.aim?'#ffd23f':'#ff7a45';c.fill();ink(c,2.4);c.fillStyle='#fff';c.beginPath();c.arc(tx-3,ty-3,2.5,0,7);c.fill();
+  txt(c,s.v0+' m/s',tx+14,ty-10,s.pl===1?'#fff':INK,12,true);
+  // bola
+  if(sh){soccer(c,X(bx),Y(by)-8,8,tt*6);if(fly){arrow(c,X(bx),Y(by)-8,X(bx)+vx*2.2,Y(by)-8,'#1747d1',2.5,'vₓ');arrow(c,X(bx),Y(by)-8,X(bx),Y(by)-8-vy*2.2,'#c0392b',2.5,'vᵧ')}}else soccer(c,X(0)+12,gy-8,8,0);
+  if(sh&&sh.done){const msg=sh.hit?'🎯 Acertou o alvo!':(sh.A<s.alvo?'Faltou ':'Passou ')+fmt(Math.abs(sh.A-s.alvo))+' m';const bounce=sh.hit?Math.abs(Math.sin((s.t-sh.tEnd)*8))*6:0;c.font='bold 22px Atkinson Hyperlegible,sans-serif';const w=c.measureText(msg).width+28;c.beginPath();c.roundRect(W/2-w/2,H*.38-28-bounce,w,40,12);c.fillStyle=sh.hit?'#4be3a0':'#fffaf0';c.fill();ink(c,2.5);txt(c,msg,W/2,H*.38-1-bounce,INK,22,true,'center')}
+  hud(c,10,10,[['g = '+fmt(G,1).replace(',0','')+' m/s² ('+S.GN[s.pl]+')','#fff',13],['alcance previsto: '+fmt(s.v0*s.v0*Math.sin(2*a0)/G)+' m','#ffc94a',14],['acertos: '+s.hits+' de '+s.tries+' chutes','#4be3a0',13]])},
+ res:s=>{const a=s.ang*D2R,G=SIMS.obliquo.G[s.pl];return[[fmt(s.v0**2*Math.sin(2*a)/G)+' m','alcance'],[fmt((s.v0*Math.sin(a))**2/(2*G))+' m','altura máxima'],[fmt(2*s.v0*Math.sin(a)/G)+' s','tempo de voo'],[s.hits+' / '+s.tries,'acertos no alvo']]},
+ nota:'Mire arrastando a ponta da seta (ângulo e força) ou use os controles. Teste 45°: é o maior alcance. Compare 30° com 60°. Depois chute na Lua e em Júpiter com o mesmo pé!'},
+
 vetores:{nome:'Soma de dois vetores',tema:'vetores',
  ctr:[['a','Módulo de a',1,10,1,4,''],['b','Módulo de b',1,10,1,3,''],['th','Ângulo entre eles',0,180,15,90,'°']],
  draw(c,W,H,s){board(c,2,2,W-4,H-4);const th=s.th*D2R,R=Math.sqrt(s.a*s.a+s.b*s.b+2*s.a*s.b*Math.cos(th)),k=Math.min(W,H)/(s.a+s.b+3)*0.95;
@@ -577,7 +614,7 @@ plano:{nome:'Plano inclinado',tema:'aplicacoes',
   hud(c,W-230,10,[[mv?'Desce com a = '+fmt(a,2)+' m/s²':'A caixa fica parada','#fff',14]])},
  res:s=>{const th=s.th*D2R,P=s.m*g,Px=P*Math.sin(th),N=P*Math.cos(th),fm=s.mu*N,mv=Px>fm;return[[fmt(Px)+' N','Px = P·sen θ'],[fmt(N)+' N','normal = P·cos θ'],[fmt(mv?(Px-fm)/s.m:0,2)+' m/s²','aceleração']]},
  nota:'Sem atrito, a = g·sen θ: mude a massa e repare que a aceleração não muda!'},
-energia:{nome:'Pista de skate: energia mecânica',tema:'energia',
+energia:{nome:'Pista de skate: energia mecânica',ppm(W,H){return Math.min((W-150)/25,(H-60)/13.5)},org(W,H){return[(W-150)/2+10,H-30]},tema:'energia',
  ctr:[['h','Altura de onde o skatista parte',2,12,1,8,'m'],['m','Massa do skatista',30,90,5,60,'kg'],['at','Perda por atrito a cada passagem',0,30,5,0,'%']],
  init(s){s.x=-Math.sqrt(s.h/0.08);s.H=s.h;s.dir=1},
  step(s,dt){const kk=0.08;let n=8;dt/=n;while(n--){const y=kk*s.x*s.x,v=Math.sqrt(Math.max(0.0001,2*g*(s.H-y)));let nx=s.x+s.dir*v/Math.sqrt(1+(2*kk*s.x)**2)*dt;if(kk*nx*nx>=s.H){s.dir*=-1;s.H*=(1-s.at/100);nx=s.x}s.x=nx}},
@@ -744,7 +781,7 @@ ref2:{nome:'Referencial: a bola no trem',sub:'O mesmo lançamento visto por dois
   panel(0,false);panel(half,true);line(c,0,half,W,half,'#0d1b2a',3)},
  res:s=>{const Tv=2*s.v0/g;return[[fmt(Tv)+' s','tempo no ar (igual para os dois)'],[fmt(s.v0**2/20)+' m','altura máxima (igual)'],['0 m  ×  '+fmt(s.V*Tv)+' m','avanço da bola: trem × plataforma']]},
  nota:'A bola é uma só, mas cada observador descreve uma trajetória diferente: movimento e trajetória dependem do referencial. Ponha o trem a 0 m/s e as duas telas ficam iguais.'},
-desloc:{nome:'Deslocamento × distância percorrida',sub:'Arraste o carro pela rodovia e compare ΔS com d',tema:'conceitos',live:true,ctr:[],
+desloc:{nome:'Deslocamento × distância percorrida',sub:'Arraste o carro pela rodovia e compare ΔS com d',unit:'km',ppm(W){return(W-60)/120},org(W,H){return[30,H*.62]},tema:'conceitos',live:true,ctr:[],
  reset(s){s.car=null},
  init(s){if(s.car==null){s.car=60;s.S0=60;s.d=0;s.legs=[[60,60]];s.ch=0;s.okc=false}},
  DES:[['Faça ΔS = +40 km',s=>Math.abs(s.car-s.S0-40)<.6],['Exemplo da aula: d = 60 km e ΔS = +20 km',s=>Math.abs(s.d-60)<1.1&&Math.abs(s.car-s.S0-20)<.6],['Volte à partida com d ≥ 50 km (ΔS = 0)',s=>s.d>=50&&Math.abs(s.car-s.S0)<.6],['Faça ΔS negativo: ΔS = −30 km',s=>Math.abs(s.car-s.S0+30)<.6]],
@@ -766,7 +803,7 @@ desloc:{nome:'Deslocamento × distância percorrida',sub:'Arraste o carro pela r
  res:s=>[[(s.car-s.S0>0?'+':'')+(s.car-s.S0)+' km','deslocamento ΔS'],[s.d+' km','distância percorrida d'],[s.okc?'✓ cumprido':'em andamento','desafio '+(s.ch+1)]],
  nota:'As setas amarelas são cada trecho percorrido: a soma delas é a distância d. A seta laranja liga a partida à posição atual: é o deslocamento ΔS. Só quando o carro não volta é que d = |ΔS|.'}
 ,
-mu2:{nome:'Encontro de dois carros com gráficos',sub:'Arraste os carros para mudar a posição inicial e veja os gráficos se formarem',tema:'mu',tall:true,
+mu2:{nome:'Encontro de dois carros com gráficos',sub:'Arraste os carros para mudar a posição inicial e veja os gráficos se formarem',ppm(W,H){return(W-56)/400},org(W,H){return[28,SIMS.mu2.geo(W,H).ry]},tema:'mu',tall:true,
  ctr:[['vA','Velocidade do carro A',-10,30,1,20,'m/s'],['vB','Velocidade do carro B',-30,20,1,-10,'m/s']],
  init(s){if(s.A0==null){s.A0=0;s.B0=300}},reset(s){s.A0=null},
  geo(W,H){const pad=28;return{X:m=>pad+m/400*(W-2*pad),M:x=>(x-pad)/(W-2*pad)*400,ry:Math.max(H*.26,112)}},
@@ -784,7 +821,7 @@ mu2:{nome:'Encontro de dois carros com gráficos',sub:'Arraste os carros para mu
   hud(c,10,8,[['t = '+fmt(tt)+' s',C.sun,14],['S_A = '+s.A0+(s.vA<0?' − ':' + ')+Math.abs(s.vA)+'·t  →  '+fmt(xa,0)+' m',C.blue,13],['S_B = '+s.B0+(s.vB<0?' − ':' + ')+Math.abs(s.vB)+'·t  →  '+fmt(xb,0)+' m',C.coral,13]])},
  res:s=>{const te=s.vA!==s.vB?(s.B0-s.A0)/(s.vA-s.vB):-1;return te>0?[[fmt(te)+' s','instante do encontro'],[fmt(s.A0+s.vA*te)+' m','posição do encontro'],[fmt(Math.abs(s.vA-s.vB),0)+' m/s','velocidade relativa']]:[['—','não se encontram (t > 0)'],[fmt(Math.abs(s.vA-s.vB),0)+' m/s','velocidade relativa']]},
  nota:'Arraste os carrinhos na pista para mudar S₀. No gráfico S × t, o encontro é o cruzamento das retas; a inclinação de cada reta é a velocidade. No v × t, a área sob a linha é o deslocamento.'},
-ultra:{nome:'Ultrapassagem e velocidade relativa',sub:'Cronometre a ultrapassagem, como na questão da UNESP',tema:'mu',
+ultra:{nome:'Ultrapassagem e velocidade relativa',sub:'Cronometre a ultrapassagem, como na questão da UNESP',ppm(W,H,s){return Math.min((W-60)/(s.L*2.6),16)},tema:'mu',
  ctr:[['vc','Velocidade do carro',20,40,1,30,'m/s'],['vt','Velocidade do caminhão',10,28,1,24,'m/s'],['L','Comprimento do caminhão',10,30,1,20,'m'],['mostra','Velocidade do caminhão',['Mostrar','Esconder (desafio)'],0]],
  draw(c,W,H,s){const Lc=4.5,vr=s.vc-s.vt,T=(s.L+4)/vr,pre=1.2,cyc=T+pre*2+1.5,t=s.t%cyc,k=Math.min((W-60)/(s.L*2.6),16),ry=H*.5,cx0=W*.5-s.L*k*.6;
   const rel=-vr*pre+vr*t,frontTruck=cx0+s.L*k,carFront=cx0+rel*k,shift=s.vt*t*k;
@@ -798,7 +835,7 @@ ultra:{nome:'Ultrapassagem e velocidade relativa',sub:'Cronometre a ultrapassage
   txt(c,'a câmera acompanha o caminhão',W/2,H-10,'#fff',12,false,'center')},
  res:s=>{const T=(s.L+4)/(s.vc-s.vt);return s.mostra?[[fmt(T,2)+' s','tempo medido'],['v = '+s.vc+' − '+(s.L+4)+'/t','calcule v do caminhão']]:[[fmt(T,2)+' s','tempo de ultrapassagem'],[(s.vc-s.vt)+' m/s','velocidade relativa'],[(s.L+4)+' m','distância relativa']]},
  nota:'Para o caminhão, o carro anda só com a velocidade relativa (v_carro − v_caminhão), e precisa percorrer o comprimento do caminhão mais o seu. t = (L + 4)/(v_carro − v_caminhão). No modo desafio, use o tempo para descobrir a velocidade do caminhão.'},
-lombada:{nome:'Lombada eletrônica',sub:'Passe pelos sensores sem levar multa (limite 40 km/h)',tema:'mu',
+lombada:{nome:'Lombada eletrônica',sub:'Passe pelos sensores sem levar multa (limite 40 km/h)',ppm(W){return Math.min(W/14,60)},org(W,H){return[0,H*.62]},tema:'mu',
  ctr:[['vk','Velocidade do carro',20,70,1,46,'km/h']],
  draw(c,W,H,s){const v=s.vk/3.6,dsen=2,k=Math.min(W/14,60),ry=H*.62,x1=W*.42,x2=x1+dsen*k,span=(W+120)/k,T=span/v,cyc=T+1,t=s.t%cyc,pos=-60/k+v*t,front=pos*k;
   scene(c,W,ry-40);road(c,W,ry-34,74,0);
@@ -813,7 +850,7 @@ lombada:{nome:'Lombada eletrônica',sub:'Passe pelos sensores sem levar multa (l
  res:s=>{const dt=2/(s.vk/3.6);return[[fmt(dt,3)+' s','tempo entre os sensores'],[fmt(2/(40/3.6),2)+' s','tempo mínimo sem multa'],[s.vk>40?'multado':'ok','resultado']]},
  nota:'Questão do ENEM: o tempo mínimo é t = 2 m ÷ (40/3,6 m/s) ≈ 0,18 s. Quanto mais rápido o carro, menor o tempo entre os sensores.'}
 ,
-regua:{nome:'Medindo com a régua',sub:'Leia a medida, ache o algarismo duvidoso e confira',tema:'medidas',
+regua:{nome:'Medindo com a régua',sub:'Leia a medida, ache o algarismo duvidoso e confira',unit:'cm',ppm(W){return(W-60)/15},org(W,H){return[30,H*.58]},tema:'medidas',
  ctr:[['L','Comprimento real da barra (escondido do aluno)',3,14,0.01,9.63,'cm'],['tipo','Régua',['Centimetrada','Milimetrada'],0],['ver','Leitura',['Esconder','Mostrar a leitura correta'],0]],
  draw(c,W,H,s){board(c,2,2,W-4,H-4);const x0=30,x1=W-30,k=(x1-x0)/15,X=v=>x0+v*k,ry=H*.58,mm=s.tipo===1;
   c.beginPath();c.roundRect(x0-10,ry,(x1-x0)+20,58,5);c.fillStyle='#f3dc9b';c.fill();c.save();c.clip();c.fillStyle='#e2c57b';c.fillRect(x0-10,ry+40,W,20);c.restore();c.beginPath();c.roundRect(x0-10,ry,(x1-x0)+20,58,5);ink(c,2.4,'#0a0f1e');
@@ -906,16 +943,38 @@ corredor:{nome:'Jogo: Corredor da Física',sub:'Pule os obstáculos, pegue as me
 
 /* ---------- montagem de simulador ---------- */
 let mounted=[];
+
+/* ---------- instrumentos: grade, cronômetro e trena ---------- */
+function gridStep(ppm){for(const v of[.1,.2,.5,1,2,5,10,20,50,100,200,500])if(v*ppm>=38)return v;return 1000}
+function toolsDraw(c,W,H,st,S){const ppm=S.ppm?S.ppm(W,H,st):0,un=S.unit||'m';
+ if(st.vw.grid){c.save();c.strokeStyle='rgba(255,255,255,.38)';c.lineWidth=1;c.setLineDash([2,4]);
+  if(ppm){const sp=gridStep(ppm),o=S.org?S.org(W,H,st):[0,H],px=sp*ppm;for(let x=o[0]%px;x<W;x+=px){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=o[1]%px;y<H;y+=px){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}c.setLineDash([]);
+   c.font='bold 11px Atkinson Hyperlegible,sans-serif';const lb='quadrado = '+String(sp).replace('.',',')+' '+un,w=c.measureText(lb).width+14;c.fillStyle='rgba(5,12,22,.85)';c.beginPath();c.roundRect(8,H-26,w,20,6);c.fill();txt(c,lb,15,H-12,'#fff',11)}
+  else{for(let x=40;x<W;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=40;y<H;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}}
+  c.restore()}
+ if(st.tp&&st.tp.on&&ppm){const[a,b]=[st.tp.a,st.tp.b],d=Math.hypot(b[0]-a[0],b[1]-a[1]),an=Math.atan2(b[1]-a[1],b[0]-a[0]);c.save();c.translate(a[0],a[1]);c.rotate(an);
+  c.beginPath();c.roundRect(0,-5,d,10,2);c.fillStyle='#ffd23f';c.fill();ink(c,1.8);const sp=gridStep(ppm)/((gridStep(ppm)*ppm>80)?5:2);for(let m=sp,i=1;m*ppm<d;m+=sp,i++){c.beginPath();c.moveTo(m*ppm,-5);c.lineTo(m*ppm,i%2?-1:2);ink(c,1.2)}
+  c.beginPath();c.roundRect(-18,-16,24,32,7);c.fillStyle='#ffc53d';c.fill();ink(c,2.2);c.beginPath();c.arc(-6,0,6,0,7);c.fillStyle='#fffaf0';c.fill();ink(c,1.6);
+  c.beginPath();c.moveTo(d,-9);c.lineTo(d+5,-9);c.lineTo(d+5,9);c.lineTo(d,9);ink(c,3);c.beginPath();c.arc(d,0,9,0,7);c.fillStyle='rgba(255,255,255,.25)';c.fill();c.restore();
+  const val=d/ppm,lab=(val<10?fmt(val,2):fmt(val,1))+' '+un,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2-22;c.font='bold 14px Atkinson Hyperlegible,sans-serif';const w=c.measureText(lab).width+16;c.beginPath();c.roundRect(mx-w/2,my-14,w,24,8);c.fillStyle='#fffaf0';c.fill();ink(c,2);txt(c,lab,mx,my+3,INK,14,true,'center')}
+ if(st.sw&&st.sw.on){const{x,y}=st.sw,w=144,h=74;c.beginPath();c.roundRect(x,y,w,h,14);c.fillStyle='#2b3a55';c.fill();ink(c,2.4);c.beginPath();c.roundRect(x+8,y+8,w-16,28,7);c.fillStyle='#d8f5d0';c.fill();ink(c,1.6);
+  const t=st.sw.t;txt(c,(t<60?fmt(t,2):Math.floor(t/60)+':'+fmt(t%60,1).padStart(4,'0'))+' s',x+w-16,y+29,INK,17,true,'right');
+  [[x+8,st.sw.run?'⏸':'▶',st.sw.run?'#ff8a3d':'#4be3a0'],[x+76,'↺','#cfd8e3']].forEach(([bx,l,col])=>{c.beginPath();c.roundRect(bx,y+42,60,24,7);c.fillStyle=col;c.fill();ink(c,1.6);txt(c,l,bx+30,y+59,INK,14,true,'center')})}}
+function toolsPointer(type,x,y,st,W,H){
+ if(type==='down'){st.tdrag=null;const sw=st.sw;if(sw&&sw.on&&x>=sw.x&&x<=sw.x+144&&y>=sw.y&&y<=sw.y+74){if(y>=sw.y+42&&x<sw.x+70){sw.run=!sw.run;return true}if(y>=sw.y+42&&x>=sw.x+76){sw.t=0;sw.run=0;return true}st.tdrag={k:'sw',ox:x-sw.x,oy:y-sw.y};return true}
+  const tp=st.tp;if(tp&&tp.on){if(Math.hypot(x-tp.b[0],y-tp.b[1])<24){st.tdrag={k:'b'};return true}if(Math.hypot(x-tp.a[0],y-tp.a[1])<24){st.tdrag={k:'a'};return true}}return false}
+ if(type==='move'&&st.tdrag){const g=st.tdrag,cl=(v,m)=>Math.max(4,Math.min(m-4,v));if(g.k==='sw'){st.sw.x=cl(x-g.ox,W-144);st.sw.y=cl(y-g.oy,H-74)}else st.tp[g.k]=[cl(x,W),cl(y,H)];return true}}
 function mountSim(el0,id,cfg){const S=SIMS[id];if(!S){el0.textContent='';return}const el=document.createElement('div');el0.replaceChildren(el);if(S.mount){const m=S.mount(el,cfg);mounted.push(m);requestAnimationFrame(m.draw);return m}
- const st={t:0};S.ctr.forEach(r=>st[r[0]]=Array.isArray(r[2])?r[3]:r[5]);Object.assign(st,cfg||{});
+ const st={t:0,spd:1,vw:{vec:1,val:1,grid:0}};S.ctr.forEach(r=>st[r[0]]=Array.isArray(r[2])?r[3]:r[5]);Object.assign(st,cfg||{});
  const uid='s'+Math.random().toString(36).slice(2,8);
  el.innerHTML=`<div class="sim${S.tall?' tall':''}"><div class="fig"><canvas aria-label="${S.nome}" role="img"></canvas><span class="live"><i></i>INTERATIVO</span></div><div class="card ctl"><h3>${S.nome}</h3>${S.sub?`<p class="simsub">${S.sub}</p>`:''}${S.ctr.map(r=>Array.isArray(r[2])?`<label>${r[1]}</label><div class="seg" data-k="${r[0]}">${r[2].map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${st[r[0]]===i}">${o}</button>`).join('')}</div>`:`<label for="${uid+r[0]}">${r[1]} <output id="o${uid+r[0]}"></output></label><input type="range" id="${uid+r[0]}" data-k="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${st[r[0]]}">`).join('')}
- <div class="tools">${(S.btns||[]).map((b,i)=>`<button type="button" data-b="${i}">${b[0]}</button>`).join('')}<button type="button" class="pen-b" aria-pressed="false">✎ Caneta</button><button type="button" class="pen-k">Cor</button><button type="button" class="pen-c">Limpar caneta</button><button type="button" class="pause">Pausar</button><button type="button" class="pri rst">Reiniciar</button></div><div class="res"></div><p class="simnote">${S.nota}</p></div></div>`;
+ ${(S.btns||[]).length?`<div class="tools acts">${S.btns.map((b,i)=>`<button type="button" data-b="${i}"${i===0?' class="pri"':''}>${b[0]}</button>`).join('')}</div>`:''}<div class="vis"><span>Mostrar</span><button type="button" data-vw="vec" aria-pressed="true">Vetores</button><button type="button" data-vw="val" aria-pressed="true">Valores</button><button type="button" data-vw="grid" aria-pressed="false">Grade</button><button type="button" data-tool="sw" aria-pressed="false">⏱ Cronômetro</button>${S.ppm?'<button type="button" data-tool="tp" aria-pressed="false">📏 Trena</button>':''}</div>
+  <div class="tools"><button type="button" class="pause">⏸ Pausar</button><button type="button" class="stepb" title="Avança um quadro (1/30 s)">⏭ Passo</button><button type="button" class="slow" aria-pressed="false" title="Câmera lenta">🐢 Lento</button><button type="button" class="pen-b" aria-pressed="false">✎ Caneta</button><button type="button" class="pen-k">Cor</button><button type="button" class="pen-c">Limpar caneta</button><button type="button" class="rst">↺ Reiniciar</button></div><div class="res"></div><p class="simnote">${S.nota}</p></div></div>`;
  const cv=el.querySelector('canvas'),resEl=el.querySelector('.res');
  const unit=k=>S.ctr.find(r=>r[0]===k)[6];
  const out=()=>S.ctr.forEach(r=>{if(!Array.isArray(r[2])){const o=document.getElementById('o'+uid+r[0]),inp=document.getElementById(uid+r[0]);inp.value=st[r[0]];o.textContent=fmt(st[r[0]],(String(r[4]).split('.')[1]||'').length)+(unit(r[0])?' '+unit(r[0]):'')}});
  const reset=()=>{st.t=0;st.rot=undefined;S.init&&S.init(st)};
- const draw=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(r.width<2)return;const Z=cvZ(cv,r);if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}const c=cv.getContext('2d');c.setTransform(d*Z,0,0,d*Z,0,0);c.clearRect(0,0,r.width/Z,r.height/Z);try{S.draw(c,r.width/Z,r.height/Z,st)}catch(err){console.log(err.stack)}
+ const draw=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(r.width<2)return;const Z=cvZ(cv,r);if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}const c=cv.getContext('2d');c.setTransform(d*Z,0,0,d*Z,0,0);c.clearRect(0,0,r.width/Z,r.height/Z);VIEW=st.vw;try{S.draw(c,r.width/Z,r.height/Z,st)}catch(err){console.log(err.stack)}VIEW={vec:1,val:1};try{toolsDraw(c,r.width/Z,r.height/Z,st,S)}catch(err){console.log(err.stack)}
   if(st.pen&&st.pen.length){c.lineCap=c.lineJoin='round';c.lineWidth=3.5;st.pen.forEach(k=>{c.strokeStyle=k.col;c.beginPath();k.p.forEach((q,i)=>i?c.lineTo(q[0]*r.width,q[1]*r.height):c.moveTo(q[0]*r.width,q[1]*r.height));c.stroke()})}
   if(st.penOn){txt(c,'✎ caneta ligada',r.width/2,r.height-10,C.sun,12,true,'center')}};
  const showRes=()=>{try{resEl.innerHTML=S.res(st).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}catch(e){}};
@@ -925,18 +984,22 @@ function mountSim(el0,id,cfg){const S=SIMS[id];if(!S){el0.textContent='';return}
   if(b.classList.contains('pen-b')){st.penOn=!st.penOn;b.setAttribute('aria-pressed',st.penOn);cv.style.touchAction=st.penOn||S.pointer?'none':'';cv.style.cursor=st.penOn?'crosshair':(S.pointer?'grab':'');draw();return}
   if(b.classList.contains('pen-k')){st.pk=((st.pk||0)+1)%4;b.style.color=['#ffc94a','#3fd0e8','#ff6b8a','#ffffff'][st.pk];return}
   if(b.classList.contains('pen-c')){st.pen=[];draw();return}
-  if(b.classList.contains('pause')){st.paused=!st.paused;b.textContent=st.paused?'Continuar':'Pausar';return}
+  if(b.classList.contains('pause')){st.paused=!st.paused;b.textContent=st.paused?'▶ Continuar':'⏸ Pausar';return}
+   if(b.classList.contains('stepb')){if(!st.paused){st.paused=true;el.querySelector('.pause').textContent='▶ Continuar'}st.t+=1/30;S.step&&S.step(st,1/30);if(st.sw&&st.sw.run)st.sw.t+=1/30;draw();showRes();return}
+   if(b.classList.contains('slow')){st.spd=st.spd===1?.25:1;b.setAttribute('aria-pressed',st.spd<1);return}
+   if(b.dataset.vw){const k=b.dataset.vw;st.vw[k]=st.vw[k]?0:1;b.setAttribute('aria-pressed',!!st.vw[k]);draw();return}
+   if(b.dataset.tool){const k=b.dataset.tool,r=cv.getBoundingClientRect(),Z=cvZ(cv,r),W=r.width/Z,H=r.height/Z;if(k==='sw'){st.sw=st.sw&&st.sw.on?{...st.sw,on:0}:{on:1,run:0,t:0,x:Math.max(8,W-160),y:Math.max(8,H-90)}}else{st.tp=st.tp&&st.tp.on?{...st.tp,on:0}:{on:1,a:[W*.2,H*.55],b:[W*.55,H*.55]}}b.setAttribute('aria-pressed',!!(k==='sw'?st.sw.on:st.tp.on));cv.style.touchAction='none';draw();return}
   if(b.dataset.b!==undefined){S.btns[+b.dataset.b][1](st);out();showRes();draw();return}
   const sg=b.closest('.seg');if(sg){st[sg.dataset.k]=+b.dataset.i;sg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));reset();showRes();draw()}});
  if(S.pointer){cv.style.touchAction='none';cv.style.cursor='grab'}
  const pt=e=>{const r=cv.getBoundingClientRect(),Z=cvZ(cv,r);return[(e.clientX-r.left)/Z,(e.clientY-r.top)/Z,r.width/Z,r.height/Z]};let penning=false;
- cv.addEventListener('pointerdown',e=>{const[x,y,W,H]=pt(e);if(st.penOn){st.pen=st.pen||[];st.pen.push({col:['#ffc94a','#3fd0e8','#ff6b8a','#ffffff'][st.pk||0],p:[[x/W,y/H]]});penning=true;cv.setPointerCapture(e.pointerId);return}
+ cv.addEventListener('pointerdown',e=>{const[x,y,W,H]=pt(e);if(!st.penOn&&toolsPointer('down',x,y,st,W,H)){cv.setPointerCapture(e.pointerId);draw();return}if(st.penOn){st.pen=st.pen||[];st.pen.push({col:['#ffc94a','#3fd0e8','#ff6b8a','#ffffff'][st.pk||0],p:[[x/W,y/H]]});penning=true;cv.setPointerCapture(e.pointerId);return}
   if(S.pointer&&S.pointer('down',x,y,st,W,H)){cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';draw()}});
- cv.addEventListener('pointermove',e=>{const[x,y,W,H]=pt(e);if(penning){st.pen[st.pen.length-1].p.push([x/W,y/H]);draw();return}if(S.pointer&&S.pointer('move',x,y,st,W,H)){draw();showRes()}});
- const up=e=>{if(penning){penning=false;return}if(!S.pointer)return;const[x,y,W,H]=pt(e);S.pointer('up',x,y,st,W,H);cv.style.cursor='grab';showRes();draw()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('pointermove',e=>{const[x,y,W,H]=pt(e);if(penning){st.pen[st.pen.length-1].p.push([x/W,y/H]);draw();return}if(st.tdrag){toolsPointer('move',x,y,st,W,H);draw();return}if(S.pointer&&S.pointer('move',x,y,st,W,H)){out();draw();showRes()}});
+ const up=e=>{if(penning){penning=false;return}if(st.tdrag){st.tdrag=null;return}if(!S.pointer)return;const[x,y,W,H]=pt(e);S.pointer('up',x,y,st,W,H);cv.style.cursor='grab';showRes();draw()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  reset();out();showRes();
  if(reduce){st.t=S.still||3;if(S.step)for(let i=0;i<60;i++)S.step(st,1/20)}
- let fr=0;const m={draw,tick(dt){if(reduce)return;if(!st.paused){st.t+=dt;S.step&&S.step(st,dt)}draw();if(S.live&&++fr%15===0)showRes()}};mounted.push(m);requestAnimationFrame(()=>{draw();showRes()});return m}
+ let fr=0;const m={draw,tick(dt){if(reduce)return;if(!st.paused){const d2=dt*st.spd;st.t+=d2;S.step&&S.step(st,d2);if(st.sw&&st.sw.run)st.sw.t+=d2}draw();if(S.live&&++fr%15===0)showRes()}};mounted.push(m);requestAnimationFrame(()=>{draw();showRes()});return m}
 let last=0;function loop(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;readColors();mounted.forEach(m=>m.tick(dt));requestAnimationFrame(loop)}
 new ResizeObserver(()=>{readColors();mounted.forEach(m=>m.draw())}).observe(document.body);
 
@@ -990,6 +1053,13 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  else if(b.dataset.go){goSec(b.dataset.go)}});
 function rerenderList(sh){const t=byId(sh.dataset.t),y=window.scrollY;sh.outerHTML=listaHTML(t);window.scrollTo(0,y)}
 
+
+/* ---------- links para simuladores PhET (Universidade do Colorado, CC-BY 4.0) ---------- */
+const PHET={conceitos:[['moving-man','O Homem em Movimento']],mu:[['moving-man','O Homem em Movimento']],muv:[['moving-man','O Homem em Movimento']],queda:[['projectile-motion','Movimento de Projétil']],lancamentos:[['projectile-motion','Movimento de Projétil']],
+ vetores:[['vector-addition','Adição de Vetores']],newton:[['forces-and-motion-basics','Forças e Movimento: Noções Básicas']],aplicacoes:[['forces-and-motion-basics','Forças e Movimento: Noções Básicas']],atrito:[['friction','Atrito']],
+ energia:[['energy-skate-park','Pista de Skate: Energia']],impulso:[['collision-lab','Laboratório de Colisões']],gravitacao:[['gravity-and-orbits','Gravidade e Órbitas'],['keplers-laws','Leis de Kepler']],
+ estatica:[['balancing-act','Balançando']],hidrostatica:[['buoyancy','Empuxo'],['under-pressure','Sob Pressão']]};
+function phetHTML(t){const L=PHET[t.id];if(!L)return'';return `<div class="phet"><b>Para ir além · simuladores PhET</b><p>Da Universidade do Colorado, gratuitos e em português.</p><div>${L.map(([sl,n])=>`<a href="https://phet.colorado.edu/pt_BR/simulations/${sl}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div></div>`}
 /* ---------- páginas ---------- */
 const ICON={
 conceitos:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6"/>',
@@ -1105,7 +1175,7 @@ const pages={
   <h2>Seu progresso</h2>${progHTML()}
   <h2>Sumário · 1ª série — Mecânica</h2>${blocos.map(b=>`<h3 class="unit">${b}</h3><div class="grid">${T.filter(t=>t.bloco===b).map(cardT).join('')}</div>`).join('')}
   
-  <h2 id="autor">Conheça o idealizador</h2><div class="autor"><div class="avatar" aria-hidden="true">JR</div><div><h3>Prof. José Renildo Moura Soares</h3><p class="cargo">Professor de Física da rede pública estadual do RN e PB · Mestre em Ensino de Física pela UFRN</p><p>Este livro nasceu das minhas aulas no quadro: explicação, exemplo, simulador e lista de exercícios. A ideia é que você estude no seu ritmo, de qualquer celular, e veja a Física funcionando de verdade — e não só decore fórmulas.</p><div class="redes"><a class="rede ig" href="https://www.instagram.com/renildo.msoares/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@renildo.msoares</a></div></div></div>`;mountSim($('#hero'),'obliquo')},
+  <h2 id="autor">Conheça o idealizador</h2><div class="autor"><div class="avatar" aria-hidden="true">JR</div><div><h3>Prof. José Renildo Moura Soares</h3><p class="cargo">Professor de Física da rede pública estadual do RN e PB · Mestre em Ensino de Física pela UFRN</p><p>Este livro nasceu das minhas aulas no quadro: explicação, exemplo, simulador e lista de exercícios. A ideia é que você estude no seu ritmo, de qualquer celular, e veja a Física funcionando de verdade — e não só decore fórmulas.</p><div class="redes"><a class="rede ig" href="https://www.instagram.com/renildo.msoares/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@renildo.msoares</a></div></div></div>`;mountSim($('#hero'),'obliquo',{auto:1})},
  aulas(){app.innerHTML=`<h1>Sumário</h1><p class="lead">Mecânica · 1ª série. ${T.length} capítulos em ${blocos.length} unidades.</p>${progHTML()}
   ${blocos.map((b,u)=>`<h2>Unidade ${u+1} · ${b}</h2><ol class="toclist">${T.filter(t=>t.bloco===b).map(t=>`<li><a href="#t-${t.id}"><span class="sn">${t.n}</span><span><b>${t.titulo}</b><small>${t.resumo}</small></span>${seen[t.id]?'<i class="ck">✓</i>':''}</a></li>`).join('')}</ol>`).join('')}`},
  simuladores(){const ids=Object.keys(SIMS),ser=['1ª série','2ª série','3ª série'];app.innerHTML=`<h1>Laboratório de simuladores</h1><p class="lead">Mexa nos controles, arraste os objetos e escreva na tela com a caneta.</p>${ser.map(se=>{const L=ids.filter(id=>(SIMS[id].serie||'1ª série')===se);return L.length?`<h2>${se}</h2><div class="grid">${L.map(id=>{const S=SIMS[id],t=byId(S.tema);return `<a class="card tcard" href="#s-${id}">${ico(S.tema||id)}<span class="tag">${t?'Cap. '+t.n+' · '+t.titulo:se+' · capítulo em breve'}</span><h3>${S.nome}</h3>${S.sub?`<p>${S.sub}</p>`:''}</a>`}).join('')}</div>`:''}).join('')}`},
@@ -1129,7 +1199,7 @@ const pages={
   ${B.hist?`<details class="quem"><summary>Quem é quem neste capítulo</summary><div class="people">${B.hist.p.map(p=>`<div class="person"><span class="py">${p[2]<0?-p[2]+' a.C.':p[2]}</span><b>${p[0]}</b><small>${p[1]}</small><p>${p[3]}</p></div>`).join('')}</div></details>`:''}
   <p><button type="button" class="pri gosim" data-go="sec-sim">Testar no laboratório ↓</button></p></section>
   ${B.deduc?`<section id="sec-deduc"><h2>De onde vem a fórmula</h2><p class="note" style="margin-top:0">Tente prever o próximo passo antes de revelá-lo.</p><div id="deducbox">${deducHTML(t)}</div></section>`:''}
-  <section id="sec-sim"><h2>Laboratório</h2>${L.length>1?`<div class="simtabs" role="tablist">${L.map((x,j)=>`<button type="button" role="tab" data-st="${j}" aria-selected="${j===0}">${SIMS[x.id]?SIMS[x.id].nome:x.id}</button>`).join('')}</div>`:''}<div id="tsim"></div></section>
+  <section id="sec-sim"><h2>Laboratório</h2>${L.length>1?`<div class="simtabs" role="tablist">${L.map((x,j)=>`<button type="button" role="tab" data-st="${j}" aria-selected="${j===0}">${SIMS[x.id]?SIMS[x.id].nome:x.id}</button>`).join('')}</div>`:''}<div id="tsim"></div>${phetHTML(t)}</section>
   <section id="sec-ex"><h2>Exemplos resolvidos</h2>${t.exemplos.map((x,j)=>`<div class="card" style="margin-bottom:14px"><span class="tag">Exemplo ${j+1}</span><p style="margin-top:0">${x.e}</p><details class="ex"><summary>Ver resolução</summary><div class="sol caderno"><span class="mk">Resolução</span>${x.r}</div></details></div>`).join('')}</section>
   <section id="sec-lista"><h2>Exercícios por nível</h2>${listaHTML(t)}</section>
   <section id="sec-notas"><h2>Minhas anotações</h2><div class="notas caderno"><textarea id="nota" rows="7" placeholder="Escreva aqui suas dúvidas, resumos e lembretes deste capítulo. Fica salvo neste aparelho."></textarea><div class="nbar"><span id="nst" class="note" style="margin:0"></span><button type="button" id="ncopy">Copiar anotações</button></div></div></section>
