@@ -310,6 +310,11 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 .card.vol{text-decoration:none;color:inherit;border-color:var(--blue);background:linear-gradient(135deg,rgba(63,208,232,.14),var(--panel))}.card.vol:hover{transform:translateY(-2px)}.vol .vgo{display:inline-block;margin-top:6px;color:var(--blue);font-weight:700}
 .vis{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.vis span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:4px}.vis button{font-size:14px;padding:6px 12px;min-height:38px}.vis button[aria-pressed=true],.tools button[aria-pressed=true]{background:rgba(63,208,232,.18);border-color:var(--blue);color:var(--blue)}.vis button[aria-pressed=true]::before{content:'✓ '}.tools.acts button{font-size:15px}
 .phet{margin-top:16px;padding:14px 16px;border:1px dashed var(--line);border-radius:14px}.phet b{color:var(--sun)}.phet p{margin:4px 0 10px;color:var(--mute);font-size:14px}.phet div{display:flex;flex-wrap:wrap;gap:8px}.phet a{padding:8px 14px;border-radius:999px;background:var(--panel2);color:var(--blue);text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line)}.phet a:hover{border-color:var(--blue)}
+.kitban{display:flex;align-items:center;gap:16px;margin:18px 0 6px;padding:16px 20px;border-radius:16px;border:1px solid var(--ok);background:linear-gradient(135deg,rgba(75,227,160,.14),var(--panel));text-decoration:none;color:var(--ink)}.kitban>span{font-size:36px}.kitban b{display:block;font-size:17px}.kitban small{color:var(--mute);font-size:14px;line-height:1.5}.kitban i{font-style:normal;margin-left:auto;color:var(--ok);font-weight:700;white-space:nowrap}@media(max-width:600px){.kitban{flex-wrap:wrap}.kitban i{margin-left:0}}
+.kitnav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.kitnav button{font-size:14px;padding:8px 12px;border-radius:999px}.kitnav button.ok{border-color:var(--ok);color:var(--ok)}.kitnav button.ok::after{content:' ✓'}
+.kitc{margin:26px 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);scroll-margin-top:80px}.kith{display:flex;gap:14px;align-items:center;margin-bottom:8px}.kith h2{margin:0;font-size:22px}.kico{font-size:30px;width:54px;height:54px;display:grid;place-items:center;border-radius:14px;background:var(--panel2);flex:none}.kon{margin:2px 0 0;color:var(--blue);font-size:13px;font-weight:700}
+.kex{margin:12px 0;padding:14px 18px}.kex div{margin:4px 0}.kq{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.kq>b{color:var(--sun)}.lnk{background:none;border:0;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+.rapido{display:block;margin:10px 0 0;font-size:15px}.uso{margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(0,0,0,.18)}.uso ul{margin:6px 0 0;padding-left:20px}.uso li{margin:3px 0}.kitlink{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}.kitlink span{color:var(--mute);font-weight:700}.kitlink a,.khint{padding:6px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ok);text-decoration:none;font-weight:700;font-size:14px}.khint{display:inline-block;margin-top:6px}
 @media print{.abar,.abtn{display:none!important}}
 </style>
 </head>
@@ -1022,6 +1027,8 @@ const LV={1:['Nível 1','Fixação'],2:['Nível 2','Aplicação'],3:['Nível 3',
 const passos=q=>q.p||String(q.r).split(/(?<=[.!])\s+(?=[A-ZÁÉÍÓÚÇ<a-z]\)|[A-ZÁÉÍÓÚÇ<])/).filter(x=>x.trim());
 const optsHTML=(t,q,k,a)=>`<div class="opts">${q.o.map((o,j)=>{let cl='';if(a!==undefined){if(j===q.c)cl='ok';else if(j===a)cl='no'}return `<button type="button" class="${cl}" data-k="${k}" data-j="${j}" ${a!==undefined?'disabled':''}>${'abcde'[j]}) ${o}</button>`}).join('')}</div>`;
 const lvBadge=n=>`<span class="lv lv${n}">${LV[n][0]}</span>`;
+const OKMSG=['Acertou!','Mandou bem!','Isso aí! 🎯','Na mosca!','Excelente!'],NOMSG=['Quase! Errar faz parte de aprender.','Não foi dessa vez — bora entender o porquê.','Ainda não, mas você está no caminho.','Tudo bem errar: é assim que se aprende.'];
+const kitHint=t=>{const k=(KITMAP[t.id]||[])[0];return k?`<a class="khint" href="#kit-${k}">🧰 Travou na conta? Revise ${kitById(k).t.toLowerCase()}</a>`:''};
 function listaHTML(t){const all=t.lista,f=lvl[t.id]||0,idx=all.map((q,i)=>i).filter(i=>!f||all[i].nv===f);
  const obj=idx.filter(i=>all[i].o),done=obj.filter(i=>(t.id+':'+i) in ans),ok=done.filter(i=>ans[t.id+':'+i]===all[i].c).length;
  const cnt=n=>all.filter(q=>q.nv===n).length;
@@ -1034,12 +1041,12 @@ function listaHTML(t){const all=t.lista,f=lvl[t.id]||0,idx=all.map((q,i)=>i).fil
  else if(lmode==='um'){const pk=t.id+'|'+f,pos=Math.min(li[pk]||0,idx.length-1),i=idx[pos],q=all[i],k=t.id+':'+i,a=ans[k],P=passos(q),n=rs[k]||0,canSee=!q.o||a!==undefined;
   body=`<div class="dots">${idx.map((j,p)=>{const x=all[j],kk=t.id+':'+j,st=x.o?(kk in ans?(ans[kk]===x.c?'ok':'no'):''):((rs[kk]||0)>0?'ok':'');return `<button type="button" class="dot ${st} ${p===pos?'cur':''}" data-nav="${p}" aria-label="Exercício ${p+1}">${p+1}</button>`}).join('')}</div>
   <div class="ex1"><span class="tag">Exercício ${pos+1} de ${idx.length}</span> ${lvBadge(q.nv)}<p class="enun"><span class="src">(${q.f})</span> ${q.e}</p>${q.o?optsHTML(t,q,k,a):''}
-  ${a!==undefined?`<p class="fb">${a===q.c?'<b style="color:var(--ok)">Acertou!</b>':'<b style="color:var(--coral)">Ainda não.</b> A correta está em verde.'}</p>`:''}
+  ${a!==undefined?`<p class="fb">${a===q.c?`<b style="color:var(--ok)">${OKMSG[pos%OKMSG.length]}</b>`:`<b style="color:var(--coral)">${NOMSG[pos%NOMSG.length]}</b> A correta está em verde. ${kitHint(t)}`}</p>`:''}
   ${canSee?`<div class="steps"><h3>Resolução passo a passo</h3>${P.slice(0,n).map((x,j)=>`<div class="step"><b>${j+1}</b><div>${x}</div></div>`).join('')}
    <div class="stepbar">${n<P.length?`<button type="button" class="pri" data-step="${k}">${n?'Próximo passo':'Ver 1º passo'} (${n}/${P.length})</button><button type="button" data-step="${k}" data-all="${P.length}">Mostrar tudo</button>`:`<button type="button" data-step="${k}" data-hide="1">Esconder resolução</button>`}</div></div>`:`<p class="note" style="margin-top:10px">Escolha uma alternativa para liberar a resolução passo a passo.</p>`}
   ${vidQ(t,q)}${t.sim||t.sims?`<p style="margin:12px 0 0"><a class="simlink" href="#s-${(t.sims||[t.sim])[0].id}">🔬 Abrir o simulador deste capítulo</a></p>`:''}
   <div class="pn2"><button type="button" data-nav="${pos-1}" ${pos?'':'disabled'}>← Anterior</button><button type="button" class="pri" data-nav="${pos+1}" ${pos<idx.length-1?'':'disabled'}>Próximo →</button></div></div>`}
- else body=`<div class="qs">${idx.map((i,p)=>{const q=all[i],k=t.id+':'+i,a=ans[k];return `<div class="q"><p style="margin:0"><span class="src">${p+1} – (${q.f})</span> ${lvBadge(q.nv)} ${q.e}</p>${q.o?optsHTML(t,q,k,a)+(a!==undefined?`<div class="fb">${a===q.c?'<b style="color:var(--ok)">Acertou!</b> ':'<b style="color:var(--coral)">Quase.</b> '}${q.r}</div>`:''):`<details class="ex"><summary>Ver resolução</summary><div class="sol">${q.r}</div></details>`}${vidQ(t,q)}</div>`}).join('')}</div>`;
+ else body=`<div class="qs">${idx.map((i,p)=>{const q=all[i],k=t.id+':'+i,a=ans[k];return `<div class="q"><p style="margin:0"><span class="src">${p+1} – (${q.f})</span> ${lvBadge(q.nv)} ${q.e}</p>${q.o?optsHTML(t,q,k,a)+(a!==undefined?`<div class="fb">${a===q.c?`<b style="color:var(--ok)">${OKMSG[p%OKMSG.length]}</b> `:`<b style="color:var(--coral)">${NOMSG[p%NOMSG.length]}</b> `}${q.r} ${a===q.c?'':kitHint(t)}</div>`:''):`<details class="ex"><summary>Ver resolução</summary><div class="sol">${q.r}</div></details>`}${vidQ(t,q)}</div>`}).join('')}</div>`;
  return `<div class="sheet" data-t="${t.id}">${head}${body}<p><button type="button" class="redo" data-t="${t.id}">Recomeçar lista</button></p></div>`}
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const sh=b.closest('.sheet');
  if(b.dataset.k&&b.dataset.j!==undefined){ans[b.dataset.k]=+b.dataset.j;save();rerenderList(sh)}
@@ -1106,7 +1113,7 @@ function sideHTML(cur){return `<div class="sbook"><b>Física · Prof. Renildo</b
  ${blocos.map(b=>`<div class="sunit">${b}</div>${T.filter(t=>t.bloco===b).map(t=>{const on=cur==='t-'+t.id;return `<a class="sl ch ${on?'on':''}" href="#t-${t.id}"><span class="sn">${t.n}</span><span>${t.titulo}</span>${seen[t.id]?'<i class="ck" aria-label="lido">✓</i>':''}</a>${on?`<div class="ssec">${SECS.map(([id,l])=>`<button type="button" data-go="${id}">${l}</button>`).join('')}</div>`:''}`}).join('')}`).join('')}
  <div class="sgrp">2ª série <span class="soon">em breve</span></div><div class="sgrp">3ª série <span class="soon">em breve</span></div>
  <div class="sgrp">Recursos</div>
- ${[['simuladores','Laboratório de simuladores'],['listas','Exercícios por nível'],['linha-do-tempo','Linha do tempo'],['formulario','Formulário'],['imprimir','Apostila para imprimir (PDF)']].map(([h,l])=>`<a class="sl ${cur===h?'on':''}" href="#${h}">${l}</a>`).join('')}`}
+ ${[['kit','🧰 Kit de matemática'],['simuladores','Laboratório de simuladores'],['listas','Exercícios por nível'],['linha-do-tempo','Linha do tempo'],['formulario','Formulário'],['imprimir','Apostila para imprimir (PDF)']].map(([h,l])=>`<a class="sl ${cur===h?'on':''}" href="#${h}">${l}</a>`).join('')}`}
 function goSec(id){const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}document.body.classList.remove('drawer')}
 side.addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b)goSec(b.dataset.go);else if(e.target.closest('a'))document.body.classList.remove('drawer')});
 toc.addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b)goSec(b.dataset.go)});
@@ -1171,6 +1178,7 @@ const pages={
  inicio(){app.innerHTML=`<section class="cover"><div><span class="tag">Livro digital interativo · Física no Ensino Médio</span><h1 class="ctitle">Física com<br><span>Prof. Renildo</span></h1><p class="lead">Toda fórmula tem uma história. Aqui você conhece quem descobriu cada lei, entende de onde vem cada fórmula e testa tudo em simuladores e jogos, com exercícios do nível básico ao ENEM. Funciona em qualquer celular.</p><button type="button" class="cauthor" data-autor><i>JR</i><span>Prof. José Renildo Moura Soares</span><small>Conheça o autor ↓</small></button>
   <div class="cbtns"><a class="btn pri" href="#t-medidas">Começar pela 1ª série →</a><a class="btn" href="#aulas">Ver o sumário</a><button type="button" class="btn" data-search>Buscar no livro</button><a class="btn" href="#imprimir">Imprimir apostila (PDF)</a></div></div><div id="hero"></div></section>
   <h2>Os volumes</h2><div class="grid vols"><a class="card vol" href="#aulas"><span class="tag">1ª série · disponível</span><h3>Mecânica</h3><p>${T.length} capítulos: medidas, cinemática, dinâmica, energia, gravitação, estática e hidrostática.</p><span class="vgo">Abrir o volume →</span></a><div class="card soonc"><span class="tag">2ª série · em breve</span><h3>Termologia, Óptica e Ondas</h3><p>Em preparação.</p></div><div class="card soonc"><span class="tag">3ª série · em breve</span><h3>Eletricidade, Magnetismo e Física Moderna</h3><p>Em preparação.</p></div></div>
+  <a class="kitban" href="#kit"><span>🧰</span><div><b>Travou na matemática? Sem problema.</b><small>Kit de sobrevivência: frações, regra de três, potências de 10, isolar a incógnita, converter unidades, gráficos e seno/cosseno — com exemplo e desafio rapidinho.</small></div><i>Abrir o kit →</i></a>
   <h2>Como cada capítulo é organizado</h2><div class="partes">${PARTES.map((p,i)=>`<div class="parte"><span>${i+1}</span><b>${p[0]}</b><p>${p[1]}</p></div>`).join('')}</div>
   <h2>Seu progresso</h2>${progHTML()}
   <h2>Sumário · 1ª série — Mecânica</h2>${blocos.map(b=>`<h3 class="unit">${b}</h3><div class="grid">${T.filter(t=>t.bloco===b).map(cardT).join('')}</div>`).join('')}
@@ -1193,7 +1201,7 @@ const pages={
   app.innerHTML=`<div class="crumb"><a href="#aulas">Mecânica</a> › ${t.bloco} › Capítulo ${t.n}</div>
   <div class="thead">${ico(t.id)}<div><span class="tag">Capítulo ${t.n}</span><h1>${t.titulo}</h1></div></div><p class="lead">${t.resumo}</p>
   <div class="sub">${SECS.map(([s,l])=>`<button type="button" data-go="${s}">${l}</button>`).join('')}</div>
-  <section id="sec-abre" class="abre"><span class="tag">Para começar</span><p>${B.abre||t.resumo}</p></section>
+  <section id="sec-abre" class="abre"><span class="tag">Para começar</span><p>${B.abre||t.resumo}</p><button type="button" class="lnk rapido" data-go="sec-resumo">⚡ Sem tempo? Veja o resumo em 1 minuto</button>${usoHTML(t)}</section>
   <section id="sec-aula"><h2>Teoria e história</h2><p class="note" style="margin-top:0">Toda fórmula tem uma história: os trechos em destaque contam como cada ideia surgiu.</p>${t.aula.map((s,i)=>{const P=((window.TECIDA||{})[t.id]||{})[i];return `<div class="block"><h3 class="bh">${s.h}</h3>${P?`<div class="ponte"><span class="cy">${P[0]}</span><p>${P[1]}</p></div>`:''}${s.t}</div>`}).join('')}
   ${(window.HISTORIAS||{})[t.id]?`<div class="moral"><b>E o que isso tem a ver com você?</b><p>${window.HISTORIAS[t.id].moral}</p></div>`:''}
   ${B.hist?`<details class="quem"><summary>Quem é quem neste capítulo</summary><div class="people">${B.hist.p.map(p=>`<div class="person"><span class="py">${p[2]<0?-p[2]+' a.C.':p[2]}</span><b>${p[0]}</b><small>${p[1]}</small><p>${p[3]}</p></div>`).join('')}</div></details>`:''}
@@ -1258,9 +1266,79 @@ pages.imprimir=function(id){POPT.cap=id&&byId(id)?id:"";
   if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));a.download=nome+'.html';document.body.appendChild(a);a.click();a.remove();st.textContent='Arquivo baixado. Abra-o no navegador para imprimir ou salvar em PDF.';return}
   try{const dl=await claude.use('downloads');if(!dl)throw 0;await dl.save({filename:nome+'.html',data:new Blob([doc],{type:'text/html'})});st.textContent='Arquivo baixado. Abra-o no navegador para imprimir ou salvar em PDF.'}
   catch(e){if(e&&e.code==='declined'){st.textContent='Download cancelado.';return}try{window.print()}catch(_){}st.textContent='Não foi possível baixar aqui. Abra o livro pelo navegador (celular ou computador) e tente de novo.'}})};
+
+/* ---------- Kit de sobrevivência matemática ---------- */
+const KIT=[
+ {id:'frac',t:'Divisão e frações',ico:'➗',onde:'v = d/t · a = Δv/Δt · P = F/A',
+  exp:'Em física, uma fração quase sempre quer dizer <b>“quanto de uma coisa para cada uma da outra”</b>. 60 km/h significa 60 km <b>para cada</b> 1 hora. Por isso velocidade é distância <b>dividida</b> por tempo.',
+  ex:['Um carro anda 150 km em 2 h. Qual a velocidade média?','v = d ÷ t','v = 150 ÷ 2','<span class="fx">v = 75 km/h</span> → 75 km a cada hora'],
+  q:{e:'Um ciclista percorre 30 m em 6 s. Quantos metros ele anda por segundo?',o:['5 m/s','24 m/s','36 m/s','180 m/s'],c:0,r:'v = 30 ÷ 6 = 5 m/s. Multiplicar (180) ou somar (36) não faz sentido: queremos quanto ele anda <b>em cada</b> segundo.'}},
+ {id:'regra',t:'Regra de três',ico:'⚖️',onde:'proporções · conversões · gangorra · prensa hidráulica',
+  exp:'Quando duas grandezas crescem juntas na mesma proporção, monte uma tabelinha e <b>multiplique cruzado</b>. Se uma dobra, a outra também dobra.',
+  ex:['Em 2 h o carro anda 120 km. Quanto anda em 5 h (mesma velocidade)?','2 h → 120 km','5 h → x','2·x = 5·120  →  2x = 600','<span class="fx">x = 300 km</span>'],
+  q:{e:'Uma torneira enche 4 baldes em 10 minutos. Quantos baldes enche em 25 minutos?',o:['8','10','16','100'],c:1,r:'4 → 10 e x → 25. Cruzando: 10x = 4·25 = 100, então x = 10 baldes.'}},
+ {id:'pot',t:'Potências de 10 e notação científica',ico:'🔟',onde:'velocidade da luz · massa da Terra · tamanho do átomo',
+  exp:'Para números gigantes ou minúsculos, escrevemos <b>um número de 1 a 9,99… vezes uma potência de 10</b>. O expoente diz quantas casas a vírgula andou: positivo para números grandes, negativo para pequenos.',
+  ex:['Velocidade da luz: 300 000 000 m/s','A vírgula anda 8 casas para a esquerda','<span class="fx">3 · 10⁸ m/s</span>','E 0,002 m? A vírgula anda 3 casas para a direita → <span class="fx">2 · 10⁻³ m</span>'],
+  q:{e:'Como se escreve 45 000 em notação científica?',o:['45 · 10³','4,5 · 10⁴','4,5 · 10³','0,45 · 10⁵'],c:1,r:'O número da frente precisa ficar entre 1 e 10: 4,5. A vírgula andou 4 casas → 4,5 · 10⁴. (45 · 10³ vale o mesmo, mas não está em notação científica.)'}},
+ {id:'isolar',t:'Isolar a incógnita',ico:'🔍',onde:'S = S₀ + v·t · F = m·a · v = v₀ + a·t',
+  exp:'Para achar uma letra, faça <b>a operação contrária</b> dos dois lados: o que está somando passa subtraindo; o que está multiplicando passa dividindo. É como desfazer o que foi feito, na ordem inversa.',
+  ex:['F = m · a. Quero a aceleração.','O m está multiplicando o a…','…então passa dividindo:','<span class="fx">a = F ÷ m</span>','Com F = 20 N e m = 4 kg → a = 5 m/s²'],
+  q:{e:'Em S = S₀ + v·t, com S = 100 m, S₀ = 20 m e v = 10 m/s, quanto vale t?',o:['2 s','8 s','12 s','800 s'],c:1,r:'100 = 20 + 10t → 100 − 20 = 10t → 80 = 10t → t = 80 ÷ 10 = 8 s.'}},
+ {id:'conv',t:'Converter unidades',ico:'🔄',onde:'km/h ↔ m/s · minutos → segundos · gramas → kg',
+  exp:'O segredo do km/h para m/s é o número <b>3,6</b> (porque 1 km = 1000 m e 1 h = 3600 s). Para outras unidades, pense em quantas pequenas cabem na grande: 1 min = 60 s, 1 kg = 1000 g, 1 m = 100 cm.',
+  ex:['km/h → m/s: <b>divide</b> por 3,6','72 km/h ÷ 3,6 = <span class="fx">20 m/s</span>','m/s → km/h: <b>multiplica</b> por 3,6','10 m/s × 3,6 = <span class="fx">36 km/h</span>'],
+  q:{e:'Um carro a 108 km/h está a quantos m/s?',o:['30 m/s','38,9 m/s','108 m/s','388,8 m/s'],c:0,r:'km/h para m/s divide por 3,6: 108 ÷ 3,6 = 30 m/s.'}},
+ {id:'quad',t:'Quadrado e raiz quadrada',ico:'²√',onde:'Ec = m·v²/2 · v² = v₀² + 2aΔS · h = g·t²/2',
+  exp:'Elevar ao quadrado é multiplicar o número por ele mesmo. A raiz quadrada <b>desfaz</b> o quadrado. Atenção: dobrar a velocidade <b>quadruplica</b> a energia cinética, porque 2² = 4.',
+  ex:['v² = 144. Quanto vale v?','Qual número vezes ele mesmo dá 144?','12 · 12 = 144','<span class="fx">v = 12 m/s</span>'],
+  q:{e:'Se a velocidade de um carro triplica, a energia cinética fica quantas vezes maior?',o:['3 vezes','6 vezes','9 vezes','27 vezes'],c:2,r:'Ec depende de v². Triplicar v → 3² = 9. A energia fica 9 vezes maior (por isso batidas em alta velocidade são tão graves).'}},
+ {id:'graf',t:'Ler gráficos',ico:'📈',onde:'S × t · v × t · a × t',
+  exp:'Dois truques resolvem quase tudo: a <b>inclinação</b> da reta (quanto sobe ÷ quanto anda) e a <b>área</b> embaixo da linha. No gráfico S × t, a inclinação é a velocidade. No v × t, a inclinação é a aceleração e a área é o deslocamento.',
+  ex:['Gráfico v × t: reta de 0 a 20 m/s em 4 s','Inclinação: 20 ÷ 4 = <span class="fx">a = 5 m/s²</span>','Área (triângulo): 4 · 20 ÷ 2','<span class="fx">ΔS = 40 m</span>'],
+  q:{e:'No gráfico S × t, uma reta sobe de 10 m para 50 m entre t = 0 e t = 8 s. Qual a velocidade?',o:['5 m/s','6,25 m/s','40 m/s','80 m/s'],c:0,r:'Inclinação = quanto subiu ÷ quanto andou no tempo = (50 − 10) ÷ 8 = 40 ÷ 8 = 5 m/s.'}},
+ {id:'trig',t:'Seno e cosseno (sem medo)',ico:'📐',onde:'lançamento oblíquo · plano inclinado · vetores',
+  exp:'Num triângulo retângulo, o <b>cosseno</b> “pega” o lado <b>colado</b> ao ângulo e o <b>seno</b> “pega” o lado <b>oposto</b>. Em física: vₓ = v · cos θ (deitado) e vᵧ = v · sen θ (em pé). Decore só três valores: sen 30° = 0,5 · cos 60° = 0,5 · sen 90° = 1.',
+  ex:['Bola chutada a 20 m/s com 30°','vᵧ = 20 · sen 30° = 20 · 0,5','<span class="fx">vᵧ = 10 m/s</span> (para cima)','vₓ = 20 · cos 30° ≈ 20 · 0,87 ≈ <span class="fx">17,4 m/s</span>'],
+  q:{e:'Uma força de 50 N puxa uma caixa com 60° em relação ao chão. Qual a parte horizontal da força? (cos 60° = 0,5)',o:['25 N','43 N','50 N','100 N'],c:0,r:'Horizontal = lado colado ao ângulo → cosseno: 50 · cos 60° = 50 · 0,5 = 25 N.'}}
+];
+const KITMAP={medidas:['pot','conv'],conceitos:['frac','conv'],mu:['frac','isolar','conv','graf'],muv:['isolar','quad','graf'],queda:['quad','isolar'],lancamentos:['trig','quad'],vetores:['trig','quad'],circular:['frac','pot'],newton:['isolar','frac'],aplicacoes:['trig','isolar'],atrito:['isolar','frac'],energia:['quad','isolar'],impulso:['isolar','frac'],gravitacao:['pot','quad'],estatica:['regra','isolar'],hidrostatica:['pot','regra','conv']};
+const USO={medidas:['Ler balança, fita métrica e velocímetro sem errar','Entender números como 3 · 10⁸ m/s (luz) ou 0,000001 m','Cai em quase toda questão de cálculo do ENEM'],
+ conceitos:['Saber se você está parado ou se movendo depende de quem observa (ônibus, trem)','Entender a placa “km 120” da rodovia','Diferenciar o caminho percorrido do deslocamento no GPS'],
+ mu:['Calcular quanto tempo leva uma viagem','Entender radares e lombadas eletrônicas','O ENEM adora: velocidade média, encontro e ultrapassagem'],
+ muv:['Entender a distância de frenagem e por que não colar no carro da frente','Arrancada de carro, moto e corrida de 100 m','Ler gráficos de velocidade × tempo'],
+ queda:['Por que o celular cai mais rápido que uma folha (culpa do ar!)','Tempo de queda de objetos e segurança em obras','Paraquedismo e esportes radicais'],
+ lancamentos:['Chute de futebol, arremesso de basquete e saque de vôlei','Jato de água da mangueira e chafarizes','Jogos de celular de arremesso usam essas mesmas contas'],
+ vetores:['GPS e navegação: direção e sentido importam','Avião com vento lateral, barco atravessando o rio','A base de forças, velocidades e de quase toda a física'],
+ circular:['Marchas da bicicleta e engrenagens','Por que o carro derrapa na curva','Satélites e o giro da Terra'],
+ newton:['Por que o cinto de segurança salva vidas (inércia)','Foguetes e a ação e reação','Por que é mais difícil empurrar um carro do que uma bicicleta'],
+ aplicacoes:['Elevador: por que você se sente mais pesado quando ele arranca para cima','Rampas de acessibilidade e escorregadores','Cabos, roldanas e polias em obras'],
+ atrito:['Por que pneu careca e pista molhada são perigosos','Paraquedas e resistência do ar','Curvas de estrada e de pista de corrida'],
+ energia:['Conta de luz: o kWh é energia!','Hidrelétricas: energia potencial virando eletricidade','Por que a montanha-russa nunca passa da altura da primeira subida'],
+ impulso:['Air bag e capacete: aumentar o tempo do impacto salva vidas','Perícia de acidentes de trânsito','Foguetes, bilhar e patins'],
+ gravitacao:['Por que a Lua não cai na Terra','Satélites de GPS, internet e TV','Marés e o movimento dos planetas'],
+ estatica:['Gangorra, tesoura, alicate e chave de roda (alavancas)','Prédios e pontes que não caem','Carregar peso do jeito certo para proteger a coluna'],
+ hidrostatica:['Por que um navio de ferro flutua','A dor no ouvido ao mergulhar e no avião','Freio hidráulico e elevador de carro do posto']};
+const kitById=id=>KIT.find(k=>k.id===id);
+let kitAns={};try{kitAns=JSON.parse(localStorage.getItem('fis-kit')||'{}')}catch(e){}
+function kitCard(k){const a=kitAns[k.id],q=k.q;return `<section class="kitc" id="kit-${k.id}"><div class="kith"><span class="kico">${k.ico}</span><div><h2>${k.t}</h2><p class="kon">Aparece em: ${k.onde}</p></div></div>
+ <p>${k.exp}</p><div class="caderno kex"><b class="mk">Exemplo</b>${k.ex.map(x=>`<div>${x}</div>`).join('')}</div>
+ <div class="kq"><b>Tente você</b><p>${q.e}</p><div class="opts">${q.o.map((o,j)=>{let cl='';if(a!==undefined){if(j===q.c)cl='ok';else if(j===a)cl='no'}return `<button type="button" class="${cl}" data-kit="${k.id}" data-j="${j}" ${a!==undefined?'disabled':''}>${'abcd'[j]}) ${o}</button>`}).join('')}</div>
+ ${a!==undefined?`<div class="fb">${a===q.c?'<b style="color:var(--ok)">Mandou bem!</b> ':'<b style="color:var(--coral)">Quase! Errar faz parte de aprender.</b> '}${q.r} <button type="button" class="lnk" data-kitr="${k.id}">Tentar de novo</button></div>`:''}</div></section>`}
+pages.kit=function(sub){const ok=KIT.filter(k=>kitAns[k.id]===k.q.c).length;app.innerHTML=`<p class="crumb"><a href="#inicio">Início</a> › Kit de matemática</p><h1>🧰 Kit de sobrevivência matemática</h1>
+ <p class="lead">Travou na conta? Acontece com todo mundo. Aqui estão as 8 ferramentas de matemática que a física mais usa, explicadas do jeito mais simples possível, cada uma com um exemplo e um desafio rapidinho.</p>
+ <div class="kitnav">${KIT.map(k=>`<button type="button" data-kgo="${k.id}" class="${kitAns[k.id]===k.q.c?'ok':''}">${k.ico} ${k.t}</button>`).join('')}</div><p class="score">${ok?`Você já acertou ${ok} de ${KIT.length} desafios.`:'Comece por qualquer uma — não precisa seguir a ordem.'}</p>
+ ${KIT.map(kitCard).join('')}`;if(sub)setTimeout(()=>{const e=document.getElementById('kit-'+sub);if(e)e.scrollIntoView({block:'start'})},60)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kit],[data-kitr],[data-kgo]');if(!b)return;
+ if(b.dataset.kgo){const el=document.getElementById('kit-'+b.dataset.kgo);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const id=b.dataset.kit||b.dataset.kitr;if(b.dataset.kitr)delete kitAns[id];else kitAns[id]=+b.dataset.j;try{localStorage.setItem('fis-kit',JSON.stringify(kitAns))}catch(er){}
+ const sec=document.getElementById('kit-'+id);if(sec){const tmp=document.createElement('div');tmp.innerHTML=kitCard(kitById(id));sec.replaceWith(tmp.firstElementChild)}
+ const nav=document.querySelector(`.kitnav [data-kgo="${id}"]`);if(nav)nav.classList.toggle('ok',kitAns[id]===kitById(id).q.c)});
+function usoHTML(t){const u=USO[t.id],k=KITMAP[t.id]||[];return (u?`<div class="uso"><b>🌍 Para que serve?</b><ul>${u.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+(k.length?`<div class="kitlink"><span>🧰 Travou na conta? Revise:</span>${k.map(id=>{const q=kitById(id);return `<a href="#kit-${id}">${q.ico} ${q.t}</a>`}).join('')}</div>`:'')}
+
 function route(){mounted=[];window._gameJump=null;curT=null;readColors();const h0=location.hash.slice(1)||'inicio',h=h0.startsWith('imprimir')?'imprimir':h0,m=h.match(/^([tsl])-(.+)$/);
- if(h==='imprimir')pages.imprimir(h0.slice(9));else if(m)pages[m[1]](m[2]);else(pages[h]||pages.inicio)();
- const cur=m&&m[1]==='t'?h:(m?{s:'simuladores',l:'listas'}[m[1]]:(pages[h]?h:'inicio'));
+ if(h==='imprimir')pages.imprimir(h0.slice(9));else if(h.startsWith('kit'))pages.kit(h.slice(4));else if(m)pages[m[1]](m[2]);else(pages[h]||pages.inicio)();
+ const cur=m&&m[1]==='t'?h:(m?{s:'simuladores',l:'listas'}[m[1]]:(h.startsWith('kit')?'kit':pages[h]?h:'inicio'));
  side.innerHTML=sideHTML(cur);setToc(!!(m&&m[1]==='t'));
  const sec=m?{t:'aulas',s:'simuladores',l:'listas'}[m[1]]:h;
  document.querySelectorAll('nav.main a,nav.bot a').forEach(a=>{if(a.getAttribute('href')==='#'+sec)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
