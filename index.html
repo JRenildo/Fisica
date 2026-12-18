@@ -334,7 +334,7 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 <script src="conteudo.js"></script>
 <script src="livro.js"></script>
 <script src="historias.js"></script>
-<script src="vestibulares.js"></script>
+<script src="vestibulares.js"></script><script src="questoes.js"></script>
 <script>
 {
 const T=window.CONTEUDO||[];
@@ -1020,7 +1020,7 @@ function vidL(t){const u=YT(t.video);return u?`<a class="yt big" href="${u}" tar
 let lmode=(()=>{try{return localStorage.getItem('fis-lmode')}catch(e){}})()||(innerWidth<700?'um':'folha');
 const li={},rs={},lvl={};
 /* junta os exercícios de nível 1 do livro com a lista do tema e marca o nível de cada questão */
-T.forEach(t=>{const B=(window.LIVRO||{})[t.id]||{};t.B=B;if(t._m)return;t._m=1;
+T.forEach(t=>{const B=(window.LIVRO||{})[t.id]||{};t.B=B;if(t._m)return;t._m=1;const QQ=(window.QUESTOES||{})[t.id];if(QQ){B.n1=QQ.n1;t.lista=[...t.lista.filter(q=>!/^Estilo/.test(q.f)),...QQ.n2.map(q=>({f:'Lista do professor',...q}))]}
  const rest=[...t.lista,...((window.VEST||{})[t.id]||[])].map(q=>({...q,nv:q.nv||(/^(Estilo|Lista do professor)/.test(q.f)?2:3)})).sort((a,b)=>a.nv-b.nv);
  t.lista=[...(B.n1||[]).map(q=>({...q,nv:1,f:q.f||'Fixação'})),...rest]});
 const LV={1:['Nível 1','Fixação'],2:['Nível 2','Aplicação'],3:['Nível 3','ENEM e vestibulares']};
