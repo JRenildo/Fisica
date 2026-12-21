@@ -316,6 +316,14 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 .kex{margin:12px 0;padding:14px 18px}.kex div{margin:4px 0}.kq{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.kq>b{color:var(--sun)}.lnk{background:none;border:0;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
 .rapido{display:block;margin:10px 0 0;font-size:15px}.uso{margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(0,0,0,.18)}.uso ul{margin:6px 0 0;padding-left:20px}.uso li{margin:3px 0}.kitlink{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}.kitlink span{color:var(--mute);font-weight:700}.kitlink a,.khint{padding:6px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ok);text-decoration:none;font-weight:700;font-size:14px}.khint{display:inline-block;margin-top:6px}
 .vaula{margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px}.vaula summary,.vaula.soon{display:flex;gap:14px;align-items:center;cursor:pointer;list-style:none}.vaula summary::-webkit-details-marker{display:none}.vaula.soon{cursor:default;opacity:.85}.vico{font-size:28px;width:50px;height:50px;display:grid;place-items:center;border-radius:14px;background:var(--panel2);flex:none}.vaula b{display:block}.vaula small{color:var(--mute);font-size:14px}.vframe{position:relative;aspect-ratio:16/9;margin:14px 0 8px;border-radius:12px;overflow:hidden;background:#000}.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.askb{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--ok));color:#0d1b2a;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}.askb i,.askp header i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0d1b2a;color:var(--blue);font-weight:800;font-size:15px;flex:none}.askb:hover{filter:brightness(1.08)}
+.askp{position:fixed;right:18px;bottom:84px;z-index:85;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 16px 48px rgba(0,0,0,.55);overflow:hidden}.askp[hidden]{display:none}
+.askp header{display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}.askp header b{display:block}.askp header small{color:var(--mute);font-size:13px}.askx{margin-left:auto;background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer;padding:6px}
+.askm{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.msg{max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.5;font-size:15px}.msg.bot{background:var(--panel2);border-top-left-radius:4px}.msg.me{align-self:flex-end;background:rgba(63,208,232,.18);border-top-right-radius:4px}.msg a{color:var(--ok)}.askok{margin-top:6px;color:var(--mute);font-size:13px}
+.askc{max-height:38%;overflow:auto;padding:8px 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}.askt{width:100%;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.askc button{text-align:left;font-size:13px;padding:7px 10px;border-radius:12px;min-height:0}.asks{width:100%;font-size:13px;color:var(--mute)}.asks select{margin-left:4px;font:inherit;font-size:13px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px}
+.askf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}.askf input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}.askf button{width:46px;border:0;border-radius:12px;background:var(--blue);color:#0d1b2a;font-size:18px;cursor:pointer}
+@media(max-width:860px){.askb{bottom:82px;right:12px;padding:6px}.askb span{display:none}.askp{right:12px;bottom:140px;height:min(540px,calc(100vh - 170px))}}
+body.apres .askb,body.apres .askp{display:none!important}@media print{.askb,.askp{display:none!important}}
 @media print{.abar,.abtn{display:none!important}}
 </style>
 </head>
@@ -328,6 +336,8 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 <button type="button" class="abtn" data-apres title="Modo apresentação (TV ou projetor)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Apresentar</span></button>
 </div></header>
 <div class="abar" role="toolbar" aria-label="Modo apresentação"><button type="button" data-ap="prev" title="Capítulo anterior (←)">◀</button><button type="button" data-ap="next" title="Próximo capítulo (→)">▶</button><button type="button" data-ap="menos" title="Diminuir (−)">A−</button><span class="zv"></span><button type="button" data-ap="mais" title="Aumentar (+)">A+</button><button type="button" data-ap="full" title="Tela cheia (F)">⛶</button><button type="button" data-ap="sair" title="Sair (Esc)">✕ Sair</button></div>
+<button type="button" class="askb" aria-label="Pergunte ao Prof. Renildo" aria-expanded="false"><i>JR</i><span>Dúvida?</span></button>
+<section class="askp" role="dialog" aria-label="Pergunte ao Prof. Renildo" hidden><header><i>JR</i><div><b>Pergunte ao Prof. Renildo</b><small>Tira-dúvidas do livro de Física</small></div><button type="button" class="askx" aria-label="Fechar">✕</button></header><div class="askm" aria-live="polite"></div><div class="askc"></div><form class="askf"><input type="text" maxlength="200" placeholder="Escreva sua dúvida de Física…" aria-label="Sua dúvida"><button type="submit" aria-label="Enviar">➤</button></form></section>
 <div class="shell"><aside id="side" class="side" aria-label="Sumário do livro"></aside><main id="app"></main><nav id="toc" class="toc" aria-label="Neste capítulo"></nav></div>
 <div class="scrim" data-drawer-close></div>
 <nav class="bot" aria-label="Seções"><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Início</a><button type="button" data-drawer><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-5a3 3 0 00-3 3"/><path d="M20 5v13h-6"/></svg>Sumário</button><a href="#simuladores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>Laboratório</a><a href="#listas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Exercícios</a></nav>
@@ -335,7 +345,7 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 <script src="conteudo.js"></script>
 <script src="livro.js"></script>
 <script src="historias.js"></script>
-<script src="vestibulares.js"></script><script src="questoes.js"></script><script src="videos.js"></script>
+<script src="vestibulares.js"></script><script src="questoes.js"></script><script src="videos.js"></script><script src="duvidas.js"></script>
 <script>
 {
 const T=window.CONTEUDO||[];
@@ -1150,6 +1160,29 @@ sres.addEventListener('click',e=>{const a=e.target.closest('a.bhit');if(!a)retur
 document.addEventListener('click',e=>{if(e.target.closest('[data-search]'))openSearch();else if(e.target===sdlg||e.target.closest('[data-close]'))closeSearch()});
 
 document.addEventListener('click',e=>{if(!e.target.closest('[data-autor]'))return;document.body.classList.remove('drawer');const go=()=>{const a=document.getElementById('autor');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})};if(document.getElementById('autor'))go();else{location.hash='#inicio';setTimeout(go,350)}});
+
+/* ---------- Pergunte ao Prof. Renildo (dúvidas frequentes, sem IA) ---------- */
+(()=>{const D=window.DUVIDAS||{},B=document.querySelector('.askb'),P=document.querySelector('.askp'),M=P.querySelector('.askm'),Cc=P.querySelector('.askc'),F=P.querySelector('.askf'),I=F.querySelector('input');
+ const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const capAtual=()=>{const h=location.hash.slice(1),m=h.match(/^[tl]-(.+)$/);if(m&&D[m[1]])return m[1];const s=h.match(/^s-(.+)$/);if(s&&window.SIMS&&SIMS[s[1]]&&D[SIMS[s[1]].tema])return SIMS[s[1]].tema;return'geral'};
+ const nome=id=>{if(id==='geral')return'Sobre o livro';const t=(window.CONTEUDO||[]).find(x=>x.id===id);return t?t.titulo:id};
+ const add=(who,h)=>{const d=document.createElement('div');d.className='msg '+who;d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight};
+ const chips=cap=>{const L=D[cap]||[];Cc.innerHTML=`<div class="askt">${cap==='geral'?'Dúvidas comuns':'Dúvidas comuns · '+esc(nome(cap))}</div>${L.map((d,i)=>`<button type="button" data-aq="${cap}|${i}">${esc(d.q)}</button>`).join('')}<label class="asks">Outro assunto: <select>${Object.keys(D).map(k=>`<option value="${k}"${k===cap?' selected':''}>${esc(nome(k))}</option>`).join('')}</select></label>`};
+ const resp=d=>add('bot',d.r+'<div class="askok">Ajudou? Se ainda ficou dúvida, leva para a aula que a gente resolve junto! 💪</div>');
+ function busca(txt,cap){const t=' '+norm(txt)+' ',out=[];for(const k in D)D[k].forEach((d,i)=>{let sc=0;d.k.forEach(w=>{if(t.includes(norm(w)))sc+=2+w.length/12});norm(d.q).split(/\W+/).filter(w=>w.length>4).forEach(w=>{if(t.includes(w))sc+=.6});if(sc&&k===cap)sc+=.8;if(sc)out.push({sc,d,k,i})});return out.sort((a,b)=>b.sc-a.sc)}
+ function abrir(){P.hidden=false;B.setAttribute('aria-expanded','true');const cap=capAtual();if(!M.childElementCount)add('bot','E aí! 👋 Sou o assistente do livro do <b>Prof. Renildo</b>. Escolha uma das dúvidas comuns abaixo ou escreva a sua — <b>só sobre Física e o livro</b>, combinado?');chips(cap);setTimeout(()=>I.focus(),50)}
+ function fechar(){P.hidden=true;B.setAttribute('aria-expanded','false')}
+ B.addEventListener('click',()=>P.hidden?abrir():fechar());P.querySelector('.askx').addEventListener('click',fechar);
+ Cc.addEventListener('click',e=>{const b=e.target.closest('[data-aq]');if(!b)return;const[k,i]=b.dataset.aq.split('|'),d=D[k][+i];add('me',esc(d.q));resp(d)});
+ Cc.addEventListener('change',e=>{if(e.target.tagName==='SELECT')chips(e.target.value)});
+ F.addEventListener('submit',e=>{e.preventDefault();const txt=I.value.trim();if(!txt)return;I.value='';add('me',esc(txt));const cap=capAtual(),R=busca(txt,cap);
+  if(R.length&&R[0].sc>=2){resp(R[0].d);const outras=R.slice(1,3).filter(r=>r.sc>=2);if(outras.length)add('bot','Talvez você também queira ver: '+outras.map(r=>`<button type="button" class="lnk" data-aq="${r.k}|${r.i}">${esc(r.d.q)}</button>`).join(' · '))}
+  else add('bot','Hmm, essa eu ainda não sei responder por aqui. 🤔 Eu só tiro dúvidas sobre o <b>livro de Física</b>. Tente escrever com outras palavras (ex.: “Torricelli”, “atrito”, “km/h para m/s”) ou escolha uma das dúvidas abaixo. Se for outra coisa, <b>leva para a aula</b>!')});
+ M.addEventListener('click',e=>{const b=e.target.closest('[data-aq]');if(!b)return;const[k,i]=b.dataset.aq.split('|'),d=D[k][+i];add('me',esc(d.q));resp(d)});
+ addEventListener('hashchange',()=>{if(!P.hidden)chips(capAtual())});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden)fechar()});
+})();
 /* ---------- modo apresentação ---------- */
 (()=>{const B=document.body,zv=document.querySelector('.abar .zv');let z=0,ti;
  const auto=()=>Math.max(1,Math.min(2.4,Math.round(innerWidth/1000*10)/10));
