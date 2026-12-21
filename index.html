@@ -325,6 +325,7 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 @media(max-width:860px){.askb{bottom:82px;right:12px;padding:6px}.askb span{display:none}.askp{right:12px;bottom:140px;height:min(540px,calc(100vh - 170px))}}
 body.apres .askb,body.apres .askp{display:none!important}@media print{.askb,.askp{display:none!important}}
 .olimp .oc{position:relative}.oico{font-size:34px;display:block;margin-bottom:6px}.olimp h3{font-size:24px;margin:4px 0}
+.fontes ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}.fontes li{margin:6px 0;line-height:1.5}.fontes a{color:var(--blue);font-weight:700}
 @media print{.abar,.abtn{display:none!important}}
 </style>
 </head>
@@ -1255,6 +1256,8 @@ const pages={
   <section id="sec-aula"><h2>Teoria e história</h2><p class="note" style="margin-top:0">Toda fórmula tem uma história: os trechos em destaque contam como cada ideia surgiu.</p>${t.aula.map((s,i)=>{const P=((window.TECIDA||{})[t.id]||{})[i];return `<div class="block"><h3 class="bh">${s.h}</h3>${P?`<div class="ponte"><span class="cy">${P[0]}</span><p>${P[1]}</p></div>`:''}${s.t}</div>`}).join('')}
   ${(window.HISTORIAS||{})[t.id]?`<div class="moral"><b>E o que isso tem a ver com você?</b><p>${window.HISTORIAS[t.id].moral}</p></div>`:''}
   ${B.hist?`<details class="quem"><summary>Quem é quem neste capítulo</summary><div class="people">${B.hist.p.map(p=>`<div class="person"><span class="py">${p[2]<0?-p[2]+' a.C.':p[2]}</span><b>${p[0]}</b><small>${p[1]}</small><p>${p[3]}</p></div>`).join('')}</div></details>`:''}
+  ${(window.HISTORIAS||{})[t.id]?`<details class="quem"><summary>📖 Ler a história completa</summary><div class="story">${window.HISTORIAS[t.id].cenas.map(c=>`<div class="cena"><span class="cy">${c[0]}</span><div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('')}</div></details>`:''}
+  ${B.hist&&B.hist.fontes?`<details class="quem fontes"><summary>📚 Para saber mais (fontes desta história)</summary><ul>${B.hist.fontes.map(f=>`<li>${f[0]}${f[1]?` <a href="${f[1]}" target="_blank" rel="noopener">Ler ↗</a>`:''}</li>`).join('')}</ul></details>`:''}
   <p><button type="button" class="pri gosim" data-go="sec-sim">Testar no laboratório ↓</button></p></section>
   ${B.deduc?`<section id="sec-deduc"><h2>De onde vem a fórmula</h2><p class="note" style="margin-top:0">Tente prever o próximo passo antes de revelá-lo.</p><div id="deducbox">${deducHTML(t)}</div></section>`:''}
   <section id="sec-sim"><h2>Laboratório</h2>${L.length>1?`<div class="simtabs" role="tablist">${L.map((x,j)=>`<button type="button" role="tab" data-st="${j}" aria-selected="${j===0}">${SIMS[x.id]?SIMS[x.id].nome:x.id}</button>`).join('')}</div>`:''}<div id="tsim"></div>${phetHTML(t)}</section>

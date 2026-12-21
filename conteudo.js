@@ -144,7 +144,7 @@ window.CONTEUDO = [
  resumo:'Movimentos verticais sob a gravidade: um MUV com aceleração g.',
  sim:{id:'queda'}, sims:[{id:'queda'},{id:'corredor'}],
  aula:[
-  {h:'Queda livre', t:`<p>Aristóteles dizia que corpos mais pesados caem mais rápido. <b>Galileu</b> refutou: sem a resistência do ar, todos os corpos caem com a mesma aceleração, a <b>aceleração da gravidade</b> (g ≈ 9,8 m/s², usamos g = 10 m/s²).</p><p>A queda livre é um <b>MUV</b> com v₀ = 0 e a = g:</p><div class="f">h = g·t²/2</div><div class="f">v = g·t</div><div class="f">v² = 2·g·h</div>`},
+  {h:'Queda livre', t:`<p>Aristóteles pensava que, no ar ou na água, os corpos mais pesados caem mais rápido. <b>Galileu</b> mostrou que, sem a resistência do ar, todos os corpos caem com a mesma aceleração, a <b>aceleração da gravidade</b> (g ≈ 9,8 m/s², usamos g = 10 m/s²).</p><p>A queda livre é um <b>MUV</b> com v₀ = 0 e a = g:</p><div class="f">h = g·t²/2</div><div class="f">v = g·t</div><div class="f">v² = 2·g·h</div>`},
   {h:'Lançamento vertical para cima', t:`<p>Orientando a trajetória para cima, a aceleração é −g:</p><div class="f">v = v₀ − g·t</div><div class="f">h = h₀ + v₀·t − g·t²/2</div><ul><li>Na altura máxima, <b>v = 0</b>.</li><li>Tempo de subida: <b>t<sub>s</sub> = v₀/g</b>.</li><li>Altura máxima: <b>H = v₀²/(2g)</b>.</li><li>Sem ar: tempo de subida = tempo de descida, e o corpo volta ao ponto de partida com a mesma velocidade (em módulo).</li></ul>`}
  ],
  exemplos:[
