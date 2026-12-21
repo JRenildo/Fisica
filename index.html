@@ -315,6 +315,7 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 .kitc{margin:26px 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);scroll-margin-top:80px}.kith{display:flex;gap:14px;align-items:center;margin-bottom:8px}.kith h2{margin:0;font-size:22px}.kico{font-size:30px;width:54px;height:54px;display:grid;place-items:center;border-radius:14px;background:var(--panel2);flex:none}.kon{margin:2px 0 0;color:var(--blue);font-size:13px;font-weight:700}
 .kex{margin:12px 0;padding:14px 18px}.kex div{margin:4px 0}.kq{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.kq>b{color:var(--sun)}.lnk{background:none;border:0;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
 .rapido{display:block;margin:10px 0 0;font-size:15px}.uso{margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(0,0,0,.18)}.uso ul{margin:6px 0 0;padding-left:20px}.uso li{margin:3px 0}.kitlink{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}.kitlink span{color:var(--mute);font-weight:700}.kitlink a,.khint{padding:6px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ok);text-decoration:none;font-weight:700;font-size:14px}.khint{display:inline-block;margin-top:6px}
+.vaula{margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px}.vaula summary,.vaula.soon{display:flex;gap:14px;align-items:center;cursor:pointer;list-style:none}.vaula summary::-webkit-details-marker{display:none}.vaula.soon{cursor:default;opacity:.85}.vico{font-size:28px;width:50px;height:50px;display:grid;place-items:center;border-radius:14px;background:var(--panel2);flex:none}.vaula b{display:block}.vaula small{color:var(--mute);font-size:14px}.vframe{position:relative;aspect-ratio:16/9;margin:14px 0 8px;border-radius:12px;overflow:hidden;background:#000}.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media print{.abar,.abtn{display:none!important}}
 </style>
 </head>
@@ -334,7 +335,7 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 <script src="conteudo.js"></script>
 <script src="livro.js"></script>
 <script src="historias.js"></script>
-<script src="vestibulares.js"></script><script src="questoes.js"></script>
+<script src="vestibulares.js"></script><script src="questoes.js"></script><script src="videos.js"></script>
 <script>
 {
 const T=window.CONTEUDO||[];
@@ -1027,6 +1028,12 @@ const LV={1:['Nível 1','Fixação'],2:['Nível 2','Aplicação'],3:['Nível 3',
 const passos=q=>q.p||String(q.r).split(/(?<=[.!])\s+(?=[A-ZÁÉÍÓÚÇ<a-z]\)|[A-ZÁÉÍÓÚÇ<])/).filter(x=>x.trim());
 const optsHTML=(t,q,k,a)=>`<div class="opts">${q.o.map((o,j)=>{let cl='';if(a!==undefined){if(j===q.c)cl='ok';else if(j===a)cl='no'}return `<button type="button" class="${cl}" data-k="${k}" data-j="${j}" ${a!==undefined?'disabled':''}>${'abcde'[j]}) ${o}</button>`}).join('')}</div>`;
 const lvBadge=n=>`<span class="lv lv${n}">${LV[n][0]}</span>`;
+
+/* ---------- videoaula do capítulo ---------- */
+const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
+function videoHTML(t){const V=(window.VIDEOS||{})[t.id]||{},id=ytId(V.aula);
+ if(!id)return `<div class="vaula soon"><span class="vico">🎬</span><div><b>Videoaula com o Prof. Renildo</b><small>Em produção — em breve você vai poder assistir à explicação deste capítulo aqui.</small></div></div>`;
+ return `<details class="vaula"><summary><span class="vico">🎬</span><div><b>${V.titulo||'Videoaula com o Prof. Renildo'}</b><small>Prefere ver a explicação em vídeo? Toque para assistir.</small></div></summary><div class="vframe"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${id}" title="Videoaula: ${t.titulo}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><a class="khint" href="https://youtu.be/${id}" target="_blank" rel="noopener">Abrir no YouTube ↗</a></details>`}
 const OKMSG=['Acertou!','Mandou bem!','Isso aí! 🎯','Na mosca!','Excelente!'],NOMSG=['Quase! Errar faz parte de aprender.','Não foi dessa vez — bora entender o porquê.','Ainda não, mas você está no caminho.','Tudo bem errar: é assim que se aprende.'];
 const kitHint=t=>{const k=(KITMAP[t.id]||[])[0];return k?`<a class="khint" href="#kit-${k}">🧰 Travou na conta? Revise ${kitById(k).t.toLowerCase()}</a>`:''};
 function listaHTML(t){const all=t.lista,f=lvl[t.id]||0,idx=all.map((q,i)=>i).filter(i=>!f||all[i].nv===f);
@@ -1201,7 +1208,7 @@ const pages={
   app.innerHTML=`<div class="crumb"><a href="#aulas">Mecânica</a> › ${t.bloco} › Capítulo ${t.n}</div>
   <div class="thead">${ico(t.id)}<div><span class="tag">Capítulo ${t.n}</span><h1>${t.titulo}</h1></div></div><p class="lead">${t.resumo}</p>
   <div class="sub">${SECS.map(([s,l])=>`<button type="button" data-go="${s}">${l}</button>`).join('')}</div>
-  <section id="sec-abre" class="abre"><span class="tag">Para começar</span><p>${B.abre||t.resumo}</p><button type="button" class="lnk rapido" data-go="sec-resumo">⚡ Sem tempo? Veja o resumo em 1 minuto</button>${usoHTML(t)}</section>
+  <section id="sec-abre" class="abre"><span class="tag">Para começar</span><p>${B.abre||t.resumo}</p><button type="button" class="lnk rapido" data-go="sec-resumo">⚡ Sem tempo? Veja o resumo em 1 minuto</button>${usoHTML(t)}</section>${videoHTML(t)}
   <section id="sec-aula"><h2>Teoria e história</h2><p class="note" style="margin-top:0">Toda fórmula tem uma história: os trechos em destaque contam como cada ideia surgiu.</p>${t.aula.map((s,i)=>{const P=((window.TECIDA||{})[t.id]||{})[i];return `<div class="block"><h3 class="bh">${s.h}</h3>${P?`<div class="ponte"><span class="cy">${P[0]}</span><p>${P[1]}</p></div>`:''}${s.t}</div>`}).join('')}
   ${(window.HISTORIAS||{})[t.id]?`<div class="moral"><b>E o que isso tem a ver com você?</b><p>${window.HISTORIAS[t.id].moral}</p></div>`:''}
   ${B.hist?`<details class="quem"><summary>Quem é quem neste capítulo</summary><div class="people">${B.hist.p.map(p=>`<div class="person"><span class="py">${p[2]<0?-p[2]+' a.C.':p[2]}</span><b>${p[0]}</b><small>${p[1]}</small><p>${p[3]}</p></div>`).join('')}</div></details>`:''}
