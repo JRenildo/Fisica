@@ -324,6 +324,7 @@ body.apres .abar{display:flex}body.apres.ocioso .abar{opacity:0;pointer-events:n
 .askf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}.askf input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}.askf button{width:46px;border:0;border-radius:12px;background:var(--blue);color:#0d1b2a;font-size:18px;cursor:pointer}
 @media(max-width:860px){.askb{bottom:82px;right:12px;padding:6px}.askb span{display:none}.askp{right:12px;bottom:140px;height:min(540px,calc(100vh - 170px))}}
 body.apres .askb,body.apres .askp{display:none!important}@media print{.askb,.askp{display:none!important}}
+.olimp .oc{position:relative}.oico{font-size:34px;display:block;margin-bottom:6px}.olimp h3{font-size:24px;margin:4px 0}
 @media print{.abar,.abtn{display:none!important}}
 </style>
 </head>
@@ -331,7 +332,7 @@ body.apres .askb,body.apres .askp{display:none!important}@media print{.askb,.ask
 <header><div class="top">
 <button type="button" class="ib menu" data-drawer aria-label="Abrir sumário"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <a class="brand" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>Física com Prof. Renildo</a>
-<nav class="main" aria-label="Seções"><a href="#aulas">Sumário</a><a href="#simuladores">Laboratório</a><a href="#listas">Exercícios</a><a href="#linha-do-tempo">Linha do tempo</a></nav>
+<nav class="main" aria-label="Seções"><a href="#aulas">Sumário</a><a href="#simuladores">Laboratório</a><a href="#listas">Exercícios</a><a href="#linha-do-tempo">Linha do tempo</a><a href="#olimpiadas">Olimpíadas</a></nav>
 <button type="button" class="sbtn" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
 <button type="button" class="abtn" data-apres title="Modo apresentação (TV ou projetor)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Apresentar</span></button>
 </div></header>
@@ -1130,7 +1131,7 @@ function sideHTML(cur){return `<div class="sbook"><b>Física · Prof. Renildo</b
  ${blocos.map(b=>`<div class="sunit">${b}</div>${T.filter(t=>t.bloco===b).map(t=>{const on=cur==='t-'+t.id;return `<a class="sl ch ${on?'on':''}" href="#t-${t.id}"><span class="sn">${t.n}</span><span>${t.titulo}</span>${seen[t.id]?'<i class="ck" aria-label="lido">✓</i>':''}</a>${on?`<div class="ssec">${SECS.map(([id,l])=>`<button type="button" data-go="${id}">${l}</button>`).join('')}</div>`:''}`}).join('')}`).join('')}
  <div class="sgrp">2ª série <span class="soon">em breve</span></div><div class="sgrp">3ª série <span class="soon">em breve</span></div>
  <div class="sgrp">Recursos</div>
- ${[['kit','🧰 Kit de matemática'],['simuladores','Laboratório de simuladores'],['listas','Exercícios por nível'],['linha-do-tempo','Linha do tempo'],['formulario','Formulário'],['imprimir','Apostila para imprimir (PDF)']].map(([h,l])=>`<a class="sl ${cur===h?'on':''}" href="#${h}">${l}</a>`).join('')}`}
+ ${[['kit','🧰 Kit de matemática'],['simuladores','Laboratório de simuladores'],['listas','Exercícios por nível'],['linha-do-tempo','Linha do tempo'],['olimpiadas','🏅 Olimpíadas (OBA e MOBFOG)'],['formulario','Formulário'],['imprimir','Apostila para imprimir (PDF)']].map(([h,l])=>`<a class="sl ${cur===h?'on':''}" href="#${h}">${l}</a>`).join('')}`}
 function goSec(id){const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}document.body.classList.remove('drawer')}
 side.addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b)goSec(b.dataset.go);else if(e.target.closest('a'))document.body.classList.remove('drawer')});
 toc.addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b)goSec(b.dataset.go)});
@@ -1233,7 +1234,12 @@ const pages={
  simuladores(){const ids=Object.keys(SIMS),ser=['1ª série','2ª série','3ª série'];app.innerHTML=`<h1>Laboratório de simuladores</h1><p class="lead">Mexa nos controles, arraste os objetos e escreva na tela com a caneta.</p>${ser.map(se=>{const L=ids.filter(id=>(SIMS[id].serie||'1ª série')===se);return L.length?`<h2>${se}</h2><div class="grid">${L.map(id=>{const S=SIMS[id],t=byId(S.tema);return `<a class="card tcard" href="#s-${id}">${ico(S.tema||id)}<span class="tag">${t?'Cap. '+t.n+' · '+t.titulo:se+' · capítulo em breve'}</span><h3>${S.nome}</h3>${S.sub?`<p>${S.sub}</p>`:''}</a>`}).join('')}</div>`:''}).join('')}`},
  listas(){app.innerHTML=`<h1>Exercícios por nível</h1><p class="lead">Cada capítulo tem três níveis: <b>Nível 1</b> (fixação), <b>Nível 2</b> (aplicação) e <b>Nível 3</b> (ENEM e vestibulares). Todos com correção na hora e resolução passo a passo.</p>
   <div class="grid">${T.map(t=>{const st=lstat(t),c=n=>t.lista.filter(q=>q.nv===n).length;return `<a class="card tcard" href="#l-${t.id}">${ico(t.id)}<span class="tag">Lista ${t.n} · ${t.lista.length} questões</span><h3>${t.titulo}</h3><span class="done">${lvBadge(1)} ${c(1)} ${lvBadge(2)} ${c(2)} ${lvBadge(3)} ${c(3)}</span><span class="done ${st.d===st.tot?'y':''}">${st.d?`${st.d}/${st.tot} respondidas · ${st.ok} acertos`:'não iniciada'}</span></a>`}).join('')}</div>
-  <p class="note">Questões marcadas como “Estilo ENEM” ou “Estilo vestibular” foram elaboradas no formato dessas provas.</p>`},
+  <p class="note">Questões marcadas como “Lista do professor” foram elaboradas pelo Prof. Renildo. As de ENEM e vestibulares indicam a prova de origem; “adaptada” quer dizer que o texto foi reescrito mantendo dados e gabarito.</p>`},
+ olimpiadas(){app.innerHTML=`<p class="crumb"><a href="#inicio">Início</a> › Olimpíadas</p><h1>🏅 Olimpíadas</h1>
+  <p class="lead">Aqui você vai se preparar para as olimpíadas científicas com o Prof. Renildo: teoria, provas anteriores resolvidas, simuladores e desafios práticos.</p>
+  <div class="grid olimp"><div class="card soonc oc"><span class="oico">🔭</span><span class="tag">em preparação</span><h3>OBA</h3><p><b>Olimpíada Brasileira de Astronomia e Astronáutica</b><br>Céu, Sistema Solar, estrelas, foguetes e satélites — tudo para mandar bem na prova.</p></div>
+  <div class="card soonc oc"><span class="oico">🚀</span><span class="tag">em preparação</span><h3>MOBFOG</h3><p><b>Mostra Brasileira de Foguetes</b><br>Construção e lançamento de foguetes de garrafa PET, com a física por trás de cada voo.</p></div></div>
+  <p class="note">Em breve. Enquanto isso, a base de tudo está nos capítulos de <a href="#t-lancamentos">Lançamentos</a>, <a href="#t-newton">Leis de Newton</a>, <a href="#t-impulso">Impulso</a> e <a href="#t-gravitacao">Gravitação</a>.</p>`},
  'linha-do-tempo'(){const M=new Map();T.forEach(t=>((t.B||{}).hist||{p:[]}).p.forEach(p=>{const k=p[0];if(!M.has(k))M.set(k,{p,ch:[]});const e=M.get(k);e.ch.push(t);if(p[2]<e.p[2])e.p=p}));
   const L=[...M.values()].sort((a,b)=>a.p[2]-b.p[2]);
   app.innerHTML=`<h1>Linha do tempo da Mecânica</h1><p class="lead">De Aristóteles à Lua: as pessoas que construíram, ao longo de mais de dois mil anos, a Física deste livro.</p>
