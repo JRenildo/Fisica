@@ -1,5 +1,7 @@
 /* “Pergunte ao Prof. Renildo” — dúvidas frequentes no estilo do professor (sem IA, funciona offline).
    q = pergunta, k = palavras-chave (sem acento), r = resposta (HTML curto). Edite à vontade. */
+/* Endereço do “Web app” da planilha de dúvidas (Apps Script). Vazio = nada é enviado. */
+window.DUV_URL='';
 window.DUVIDAS={
 geral:[
  {q:'Como eu uso este livro?',k:['como usar','usar o livro','comecar','por onde'],r:'Bora lá! Em cada capítulo faça assim: <b>1)</b> leia a teoria com a história, <b>2)</b> mexa no simulador, <b>3)</b> faça os exercícios do Nível 1, depois 2 e 3. Errou? Tranquilo, veja a resolução passo a passo. Sem tempo? Tem o <b>resumo em 1 minuto</b> no começo de cada capítulo.'},
