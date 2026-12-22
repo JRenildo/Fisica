@@ -1,7 +1,7 @@
 /* Planilha de dúvidas do livro “Física com Prof. Renildo”
    Recebe só: pergunta (sem nome), capítulo, tipo e data. Aplica o mesmo filtro do site:
    nada fora de Física, nada impróprio, nada com dados pessoais é guardado.
-   COMO PUBLICAR: Extensões → Apps Script → cole este código → Implantar → Nova implantação →
+   COMO PUBLICAR: script.google.com → Novo projeto → cole este código → Implantar → Nova implantação →
    Tipo: App da Web · Executar como: Eu · Quem pode acessar: Qualquer pessoa → Implantar → copie a URL. */
 const norm=x=>' '+String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9/²³ ]+/g,' ').replace(/\s+/g,' ')+' ';
 // Vocabulário de Física e do livro: a pergunta precisa ter pelo menos um destes trechos
@@ -32,13 +32,14 @@ function avaliar(txt){
  return{ok:true};
 }
 
+const PLANILHA_ID='1uDCs0UjctVC4xQDJvipO9LveeVClppkO7XFxUz91zzs';
 function doPost(e){
   try{
     const d=JSON.parse(e.postData.contents||'{}');
     const q=String(d.q||'').slice(0,200), cap=String(d.cap||'').replace(/[^a-z0-9-]/g,'').slice(0,30), tipo=d.tipo==='nao_ajudou'?'não ajudou':'sem resposta';
     if(!avaliar(q).ok) return ContentService.createTextOutput('ignorado');
     const lock=LockService.getScriptLock();lock.waitLock(5000);
-    const sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Dúvidas')||SpreadsheetApp.getActiveSpreadsheet().insertSheet('Dúvidas');
+    const sh=SpreadsheetApp.openById(PLANILHA_ID).getSheetByName('Dúvidas')||SpreadsheetApp.openById(PLANILHA_ID).insertSheet('Dúvidas');
     if(sh.getLastRow()===0)sh.appendRow(['Data','Capítulo','Pergunta do aluno','Tipo','Status (para o professor)']);
     if(sh.getLastRow()>5000){lock.releaseLock();return ContentService.createTextOutput('cheio')}
     sh.appendRow([new Date(),cap,q,tipo,'nova']);lock.releaseLock();
