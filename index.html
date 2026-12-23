@@ -364,7 +364,7 @@ function readColors(){for(const k of['bg','ink','blue','coral','mute','soft','ok
 const byId=id=>T.find(t=>t.id===id);
 
 /* ---------- utilidades de desenho ---------- */
-let VIEW={vec:1,val:1};
+let VIEW={vec:1,val:1};let ESTILO=(()=>{try{return localStorage.getItem('estilo')||'desenho'}catch(e){return 'desenho'}})();function estiloReal(){return ESTILO==='real'}
 function arrow(c,x1,y1,x2,y2,col,w=3,lab){if(!VIEW.vec)return;const L=Math.hypot(x2-x1,y2-y1);if(L<2)return;const a=Math.atan2(y2-y1,x2-x1),h=Math.min(12,L*.45);
  c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2-h*.7*Math.cos(a),y2-h*.7*Math.sin(a));c.stroke();
  c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-.42),y2-h*Math.sin(a-.42));c.lineTo(x2-h*Math.cos(a+.42),y2-h*Math.sin(a+.42));c.closePath();c.fill();
@@ -614,7 +614,39 @@ obliquo:{nome:'Lançamento oblíquo',live:true,sub:'Arraste a ponta da seta lara
   if(type==='down'){if(Math.hypot(x-tx,y-ty)<28){s.aim=1;return true}if(x<q.X(0)+14&&x>q.X(0)-40&&y>q.Y(0)-100&&y<q.Y(0)+4){SIMS.obliquo.kick(s);return true}return false}
   if(type==='move'&&s.aim){const dx=x-ox,dy=oy-y;s.ang=Math.round(Math.max(0,Math.min(85,Math.atan2(dy,dx)/D2R)));s.v0=Math.round(Math.max(5,Math.min(30,Math.hypot(dx,dy)/3)));return true}
   if(type==='up')s.aim=0},
- draw(c,W,H,s){const S=SIMS.obliquo,q=S.geo(W,H,s),{G,k,X,Y,maxR}=q,gy=Y(0),tol=S.tol(s);
+ real:1,draw(c,W,H,s){return (estiloReal()?SIMS.obliquo.drawReal:SIMS.obliquo.drawToon)(c,W,H,s)},
+ drawToon(c,W,H,s){const S=SIMS.obliquo,q=S.geo(W,H,s),{G,k,X,Y,maxR}=q,gy=Y(0),tol=S.tol(s);
+  if(s.auto&&!s.sh&&s.t-(s.lastEnd||0)>1.2)S.kick(s);
+  if(s.pl===1){space(c,W,gy);blob(c,[[W*.8,gy*.28,22]],'#3f8cff',2,{line:'#0a0f1e'});c.save();c.beginPath();c.arc(W*.8,gy*.28,22,0,7);c.clip();c.fillStyle='#4cc46a';c.beginPath();c.ellipse(W*.8-7,gy*.28-5,10,7,.4,0,7);c.ellipse(W*.8+9,gy*.28+9,7,5,0,0,7);c.fill();c.restore();
+   c.fillStyle='#b9bfc8';c.fillRect(0,gy,W,H-gy);c.fillStyle='#9aa1ab';for(let i=0;i<9;i++){c.beginPath();c.ellipse((i*137)%W+20,gy+14+(i*7)%22,18+(i%3)*8,5,0,0,7);c.fill();ink(c,1.5)}c.beginPath();c.moveTo(0,gy);c.lineTo(W,gy);ink(c,2.5)}
+  else if(s.pl===2){const sk=c.createLinearGradient(0,0,0,gy);sk.addColorStop(0,'#c4682f');sk.addColorStop(1,'#ffd3a0');c.fillStyle=sk;c.fillRect(0,0,W,gy);c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=10;for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,gy*(.12+i*.14));c.bezierCurveTo(W*.3,gy*(.08+i*.14),W*.6,gy*(.18+i*.14),W,gy*(.1+i*.14));c.stroke()}
+   c.fillStyle='#d9955a';c.fillRect(0,gy,W,H-gy);c.fillStyle='#c27e45';for(let i=0;i<14;i++)c.fillRect((i*97)%W,gy+10+(i*13)%30,22,4);c.beginPath();c.moveTo(0,gy);c.lineTo(W,gy);ink(c,2.5)}
+  else scene(c,W,gy,{ground:'#3f9a46'});
+  const lc=s.pl===1?'#2b3140':'#eaffea';c.strokeStyle=s.pl===1?'rgba(30,35,50,.6)':'rgba(255,255,255,.55)';c.lineWidth=2;const stp=[5,10,20,25,50,100].find(v=>v*k>=48)||100;for(let m=0;m<=maxR;m+=stp){if(X(m)>W-24)break;c.beginPath();c.moveTo(X(m),gy+2);c.lineTo(X(m),gy+10);c.stroke();txt(c,m+' m',X(m),gy+26,lc,12,false,'center')}
+  // alvo
+  const ax=X(s.alvo),aw=Math.max(14,tol*k);[[1,'#ff4d4d'],[.66,'#ffffff'],[.33,'#ff4d4d']].forEach(([f,col])=>{c.beginPath();c.ellipse(ax,gy+3,aw*f,Math.max(4,aw*f*.28),0,0,7);c.fillStyle=col;c.fill();ink(c,1.8)});
+  c.beginPath();c.rect(ax-1.5,gy-46,3,46);c.fillStyle='#8a5a34';c.fill();ink(c,1.5);c.beginPath();c.moveTo(ax+1.5,gy-46);c.lineTo(ax+26,gy-39);c.lineTo(ax+1.5,gy-32);c.closePath();c.fillStyle='#ffd23f';c.fill();ink(c,1.6);txt(c,s.alvo+' m',ax+4,gy-52,s.pl===1?'#fff':INK,12,true,'center');
+  // rastros de chutes anteriores
+  s.hist.forEach((h,i)=>{const a=h.ang*D2R,T=2*h.v0*Math.sin(a)/h.G;c.strokeStyle='rgba(255,255,255,'+(.45+.1*i)+')';c.lineWidth=2.5;c.setLineDash([5,6]);c.beginPath();for(let j=0;j<=50;j++){const t=T*j/50,x=h.v0*Math.cos(a)*t,y=h.v0*Math.sin(a)*t-h.G*t*t/2;j?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))}c.stroke();c.setLineDash([])});
+  // chute em andamento
+  let bx=0,by=0,vx=0,vy=0,tt=0,fly=false;const sh=s.sh;
+  if(sh){const a=sh.ang*D2R,T=2*sh.v0*Math.sin(a)/sh.G;tt=Math.min(s.t-sh.t0,T);fly=!sh.done;bx=sh.v0*Math.cos(a)*tt;by=Math.max(0,sh.v0*Math.sin(a)*tt-sh.G*tt*tt/2);vx=sh.v0*Math.cos(a);vy=sh.v0*Math.sin(a)-sh.G*tt;
+   c.strokeStyle='#ffffff';c.lineWidth=3;c.beginPath();for(let j=0;j<=60;j++){const t=tt*j/60,x=sh.v0*Math.cos(a)*t,y=sh.v0*Math.sin(a)*t-sh.G*t*t/2;j?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))}c.stroke();
+   const dtm=T/10;for(let t=dtm;t<tt;t+=dtm){const x=sh.v0*Math.cos(a)*t,y=sh.v0*Math.sin(a)*t-sh.G*t*t/2;c.beginPath();c.arc(X(x),Y(y),3.5,0,7);c.fillStyle='#ffd23f';c.fill();ink(c,1.2)}
+   if(!sh.done&&s.t-sh.t0>=T){sh.done=1;sh.A=sh.v0*sh.v0*Math.sin(2*a)/sh.G;sh.hit=Math.abs(sh.A-s.alvo)<=tol;if(sh.hit)s.hits++;sh.tEnd=s.t;s.hist.push({v0:sh.v0,ang:sh.ang,G:sh.G});if(s.hist.length>5)s.hist.shift()}
+   if(sh.done&&s.t-sh.tEnd>1.6){s.lastEnd=s.t;s.sh=null}}
+  // menino e mira
+  const kicking=sh&&s.t-sh.t0<.25;person(c,X(0)-16,gy,82,{pose:kicking?'kick':'stand',shirt:'#ffd400',pants:'#1747d1',dir:1,helmet:s.pl===1});
+  const ox=X(0)+4,oy=gy-6,L=s.v0*3,a0=s.ang*D2R,tx=ox+L*Math.cos(a0),ty=oy-L*Math.sin(a0);
+  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.5;c.beginPath();c.arc(ox,oy,26,-a0,0);c.stroke();txt(c,s.ang+'°',ox+30,oy-8,s.pl===1?'#fff':INK,12,true);
+  c.beginPath();c.moveTo(ox,oy);c.lineTo(tx,ty);ink(c,7);c.strokeStyle='#ff7a45';c.lineWidth=4;c.stroke();
+  c.beginPath();c.arc(tx,ty,s.aim?12:10,0,7);c.fillStyle=s.aim?'#ffd23f':'#ff7a45';c.fill();ink(c,2.4);c.fillStyle='#fff';c.beginPath();c.arc(tx-3,ty-3,2.5,0,7);c.fill();
+  txt(c,s.v0+' m/s',tx+14,ty-10,s.pl===1?'#fff':INK,12,true);
+  // bola
+  if(sh){soccer(c,X(bx),Y(by)-8,8,tt*6);if(fly){arrow(c,X(bx),Y(by)-8,X(bx)+vx*2.2,Y(by)-8,'#1747d1',2.5,'vₓ');arrow(c,X(bx),Y(by)-8,X(bx),Y(by)-8-vy*2.2,'#c0392b',2.5,'vᵧ')}}else soccer(c,X(0)+12,gy-8,8,0);
+  if(sh&&sh.done){const msg=sh.hit?'🎯 Acertou o alvo!':(sh.A<s.alvo?'Faltou ':'Passou ')+fmt(Math.abs(sh.A-s.alvo))+' m';const bounce=sh.hit?Math.abs(Math.sin((s.t-sh.tEnd)*8))*6:0;c.font='bold 22px Atkinson Hyperlegible,sans-serif';const w=c.measureText(msg).width+28;c.beginPath();c.roundRect(W/2-w/2,H*.38-28-bounce,w,40,12);c.fillStyle=sh.hit?'#4be3a0':'#fffaf0';c.fill();ink(c,2.5);txt(c,msg,W/2,H*.38-1-bounce,INK,22,true,'center')}
+  hud(c,10,10,[['g = '+fmt(G,1).replace(',0','')+' m/s² ('+S.GN[s.pl]+')','#fff',13],['alcance previsto: '+fmt(s.v0*s.v0*Math.sin(2*a0)/G)+' m','#ffc94a',14],['acertos: '+s.hits+' de '+s.tries+' chutes','#4be3a0',13]])},
+ drawReal(c,W,H,s){const S=SIMS.obliquo,q=S.geo(W,H,s),{G,k,X,Y,maxR}=q,gy=Y(0),tol=S.tol(s);
   if(s.auto&&!s.sh&&s.t-(s.lastEnd||0)>1.2)S.kick(s);
   if(s.pl===1)realMoon(c,W,H,gy);else if(s.pl===2)realJupiter(c,W,H,gy);else realField(c,W,H,gy);
   const lc='rgba(255,255,255,.92)';c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=2;const stp=[5,10,20,25,50,100].find(v=>v*k>=48)||100;for(let m=0;m<=maxR;m+=stp){if(X(m)>W-24)break;c.beginPath();c.moveTo(X(m),gy+2);c.lineTo(X(m),gy+10);c.stroke();txt(c,m+' m',X(m),gy+26,lc,12,false,'center')}
@@ -677,7 +709,20 @@ bloco:{nome:'Bloco puxado: força, massa e atrito',tema:'newton',
  nota:'2ª lei: a = F_R/m. Dobre a massa e veja a aceleração cair pela metade. Aumente μ até o bloco parar.'},
 plano:{nome:'Plano inclinado',tema:'aplicacoes',
  ctr:[['th','Inclinação do plano',0,60,5,30,'°'],['mu','Coeficiente de atrito μ',0,0.8,0.05,0,''],['m','Massa do bloco',1,20,1,10,'kg']],
- draw(c,W,H,s){const th=s.th*D2R,P=s.m*g,Px=P*Math.sin(th),N=P*Math.cos(th),fm=s.mu*N,mv=Px>fm,a=mv?(Px-fm)/s.m:0;
+ real:1,draw(c,W,H,s){return (estiloReal()?SIMS.plano.drawReal:SIMS.plano.drawToon)(c,W,H,s)},
+ drawToon(c,W,H,s){const th=s.th*D2R,P=s.m*g,Px=P*Math.sin(th),N=P*Math.cos(th),fm=s.mu*N,mv=Px>fm,a=mv?(Px-fm)/s.m:0;
+  const y0=H-30;scene(c,W,y0,{noSun:false});const L=Math.min(W*.78,(H-90)/Math.max(Math.sin(th),.3)*.95),x0=W*.12,top=[x0,y0-L*Math.sin(th)],end=[x0+L*Math.cos(th),y0];
+  c.fillStyle='#e0a15a';c.beginPath();c.moveTo(top[0],top[1]);c.lineTo(top[0],y0);c.lineTo(end[0],y0);c.closePath();c.fill();
+  ink(c,3);if(s.mu>0){c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;for(let i=0;i<30;i++){const f=i/30,px=top[0]+(end[0]-top[0])*f,py=top[1]+(y0-top[1])*f;c.beginPath();c.moveTo(px,py);c.lineTo(px-3,py+4);c.stroke()}}
+  c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.arc(end[0],y0,40,Math.PI,Math.PI+th);c.stroke();txt(c,s.th+'°',end[0]-58,y0-8,'#fff',13);
+  const cyc=3,t=s.t%cyc,d=Math.min(a*t*t/2*18,L*.75),u=[Math.cos(th),Math.sin(th)],nrm=[Math.sin(th),-Math.cos(th)],bs=40+s.m;
+  const px=top[0]+u[0]*(L*.1+d),py=top[1]+u[1]*(L*.1+d);
+  c.save();c.translate(px,py);c.rotate(th);crate(c,0,-bs,bs,bs,{label:s.m+' kg'});c.restore();
+  const cx=px+u[0]*bs/2+nrm[0]*bs/2,cy=py+u[1]*bs/2+nrm[1]*bs/2,sc=Math.min(1.4,80/P*1.2);
+  arrow(c,cx,cy,cx,cy+P*sc,'#127a45',3,'P');arrow(c,cx,cy,cx+u[0]*Px*sc,cy+u[1]*Px*sc,'#e8482c',3,'Px');arrow(c,cx,cy,cx+nrm[0]*N*sc,cy+nrm[1]*N*sc,'#1747d1',3,'N');
+  if(s.mu>0&&(mv?fm:Px)>0)arrow(c,cx,cy,cx-u[0]*(mv?fm:Px)*sc,cy-u[1]*(mv?fm:Px)*sc,'#1a1a1a',3,'Fat');
+  hud(c,W-230,10,[[mv?'Desce com a = '+fmt(a,2)+' m/s²':'A caixa fica parada','#fff',14]])},
+ drawReal(c,W,H,s){const th=s.th*D2R,P=s.m*g,Px=P*Math.sin(th),N=P*Math.cos(th),fm=s.mu*N,mv=Px>fm,a=mv?(Px-fm)/s.m:0;
   const y0=H-34;realRoom(c,W,H,H*.58,{lx:W*.45});const L=Math.min(W*.74,(H-90)/Math.max(Math.sin(th),.3)*.95),x0=W*.12,top=[x0,y0-L*Math.sin(th)],end=[x0+L*Math.cos(th),y0];
   softShadow(c,(x0+end[0])/2,y0+3,(end[0]-x0)*.62,10,.55);
   c.save();c.beginPath();c.moveTo(top[0],top[1]);c.lineTo(top[0],y0);c.lineTo(end[0],y0);c.closePath();c.clip();
@@ -1055,7 +1100,7 @@ function mountSim(el0,id,cfg){const S=SIMS[id];if(!S){el0.textContent='';return}
  const st={t:0,spd:1,vw:{vec:1,val:1,grid:0}};S.ctr.forEach(r=>st[r[0]]=Array.isArray(r[2])?r[3]:r[5]);Object.assign(st,cfg||{});
  const uid='s'+Math.random().toString(36).slice(2,8);
  el.innerHTML=`<div class="sim${S.tall?' tall':''}"><div class="fig"><canvas aria-label="${S.nome}" role="img"></canvas><span class="live"><i></i>INTERATIVO</span></div><div class="card ctl"><h3>${S.nome}</h3>${S.sub?`<p class="simsub">${S.sub}</p>`:''}${S.ctr.map(r=>Array.isArray(r[2])?`<label>${r[1]}</label><div class="seg" data-k="${r[0]}">${r[2].map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${st[r[0]]===i}">${o}</button>`).join('')}</div>`:`<label for="${uid+r[0]}">${r[1]} <output id="o${uid+r[0]}"></output></label><input type="range" id="${uid+r[0]}" data-k="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${st[r[0]]}">`).join('')}
- ${(S.btns||[]).length?`<div class="tools acts">${S.btns.map((b,i)=>`<button type="button" data-b="${i}"${i===0?' class="pri"':''}>${b[0]}</button>`).join('')}</div>`:''}<div class="vis"><span>Mostrar</span><button type="button" data-vw="vec" aria-pressed="true">Vetores</button><button type="button" data-vw="val" aria-pressed="true">Valores</button><button type="button" data-vw="grid" aria-pressed="false">Grade</button><button type="button" data-tool="sw" aria-pressed="false">⏱ Cronômetro</button>${S.ppm?'<button type="button" data-tool="tp" aria-pressed="false">📏 Trena</button>':''}</div>
+ ${(S.btns||[]).length?`<div class="tools acts">${S.btns.map((b,i)=>`<button type="button" data-b="${i}"${i===0?' class="pri"':''}>${b[0]}</button>`).join('')}</div>`:''}<div class="vis"><span>Mostrar</span><button type="button" data-vw="vec" aria-pressed="true">Vetores</button><button type="button" data-vw="val" aria-pressed="true">Valores</button><button type="button" data-vw="grid" aria-pressed="false">Grade</button><button type="button" data-tool="sw" aria-pressed="false">⏱ Cronômetro</button>${S.ppm?'<button type="button" data-tool="tp" aria-pressed="false">📏 Trena</button>':''}</div>${S.real?`<div class="vis estilo"><span>Visual</span><button type="button" data-est="desenho" aria-pressed="${!estiloReal()}">🎨 Desenho</button><button type="button" data-est="real" aria-pressed="${estiloReal()}">📷 Realista</button></div>`:''}
   <div class="tools"><button type="button" class="pause">⏸ Pausar</button><button type="button" class="stepb" title="Avança um quadro (1/30 s)">⏭ Passo</button><button type="button" class="slow" aria-pressed="false" title="Câmera lenta">🐢 Lento</button><button type="button" class="pen-b" aria-pressed="false">✎ Caneta</button><button type="button" class="pen-k">Cor</button><button type="button" class="pen-c">Limpar caneta</button><button type="button" class="rst">↺ Reiniciar</button></div><div class="res"></div><p class="simnote">${S.nota}</p></div></div>`;
  const cv=el.querySelector('canvas'),resEl=el.querySelector('.res');
  const unit=k=>S.ctr.find(r=>r[0]===k)[6];
@@ -1074,6 +1119,7 @@ function mountSim(el0,id,cfg){const S=SIMS[id];if(!S){el0.textContent='';return}
   if(b.classList.contains('pause')){st.paused=!st.paused;b.textContent=st.paused?'▶ Continuar':'⏸ Pausar';return}
    if(b.classList.contains('stepb')){if(!st.paused){st.paused=true;el.querySelector('.pause').textContent='▶ Continuar'}st.t+=1/30;S.step&&S.step(st,1/30);if(st.sw&&st.sw.run)st.sw.t+=1/30;draw();showRes();return}
    if(b.classList.contains('slow')){st.spd=st.spd===1?.25:1;b.setAttribute('aria-pressed',st.spd<1);return}
+   if(b.dataset.est){ESTILO=b.dataset.est;try{localStorage.setItem('estilo',ESTILO)}catch(e){}document.querySelectorAll('[data-est]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.est===ESTILO));draw();return}
    if(b.dataset.vw){const k=b.dataset.vw;st.vw[k]=st.vw[k]?0:1;b.setAttribute('aria-pressed',!!st.vw[k]);draw();return}
    if(b.dataset.tool){const k=b.dataset.tool,r=cv.getBoundingClientRect(),Z=cvZ(cv,r),W=r.width/Z,H=r.height/Z;if(k==='sw'){st.sw=st.sw&&st.sw.on?{...st.sw,on:0}:{on:1,run:0,t:0,x:Math.max(8,W-160),y:Math.max(8,H-90)}}else{st.tp=st.tp&&st.tp.on?{...st.tp,on:0}:{on:1,a:[W*.2,H*.55],b:[W*.55,H*.55]}}b.setAttribute('aria-pressed',!!(k==='sw'?st.sw.on:st.tp.on));cv.style.touchAction='none';draw();return}
   if(b.dataset.b!==undefined){S.btns[+b.dataset.b][1](st);out();showRes();draw();return}
