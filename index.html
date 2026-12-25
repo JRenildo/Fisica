@@ -328,7 +328,7 @@ body.apres .askb,body.apres .askp{display:none!important}@media print{.askb,.ask
 .fontes ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}.fontes li{margin:6px 0;line-height:1.5}.fontes a{color:var(--blue);font-weight:700}
 .maisp{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 -8px 30px rgba(0,0,0,.5)}.maisp[hidden]{display:none}.maisp a,.maisp button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:var(--panel2);color:var(--ink);font-size:13px;font-weight:700;text-align:center}.maisp span{font-size:24px}@media(min-width:861px){.maisp{display:none!important}}body.maisab .askb,body.maisab .askp{display:none!important}nav.bot button[aria-expanded=true]{color:var(--blue);background:rgba(63,208,232,.12)}
 @media print{.abar,.abtn{display:none!important}}
-</style>
+.vres{margin-top:10px}.vres summary{cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,122,69,.14);color:var(--coral,#ff7a45);list-style:none}.vres summary::-webkit-details-marker{display:none}.vres video{display:block;width:100%;max-width:760px;margin-top:10px;border-radius:14px;background:#000;aspect-ratio:16/9}</style>
 </head>
 <body><a class="pular" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">Pular para o conteúdo</a>
 <header><div class="top">
@@ -1143,12 +1143,12 @@ const YT=u=>typeof u==='string'&&/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be
 const ytAt=(u,sec)=>{u=YT(u);if(!u)return'';return u+(u.includes('?')?'&':'?')+'t='+Math.max(0,Math.floor(sec))+'s'};
 const mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
 const PLAY='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-function vidQ(t,q){const u=q.v?YT(q.v):(q.vt!=null&&t.video?ytAt(t.video,q.vt):'');return u?`<a class="yt" href="${u}" target="_blank" rel="noopener">${PLAY} Resolução em vídeo${q.vt!=null&&!q.v?' ('+mmss(q.vt)+')':''}</a>`:''}
+function vidQ(t,q){if(q.mv)return `<details class="vres"><summary>🎬 Resolução em vídeo</summary><video controls playsinline preload="none" src="${q.mv}"></video></details>`;const u=q.v?YT(q.v):(q.vt!=null&&t.video?ytAt(t.video,q.vt):'');return u?`<a class="yt" href="${u}" target="_blank" rel="noopener">${PLAY} Resolução em vídeo${q.vt!=null&&!q.v?' ('+mmss(q.vt)+')':''}</a>`:''}
 function vidL(t){const u=YT(t.video);return u?`<a class="yt big" href="${u}" target="_blank" rel="noopener">${PLAY} Assistir à resolução da lista no YouTube</a>`:`<span class="yt off">${PLAY} Resolução em vídeo: em breve</span>`}
 let lmode=(()=>{try{return localStorage.getItem('fis-lmode')}catch(e){}})()||(innerWidth<700?'um':'folha');
 const li={},rs={},lvl={};
 /* junta os exercícios de nível 1 do livro com a lista do tema e marca o nível de cada questão */
-T.forEach(t=>{const B=(window.LIVRO||{})[t.id]||{};t.B=B;if(t._m)return;t._m=1;const QQ=(window.QUESTOES||{})[t.id];if(QQ){B.n1=QQ.n1;t.lista=[...t.lista.filter(q=>!/^Estilo/.test(q.f)),...QQ.n2.map(q=>({f:'Lista do professor',...q}))]}
+T.forEach(t=>{const B=(window.LIVRO||{})[t.id]||{};t.B=B;if(t._m)return;t._m=1;const QQ=(window.QUESTOES||{})[t.id];if(QQ){const RV=(window.RESOLUCOES||{})[t.id]||{};QQ.n1.forEach((q,i)=>{if(RV['n1-'+i])q.mv=RV['n1-'+i]});QQ.n2.forEach((q,i)=>{if(RV['n2-'+i])q.mv=RV['n2-'+i]});B.n1=QQ.n1;t.lista=[...t.lista.filter(q=>!/^Estilo/.test(q.f)),...QQ.n2.map(q=>({f:'Lista do professor',...q}))]}
  const rest=[...t.lista,...((window.VEST||{})[t.id]||[])].map(q=>({...q,nv:q.nv||(/^(Estilo|Lista do professor)/.test(q.f)?2:3)})).sort((a,b)=>a.nv-b.nv);
  t.lista=[...(B.n1||[]).map(q=>({...q,nv:1,f:q.f||'Fixação'})),...rest]});
 const LV={1:['Nível 1','Fixação'],2:['Nível 2','Aplicação'],3:['Nível 3','ENEM e vestibulares']};
