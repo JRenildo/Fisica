@@ -24,6 +24,20 @@ window.RESOLUCOES={
 "n3-2": "videos/res/aplicacoes-n3-2.mp4",
 "n3-3": "videos/res/aplicacoes-n3-3.mp4"
 },
+"atrito": {
+"ex-0": "videos/res/atrito-ex-0.mp4",
+"ex-1": "videos/res/atrito-ex-1.mp4",
+"n1-0": "videos/res/atrito-n1-0.mp4",
+"n1-1": "videos/res/atrito-n1-1.mp4",
+"n1-2": "videos/res/atrito-n1-2.mp4",
+"n2-0": "videos/res/atrito-n2-0.mp4",
+"n2-1": "videos/res/atrito-n2-1.mp4",
+"n2-2": "videos/res/atrito-n2-2.mp4",
+"n2-3": "videos/res/atrito-n2-3.mp4",
+"n3-0": "videos/res/atrito-n3-0.mp4",
+"n3-1": "videos/res/atrito-n3-1.mp4",
+"n3-2": "videos/res/atrito-n3-2.mp4"
+},
 "circular": {
 "ex-0": "videos/res/circular-ex-0.mp4",
 "ex-1": "videos/res/circular-ex-1.mp4",
