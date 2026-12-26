@@ -9,6 +9,21 @@ window.VIDEOS={
 
 /* Resoluções em vídeo (voz do Prof. Renildo): chave = 'n1-<índice>' ou 'n2-<índice>' da lista do capítulo */
 window.RESOLUCOES={
+"aplicacoes": {
+"ex-0": "videos/res/aplicacoes-ex-0.mp4",
+"ex-1": "videos/res/aplicacoes-ex-1.mp4",
+"n1-0": "videos/res/aplicacoes-n1-0.mp4",
+"n1-1": "videos/res/aplicacoes-n1-1.mp4",
+"n1-2": "videos/res/aplicacoes-n1-2.mp4",
+"n2-0": "videos/res/aplicacoes-n2-0.mp4",
+"n2-1": "videos/res/aplicacoes-n2-1.mp4",
+"n2-2": "videos/res/aplicacoes-n2-2.mp4",
+"n2-3": "videos/res/aplicacoes-n2-3.mp4",
+"n3-0": "videos/res/aplicacoes-n3-0.mp4",
+"n3-1": "videos/res/aplicacoes-n3-1.mp4",
+"n3-2": "videos/res/aplicacoes-n3-2.mp4",
+"n3-3": "videos/res/aplicacoes-n3-3.mp4"
+},
 "circular": {
 "ex-0": "videos/res/circular-ex-0.mp4",
 "ex-1": "videos/res/circular-ex-1.mp4",
