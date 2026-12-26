@@ -67,6 +67,23 @@ window.RESOLUCOES={
 "n3-0": "videos/res/conceitos-n3-0.mp4",
 "n3-1": "videos/res/conceitos-n3-1.mp4"
 },
+"energia": {
+"ex-0": "videos/res/energia-ex-0.mp4",
+"ex-1": "videos/res/energia-ex-1.mp4",
+"n1-0": "videos/res/energia-n1-0.mp4",
+"n1-1": "videos/res/energia-n1-1.mp4",
+"n1-2": "videos/res/energia-n1-2.mp4",
+"n2-0": "videos/res/energia-n2-0.mp4",
+"n2-1": "videos/res/energia-n2-1.mp4",
+"n2-2": "videos/res/energia-n2-2.mp4",
+"n2-3": "videos/res/energia-n2-3.mp4",
+"n3-0": "videos/res/energia-n3-0.mp4",
+"n3-1": "videos/res/energia-n3-1.mp4",
+"n3-2": "videos/res/energia-n3-2.mp4",
+"n3-3": "videos/res/energia-n3-3.mp4",
+"n3-4": "videos/res/energia-n3-4.mp4",
+"n3-5": "videos/res/energia-n3-5.mp4"
+},
 "lancamentos": {
 "ex-0": "videos/res/lancamentos-ex-0.mp4",
 "ex-1": "videos/res/lancamentos-ex-1.mp4",
