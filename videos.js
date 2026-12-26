@@ -9,6 +9,23 @@ window.VIDEOS={
 
 /* Resoluções em vídeo (voz do Prof. Renildo): chave = 'n1-<índice>' ou 'n2-<índice>' da lista do capítulo */
 window.RESOLUCOES={
+"circular": {
+"ex-0": "videos/res/circular-ex-0.mp4",
+"ex-1": "videos/res/circular-ex-1.mp4",
+"n1-0": "videos/res/circular-n1-0.mp4",
+"n1-1": "videos/res/circular-n1-1.mp4",
+"n1-2": "videos/res/circular-n1-2.mp4",
+"n2-0": "videos/res/circular-n2-0.mp4",
+"n2-1": "videos/res/circular-n2-1.mp4",
+"n2-2": "videos/res/circular-n2-2.mp4",
+"n2-3": "videos/res/circular-n2-3.mp4",
+"n3-0": "videos/res/circular-n3-0.mp4",
+"n3-1": "videos/res/circular-n3-1.mp4",
+"n3-2": "videos/res/circular-n3-2.mp4",
+"n3-3": "videos/res/circular-n3-3.mp4",
+"n3-4": "videos/res/circular-n3-4.mp4",
+"n3-5": "videos/res/circular-n3-5.mp4"
+},
 "conceitos": {
 "ex-0": "videos/res/conceitos-ex-0.mp4",
 "n1-0": "videos/res/conceitos-n1-0.mp4",
