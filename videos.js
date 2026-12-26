@@ -9,7 +9,29 @@ window.VIDEOS={
 
 /* Resoluções em vídeo (voz do Prof. Renildo): chave = 'n1-<índice>' ou 'n2-<índice>' da lista do capítulo */
 window.RESOLUCOES={
- medidas:{'n1-0':'videos/res/medidas-n1-0.mp4','n1-1':'videos/res/medidas-n1-1.mp4','n1-2':'videos/res/medidas-n1-2.mp4',
-          'n2-0':'videos/res/medidas-n2-0.mp4','n2-1':'videos/res/medidas-n2-1.mp4','n2-2':'videos/res/medidas-n2-2.mp4','n2-3':'videos/res/medidas-n2-3.mp4',
-          'n3-0':'videos/res/medidas-n3-0.mp4','ex-0':'videos/res/medidas-ex-0.mp4','ex-1':'videos/res/medidas-ex-1.mp4','ex-2':'videos/res/medidas-ex-2.mp4'}
+"conceitos": {
+"ex-0": "videos/res/conceitos-ex-0.mp4",
+"n1-0": "videos/res/conceitos-n1-0.mp4",
+"n1-1": "videos/res/conceitos-n1-1.mp4",
+"n1-2": "videos/res/conceitos-n1-2.mp4",
+"n2-0": "videos/res/conceitos-n2-0.mp4",
+"n2-1": "videos/res/conceitos-n2-1.mp4",
+"n2-2": "videos/res/conceitos-n2-2.mp4",
+"n2-3": "videos/res/conceitos-n2-3.mp4",
+"n3-0": "videos/res/conceitos-n3-0.mp4",
+"n3-1": "videos/res/conceitos-n3-1.mp4"
+},
+"medidas": {
+"ex-0": "videos/res/medidas-ex-0.mp4",
+"ex-1": "videos/res/medidas-ex-1.mp4",
+"ex-2": "videos/res/medidas-ex-2.mp4",
+"n1-0": "videos/res/medidas-n1-0.mp4",
+"n1-1": "videos/res/medidas-n1-1.mp4",
+"n1-2": "videos/res/medidas-n1-2.mp4",
+"n2-0": "videos/res/medidas-n2-0.mp4",
+"n2-1": "videos/res/medidas-n2-1.mp4",
+"n2-2": "videos/res/medidas-n2-2.mp4",
+"n2-3": "videos/res/medidas-n2-3.mp4",
+"n3-0": "videos/res/medidas-n3-0.mp4"
+}
 };
