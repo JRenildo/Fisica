@@ -1,6 +1,6 @@
 /* Guarda o livro no aparelho para funcionar sem internet.
    Ao mudar qualquer arquivo do site, aumente o número da VERSAO. */
-const VERSAO = 'fisica-v50';
+const VERSAO = 'fisica-v51';
 const ARQUIVOS = ['./', 'index.html', 'conteudo.js', 'livro.js', 'historias.js', 'vestibulares.js', 'questoes.js', 'videos.js', 'duvidas.js', 'filtro.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS))); self.skipWaiting(); });
