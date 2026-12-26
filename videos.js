@@ -21,6 +21,23 @@ window.RESOLUCOES={
 "n3-0": "videos/res/conceitos-n3-0.mp4",
 "n3-1": "videos/res/conceitos-n3-1.mp4"
 },
+"lancamentos": {
+"ex-0": "videos/res/lancamentos-ex-0.mp4",
+"ex-1": "videos/res/lancamentos-ex-1.mp4",
+"n1-0": "videos/res/lancamentos-n1-0.mp4",
+"n1-1": "videos/res/lancamentos-n1-1.mp4",
+"n1-2": "videos/res/lancamentos-n1-2.mp4",
+"n2-0": "videos/res/lancamentos-n2-0.mp4",
+"n2-1": "videos/res/lancamentos-n2-1.mp4",
+"n2-2": "videos/res/lancamentos-n2-2.mp4",
+"n2-3": "videos/res/lancamentos-n2-3.mp4",
+"n3-0": "videos/res/lancamentos-n3-0.mp4",
+"n3-1": "videos/res/lancamentos-n3-1.mp4",
+"n3-2": "videos/res/lancamentos-n3-2.mp4",
+"n3-3": "videos/res/lancamentos-n3-3.mp4",
+"n3-4": "videos/res/lancamentos-n3-4.mp4",
+"n3-5": "videos/res/lancamentos-n3-5.mp4"
+},
 "medidas": {
 "ex-0": "videos/res/medidas-ex-0.mp4",
 "ex-1": "videos/res/medidas-ex-1.mp4",
