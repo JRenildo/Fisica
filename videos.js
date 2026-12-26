@@ -91,6 +91,21 @@ window.RESOLUCOES={
 "n2-2": "videos/res/muv-n2-2.mp4",
 "n2-3": "videos/res/muv-n2-3.mp4"
 },
+"newton": {
+"ex-0": "videos/res/newton-ex-0.mp4",
+"ex-1": "videos/res/newton-ex-1.mp4",
+"n1-0": "videos/res/newton-n1-0.mp4",
+"n1-1": "videos/res/newton-n1-1.mp4",
+"n1-2": "videos/res/newton-n1-2.mp4",
+"n2-0": "videos/res/newton-n2-0.mp4",
+"n2-1": "videos/res/newton-n2-1.mp4",
+"n2-2": "videos/res/newton-n2-2.mp4",
+"n2-3": "videos/res/newton-n2-3.mp4",
+"n3-0": "videos/res/newton-n3-0.mp4",
+"n3-1": "videos/res/newton-n3-1.mp4",
+"n3-2": "videos/res/newton-n3-2.mp4",
+"n3-3": "videos/res/newton-n3-3.mp4"
+},
 "queda": {
 "ex-0": "videos/res/queda-ex-0.mp4",
 "ex-1": "videos/res/queda-ex-1.mp4",
