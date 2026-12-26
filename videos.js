@@ -84,6 +84,23 @@ window.RESOLUCOES={
 "n3-4": "videos/res/energia-n3-4.mp4",
 "n3-5": "videos/res/energia-n3-5.mp4"
 },
+"gravitacao": {
+"ex-0": "videos/res/gravitacao-ex-0.mp4",
+"ex-1": "videos/res/gravitacao-ex-1.mp4",
+"n1-0": "videos/res/gravitacao-n1-0.mp4",
+"n1-1": "videos/res/gravitacao-n1-1.mp4",
+"n1-2": "videos/res/gravitacao-n1-2.mp4",
+"n2-0": "videos/res/gravitacao-n2-0.mp4",
+"n2-1": "videos/res/gravitacao-n2-1.mp4",
+"n2-2": "videos/res/gravitacao-n2-2.mp4",
+"n2-3": "videos/res/gravitacao-n2-3.mp4",
+"n3-0": "videos/res/gravitacao-n3-0.mp4",
+"n3-1": "videos/res/gravitacao-n3-1.mp4",
+"n3-2": "videos/res/gravitacao-n3-2.mp4",
+"n3-3": "videos/res/gravitacao-n3-3.mp4",
+"n3-4": "videos/res/gravitacao-n3-4.mp4",
+"n3-5": "videos/res/gravitacao-n3-5.mp4"
+},
 "impulso": {
 "ex-0": "videos/res/impulso-ex-0.mp4",
 "ex-1": "videos/res/impulso-ex-1.mp4",
