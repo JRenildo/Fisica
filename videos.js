@@ -33,5 +33,17 @@ window.RESOLUCOES={
 "n2-2": "videos/res/medidas-n2-2.mp4",
 "n2-3": "videos/res/medidas-n2-3.mp4",
 "n3-0": "videos/res/medidas-n3-0.mp4"
+},
+"mu": {
+"ex-0": "videos/res/mu-ex-0.mp4",
+"ex-1": "videos/res/mu-ex-1.mp4",
+"n1-0": "videos/res/mu-n1-0.mp4",
+"n1-1": "videos/res/mu-n1-1.mp4",
+"n1-2": "videos/res/mu-n1-2.mp4",
+"n2-0": "videos/res/mu-n2-0.mp4",
+"n2-1": "videos/res/mu-n2-1.mp4",
+"n2-2": "videos/res/mu-n2-2.mp4",
+"n2-3": "videos/res/mu-n2-3.mp4",
+"n3-0": "videos/res/mu-n3-0.mp4"
 }
 };
