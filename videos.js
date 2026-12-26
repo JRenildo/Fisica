@@ -56,5 +56,20 @@ window.RESOLUCOES={
 "n2-1": "videos/res/muv-n2-1.mp4",
 "n2-2": "videos/res/muv-n2-2.mp4",
 "n2-3": "videos/res/muv-n2-3.mp4"
+},
+"queda": {
+"ex-0": "videos/res/queda-ex-0.mp4",
+"ex-1": "videos/res/queda-ex-1.mp4",
+"n1-0": "videos/res/queda-n1-0.mp4",
+"n1-1": "videos/res/queda-n1-1.mp4",
+"n1-2": "videos/res/queda-n1-2.mp4",
+"n2-0": "videos/res/queda-n2-0.mp4",
+"n2-1": "videos/res/queda-n2-1.mp4",
+"n2-2": "videos/res/queda-n2-2.mp4",
+"n2-3": "videos/res/queda-n2-3.mp4",
+"n3-0": "videos/res/queda-n3-0.mp4",
+"n3-1": "videos/res/queda-n3-1.mp4",
+"n3-2": "videos/res/queda-n3-2.mp4",
+"n3-3": "videos/res/queda-n3-3.mp4"
 }
 };
