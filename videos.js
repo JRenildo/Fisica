@@ -45,5 +45,16 @@ window.RESOLUCOES={
 "n2-2": "videos/res/mu-n2-2.mp4",
 "n2-3": "videos/res/mu-n2-3.mp4",
 "n3-0": "videos/res/mu-n3-0.mp4"
+},
+"muv": {
+"ex-0": "videos/res/muv-ex-0.mp4",
+"ex-1": "videos/res/muv-ex-1.mp4",
+"n1-0": "videos/res/muv-n1-0.mp4",
+"n1-1": "videos/res/muv-n1-1.mp4",
+"n1-2": "videos/res/muv-n1-2.mp4",
+"n2-0": "videos/res/muv-n2-0.mp4",
+"n2-1": "videos/res/muv-n2-1.mp4",
+"n2-2": "videos/res/muv-n2-2.mp4",
+"n2-3": "videos/res/muv-n2-3.mp4"
 }
 };
