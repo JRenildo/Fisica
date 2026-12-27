@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d1b2a">
-<meta name="description" content="Livro digital interativo de Física (Mecânica, 1ª série) do Prof. Renildo: teoria, história, simuladores e exercícios do ENEM.">
+<meta name="description" content="Livro digital interativo de Física (Mecânica na 1ª série; Termologia, Óptica e Ondas na 2ª) do Prof. Renildo: teoria, história, simuladores e exercícios do ENEM.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -183,6 +183,7 @@ nav.bot button{all:unset;display:flex;flex-direction:column;align-items:center;g
 .partes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .parte{background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.parte span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#0d1b2a;font-weight:800;margin-bottom:6px}.parte b{display:block;color:#fff}.parte p{margin:4px 0 0;color:var(--mute);font-size:15px}
 h3.unit{margin:22px 0 10px;color:var(--coral)}.soonc{opacity:.7}
+.sertit{margin-top:36px;padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,rgba(63,208,232,.16),transparent);border-left:5px solid var(--cyan,#3fd0e8)}
 .toclist{list-style:none;padding:0;margin:0;display:grid;gap:8px}.toclist a{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18);color:var(--ink);text-decoration:none}.toclist a:hover{border-color:var(--blue)}.toclist b{display:block;color:#fff}.toclist small{color:var(--mute);font-size:15px}.toclist .sn{width:32px;height:32px;font-size:15px;background:rgba(63,208,232,.14);color:var(--blue)}
 .thead{display:flex;gap:18px;align-items:center;margin-bottom:6px}.thead .tag{margin:0}
 section[id^=sec-]{scroll-margin-top:80px}
@@ -349,10 +350,13 @@ body.apres .askb,body.apres .askp{display:none!important}@media print{.askb,.ask
 <script src="conteudo.js"></script>
 <script src="livro.js"></script>
 <script src="historias.js"></script>
-<script src="vestibulares.js"></script><script src="questoes.js"></script><script src="videos.js"></script><script src="duvidas.js"></script><script src="filtro.js"></script>
+<script src="vestibulares.js"></script><script src="questoes.js"></script><script src="s2_termo.js"></script><script src="s2_optica.js"></script><script src="s2_ondas.js"></script><script src="sims2.js"></script><script src="videos.js"></script><script src="duvidas.js"></script><script src="filtro.js"></script>
 <script>
 {
 const T=window.CONTEUDO||[];
+const SERIES=[{s:1,nome:'1ª série',vol:'Mecânica',ini:'medidas'},{s:2,nome:'2ª série',vol:'Termologia, Óptica e Ondulatória',ini:'termometria'}].filter(x=>T.some(t=>(t.serie||1)===x.s));
+const serN=t=>(t.serie||1),serOf=t=>SERIES.find(x=>x.s===serN(t))||SERIES[0],TS=s=>T.filter(t=>serN(t)===s),blocosS=s=>[...new Set(TS(s).map(t=>t.bloco))];
+const EX2=window.EXTRA2||{};
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -573,7 +577,7 @@ function realPanel(c,x,y,L){// painel de leitura discreto (vidro escuro)
  if(!VIEW.val)return;c.save();let w=0;L.forEach(l=>{c.font='600 '+(l[2]||13)+'px Atkinson Hyperlegible,sans-serif';w=Math.max(w,c.measureText(l[0]).width)});const h=L.reduce((a,l)=>a+(l[2]||13)+7,0)+12;
  c.fillStyle='rgba(10,14,22,.62)';c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=1;c.beginPath();c.roundRect(x,y,w+24,h,10);c.fill();c.stroke();let yy=y+8;L.forEach(l=>{yy+=(l[2]||13)+5;c.fillStyle=l[1];c.font='600 '+(l[2]||13)+'px Atkinson Hyperlegible,sans-serif';c.fillText(l[0],x+12,yy)});c.restore()}
 
-const SIMS={
+const SIMS=window.SIMS_ALL={
 muv:{nome:'Carro em MUV e o gráfico v × t',tema:'muv',
  ctr:[['v0','Velocidade inicial',-10,30,1,20,'m/s'],['a','Aceleração',-5,5,0.5,-4,'m/s²']],
  draw(c,W,H,s){const tm=10,t=s.t%(tm+2),tt=Math.min(t,tm),S=v=>s.v0*v+s.a*v*v/2,V=v=>s.v0+s.a*v;
@@ -871,7 +875,7 @@ ima:{nome:'Campo magnético: mova os ímãs',sub:'Mova o ímã, acrescente outro
   txt(c,'bússola',bx0,by0+R+16,C.mute,12,false,'center');txt(c,'Arraste os ímãs e a bússola · toque num ímã para selecioná-lo',12,22,C.mute,13)},
  res(s){if(!s.F)return[];const[bx,by]=SIMS.ima.Bf(s.F.P,s.B.x*s.cw,s.B.y*s.ch),m=Math.hypot(bx,by)*Math.min(s.cw,s.ch)**2,lvl=m>40?'forte':m>8?'médio':'fraco';return[[lvl,'campo na bússola'],[s.M.length+'','ímãs'],['N → S','linhas por fora do ímã']]},
  nota:'Por fora do ímã, as linhas de campo saem do polo Norte e entram no polo Sul. A agulha vermelha da bússola aponta no sentido do campo. Aproxime dois ímãs: polos iguais se repelem e as linhas se afastam; polos opostos se atraem e as linhas se ligam.'},
-gas:{nome:'Gás ideal: aqueça e comprima',sub:'Aqueça o gás e veja o que as partículas fazem',tema:null,serie:'2ª série',tall:true,live:true,
+gas:{nome:'Gás ideal: aqueça e comprima',sub:'Aqueça o gás e veja o que as partículas fazem',tema:'gases',serie:'2ª série',tall:true,live:true,
  ctr:[['T','Temperatura',100,900,10,300,'K'],['V','Volume',1,4,0.1,2.5,'L']],
  reset(s){s.P=null;s.T=300;s.V=2.5},
  init(s){if(!s.P){s.P=[];for(let i=0;i<90;i++){const a=Math.random()*6.283,sp=SIMS.gas.maxw();s.P.push({x:Math.random()*.55,y:Math.random(),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp})}s.Tc=300;s.hits=0;s.rate=0;s.acc=0}},
@@ -1166,7 +1170,7 @@ const kitHint=t=>{const k=(KITMAP[t.id]||[])[0];return k?`<a class="khint" href=
 function listaHTML(t){const all=t.lista,f=lvl[t.id]||0,idx=all.map((q,i)=>i).filter(i=>!f||all[i].nv===f);
  const obj=idx.filter(i=>all[i].o),done=obj.filter(i=>(t.id+':'+i) in ans),ok=done.filter(i=>ans[t.id+':'+i]===all[i].c).length;
  const cnt=n=>all.filter(q=>q.nv===n).length;
- const head=`<div class="shead"><div class="l1">FÍSICA – ${t.titulo} – Lista ${t.n}</div><div class="l2"><span>NOME: ________________________</span><span>TURMA: ______</span><span>DATA: ______</span></div><div class="l3"><span>${t.bloco} · 1ª série</span><span>PROF. Renildo</span></div></div>
+ const head=`<div class="shead"><div class="l1">FÍSICA – ${t.titulo} – Lista ${t.n}</div><div class="l2"><span>NOME: ________________________</span><span>TURMA: ______</span><span>DATA: ______</span></div><div class="l3"><span>${t.bloco} · ${serOf(t).nome}</span><span>PROF. Renildo</span></div></div>
  <div class="lvtabs">${[0,1,2,3].map(n=>`<button type="button" data-lv="${n}" aria-pressed="${f===n}">${n?LV[n][0]+' · '+LV[n][1]:'Todas'} <small>${n?cnt(n):all.length}</small></button>`).join('')}</div>
  <div class="lmode"><button type="button" data-lm="um" aria-pressed="${lmode==='um'}">Um exercício por vez</button><button type="button" data-lm="folha" aria-pressed="${lmode==='folha'}">Folha completa</button></div>
  <p style="margin:0 0 14px">${vidL(t)}</p><p class="score">${done.length?`Acertos: ${ok} de ${done.length} respondidas (objetivas)`:`${idx.length} questões · toque numa alternativa para corrigir`}</p>`;
@@ -1196,7 +1200,7 @@ function rerenderList(sh){const t=byId(sh.dataset.t),y=window.scrollY;sh.outerHT
 
 
 /* ---------- links para simuladores PhET (Universidade do Colorado, CC-BY 4.0) ---------- */
-const PHET={conceitos:[['moving-man','O Homem em Movimento']],mu:[['moving-man','O Homem em Movimento']],muv:[['moving-man','O Homem em Movimento']],queda:[['projectile-motion','Movimento de Projétil']],lancamentos:[['projectile-motion','Movimento de Projétil']],
+const PHET=window._PH={conceitos:[['moving-man','O Homem em Movimento']],mu:[['moving-man','O Homem em Movimento']],muv:[['moving-man','O Homem em Movimento']],queda:[['projectile-motion','Movimento de Projétil']],lancamentos:[['projectile-motion','Movimento de Projétil']],
  vetores:[['vector-addition','Adição de Vetores']],newton:[['forces-and-motion-basics','Forças e Movimento: Noções Básicas']],aplicacoes:[['forces-and-motion-basics','Forças e Movimento: Noções Básicas']],atrito:[['friction','Atrito']],
  energia:[['energy-skate-park','Pista de Skate: Energia']],impulso:[['collision-lab','Laboratório de Colisões']],gravitacao:[['gravity-and-orbits','Gravidade e Órbitas'],['keplers-laws','Leis de Kepler']],
  estatica:[['balancing-act','Balançando']],hidrostatica:[['buoyancy','Empuxo'],['under-pressure','Sob Pressão']]};
@@ -1243,9 +1247,8 @@ const progHTML=()=>{const nv=T.filter(t=>seen[t.id]).length,q=T.reduce((a,t)=>{c
 const side=$('#side'),toc=$('#toc');
 function sideHTML(cur){return `<div class="sbook"><b>Física · Prof. Renildo</b><small>Livro digital interativo</small></div>
  <a class="sl ${cur==='inicio'?'on':''}" href="#inicio">Apresentação</a><a class="sl ${cur==='aulas'?'on':''}" href="#aulas">Sumário</a><button type="button" class="sl" data-autor>Sobre o autor</button>
- <div class="sgrp">1ª série · Mecânica</div>
- ${blocos.map(b=>`<div class="sunit">${b}</div>${T.filter(t=>t.bloco===b).map(t=>{const on=cur==='t-'+t.id;return `<a class="sl ch ${on?'on':''}" href="#t-${t.id}"><span class="sn">${t.n}</span><span>${t.titulo}</span>${seen[t.id]?'<i class="ck" aria-label="lido">✓</i>':''}</a>${on?`<div class="ssec">${SECS.map(([id,l])=>`<button type="button" data-go="${id}">${l}</button>`).join('')}</div>`:''}`}).join('')}`).join('')}
- <div class="sgrp">2ª série <span class="soon">em breve</span></div><div class="sgrp">3ª série <span class="soon">em breve</span></div>
+ ${SERIES.map(S=>`<div class="sgrp">${S.nome} · ${S.vol}</div>${blocosS(S.s).map(b=>`<div class="sunit">${b}</div>${TS(S.s).filter(t=>t.bloco===b).map(t=>{const on=cur==='t-'+t.id;return `<a class="sl ch ${on?'on':''}" href="#t-${t.id}"><span class="sn">${t.n}</span><span>${t.titulo}</span>${seen[t.id]?'<i class="ck" aria-label="lido">✓</i>':''}</a>${on?`<div class="ssec">${SECS.map(([id,l])=>`<button type="button" data-go="${id}">${l}</button>`).join('')}</div>`:''}`}).join('')}`).join('')}`).join('')}
+ <div class="sgrp">3ª série <span class="soon">em breve</span></div>
  <div class="sgrp">Recursos</div>
  ${[['kit','🧰 Kit de matemática'],['simuladores','Laboratório de simuladores'],['listas','Exercícios por nível'],['linha-do-tempo','Linha do tempo'],['olimpiadas','🏅 Olimpíadas (OBA e MOBFOG)'],['formulario','Formulário'],['imprimir','Apostila para imprimir (PDF)']].map(([h,l])=>`<a class="sl ${cur===h?'on':''}" href="#${h}">${l}</a>`).join('')}`}
 function goSec(id){const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}document.body.classList.remove('drawer')}
@@ -1260,7 +1263,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-drawer]');
 
 let IDX=null;
 function buildIdx(){IDX=[];T.forEach(t=>{const B=t.B||{},ch='Cap. '+t.n+' · '+t.titulo;
- IDX.push({h:'#t-'+t.id,go:null,ti:t.titulo,su:'Capítulo '+t.n,tx:t.resumo});
+ IDX.push({h:'#t-'+t.id,go:null,ti:t.titulo,su:serOf(t).nome+' · Capítulo '+t.n,tx:t.resumo});
  t.aula.forEach(s=>IDX.push({h:'#t-'+t.id,go:'sec-aula',ti:s.h,su:ch+' · Teoria',tx:strip(s.t)}));
  (B.deduc||[]).forEach(d=>IDX.push({h:'#t-'+t.id,go:'sec-deduc',ti:'De onde vem: '+d.t,su:ch,tx:strip(d.p.join(' '))}));
  ((B.hist||{}).p||[]).forEach(p=>IDX.push({h:'#t-'+t.id,go:'sec-aula',ti:p[0]+' ('+p[1]+')',su:ch+' · História',tx:p[3]}));
@@ -1342,19 +1345,19 @@ const fmls=t=>[...t.aula.map(s=>s.t).join('').matchAll(/<div class="f">(.*?)<\/d
 /* ---------- páginas ---------- */
 const pages={
  inicio(){app.innerHTML=`<section class="cover"><div><span class="tag">Livro digital interativo · Física no Ensino Médio</span><h1 class="ctitle">Física com<br><span>Prof. Renildo</span></h1><p class="lead">Toda fórmula tem uma história. Aqui você conhece quem descobriu cada lei, entende de onde vem cada fórmula e testa tudo em simuladores e jogos, com exercícios do nível básico ao ENEM. Funciona em qualquer celular.</p><button type="button" class="cauthor" data-autor><i>JR</i><span>Prof. José Renildo Moura Soares</span><small>Conheça o autor ↓</small></button>
-  <div class="cbtns"><a class="btn pri" href="#t-medidas">Começar pela 1ª série →</a><a class="btn" href="#aulas">Ver o sumário</a><button type="button" class="btn" data-search>Buscar no livro</button><a class="btn" href="#imprimir">Imprimir apostila (PDF)</a></div></div><div id="hero"></div></section>
-  <h2>Os volumes</h2><div class="grid vols"><a class="card vol" href="#aulas"><span class="tag">1ª série · disponível</span><h3>Mecânica</h3><p>${T.length} capítulos: medidas, cinemática, dinâmica, energia, gravitação, estática e hidrostática.</p><span class="vgo">Abrir o volume →</span></a><div class="card soonc"><span class="tag">2ª série · em breve</span><h3>Termologia, Óptica e Ondas</h3><p>Em preparação.</p></div><div class="card soonc"><span class="tag">3ª série · em breve</span><h3>Eletricidade, Magnetismo e Física Moderna</h3><p>Em preparação.</p></div></div>
+  <div class="cbtns">${SERIES.map((S,i)=>`<a class="btn ${i?'':'pri'}" href="#t-${S.ini}">Começar pela ${S.nome} →</a>`).join('')}<a class="btn" href="#aulas">Ver o sumário</a><button type="button" class="btn" data-search>Buscar no livro</button><a class="btn" href="#imprimir">Imprimir apostila (PDF)</a></div></div><div id="hero"></div></section>
+  <h2>Os volumes</h2><div class="grid vols"><a class="card vol" href="#aulas"><span class="tag">1ª série · disponível</span><h3>Mecânica</h3><p>${TS(1).length} capítulos: medidas, cinemática, dinâmica, energia, gravitação, estática e hidrostática.</p><span class="vgo">Abrir o volume →</span></a>${TS(2).length?`<a class="card vol" href="#aulas"><span class="tag">2ª série · disponível</span><h3>Termologia, Óptica e Ondas</h3><p>${TS(2).length} capítulos: temperatura, calor, gases, termodinâmica, luz, espelhos, lentes, oscilações e ondas.</p><span class="vgo">Abrir o volume →</span></a>`:`<div class="card soonc"><span class="tag">2ª série · em breve</span><h3>Termologia, Óptica e Ondas</h3><p>Em preparação.</p></div>`}<div class="card soonc"><span class="tag">3ª série · em breve</span><h3>Eletricidade, Magnetismo e Física Moderna</h3><p>Em preparação.</p></div></div>
   <a class="kitban" href="#kit"><span>🧰</span><div><b>Travou na matemática? Sem problema.</b><small>Kit de sobrevivência: frações, regra de três, potências de 10, isolar a incógnita, converter unidades, gráficos e seno/cosseno — com exemplo e desafio rapidinho.</small></div><i>Abrir o kit →</i></a>
   <h2>Como cada capítulo é organizado</h2><div class="partes">${PARTES.map((p,i)=>`<div class="parte"><span>${i+1}</span><b>${p[0]}</b><p>${p[1]}</p></div>`).join('')}</div>
   <h2>Seu progresso</h2>${progHTML()}
-  <h2>Sumário · 1ª série — Mecânica</h2>${blocos.map(b=>`<h3 class="unit">${b}</h3><div class="grid">${T.filter(t=>t.bloco===b).map(cardT).join('')}</div>`).join('')}
+  ${SERIES.map(S=>`<h2>Sumário · ${S.nome} — ${S.vol}</h2>${blocosS(S.s).map(b=>`<h3 class="unit">${b}</h3><div class="grid">${TS(S.s).filter(t=>t.bloco===b).map(cardT).join('')}</div>`).join('')}`).join('')}
   
   <h2 id="autor">Conheça o idealizador</h2><div class="autor"><div class="avatar" aria-hidden="true">JR</div><div><h3>Prof. José Renildo Moura Soares</h3><p class="cargo">Professor de Física da rede pública estadual do RN e PB · Mestre em Ensino de Física pela UFRN</p><p>Este livro nasceu das minhas aulas no quadro: explicação, exemplo, simulador e lista de exercícios. A ideia é que você estude no seu ritmo, de qualquer celular, e veja a Física funcionando de verdade — e não só decore fórmulas.</p><div class="redes"><a class="rede ig" href="https://www.instagram.com/renildo.msoares/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@renildo.msoares</a></div></div></div>`;mountSim($('#hero'),'obliquo',{auto:1})},
- aulas(){app.innerHTML=`<h1>Sumário</h1><p class="lead">Mecânica · 1ª série. ${T.length} capítulos em ${blocos.length} unidades.</p>${progHTML()}
-  ${blocos.map((b,u)=>`<h2>Unidade ${u+1} · ${b}</h2><ol class="toclist">${T.filter(t=>t.bloco===b).map(t=>`<li><a href="#t-${t.id}"><span class="sn">${t.n}</span><span><b>${t.titulo}</b><small>${t.resumo}</small></span>${seen[t.id]?'<i class="ck">✓</i>':''}</a></li>`).join('')}</ol>`).join('')}`},
+ aulas(){app.innerHTML=`<h1>Sumário</h1><p class="lead">${SERIES.map(S=>`${S.nome}: ${S.vol} (${TS(S.s).length} capítulos)`).join(' · ')}.</p>${progHTML()}
+  ${SERIES.map(S=>`<h2 class="sertit">${S.nome} · ${S.vol}</h2>${blocosS(S.s).map((b,u)=>`<h2>Unidade ${u+1} · ${b}</h2><ol class="toclist">${TS(S.s).filter(t=>t.bloco===b).map(t=>`<li><a href="#t-${t.id}"><span class="sn">${t.n}</span><span><b>${t.titulo}</b><small>${t.resumo}</small></span>${seen[t.id]?'<i class="ck">✓</i>':''}</a></li>`).join('')}</ol>`).join('')}`).join('')}`},
  simuladores(){const ids=Object.keys(SIMS),ser=['1ª série','2ª série','3ª série'];app.innerHTML=`<h1>Laboratório de simuladores</h1><p class="lead">Mexa nos controles, arraste os objetos e escreva na tela com a caneta.</p>${ser.map(se=>{const L=ids.filter(id=>(SIMS[id].serie||'1ª série')===se);return L.length?`<h2>${se}</h2><div class="grid">${L.map(id=>{const S=SIMS[id],t=byId(S.tema);return `<a class="card tcard" href="#s-${id}">${ico(S.tema||id)}<span class="tag">${t?'Cap. '+t.n+' · '+t.titulo:se+' · capítulo em breve'}</span><h3>${S.nome}</h3>${S.sub?`<p>${S.sub}</p>`:''}</a>`}).join('')}</div>`:''}).join('')}`},
  listas(){app.innerHTML=`<h1>Exercícios por nível</h1><p class="lead">Cada capítulo tem três níveis: <b>Nível 1</b> (fixação), <b>Nível 2</b> (aplicação) e <b>Nível 3</b> (ENEM e vestibulares). Todos com correção na hora e resolução passo a passo.</p>
-  <div class="grid">${T.map(t=>{const st=lstat(t),c=n=>t.lista.filter(q=>q.nv===n).length;return `<a class="card tcard" href="#l-${t.id}">${ico(t.id)}<span class="tag">Lista ${t.n} · ${t.lista.length} questões</span><h3>${t.titulo}</h3><span class="done">${lvBadge(1)} ${c(1)} ${lvBadge(2)} ${c(2)} ${lvBadge(3)} ${c(3)}</span><span class="done ${st.d===st.tot?'y':''}">${st.d?`${st.d}/${st.tot} respondidas · ${st.ok} acertos`:'não iniciada'}</span></a>`}).join('')}</div>
+  ${SERIES.map(S=>`<h2>${S.nome} · ${S.vol}</h2><div class="grid">${TS(S.s).map(t=>{const st=lstat(t),c=n=>t.lista.filter(q=>q.nv===n).length;return `<a class="card tcard" href="#l-${t.id}">${ico(t.id)}<span class="tag">Lista ${t.n} · ${t.lista.length} questões</span><h3>${t.titulo}</h3><span class="done">${lvBadge(1)} ${c(1)} ${lvBadge(2)} ${c(2)} ${lvBadge(3)} ${c(3)}</span><span class="done ${st.d===st.tot?'y':''}">${st.d?`${st.d}/${st.tot} respondidas · ${st.ok} acertos`:'não iniciada'}</span></a>`}).join('')}</div>`).join('')}
   <p class="note">Questões marcadas como “Lista do professor” foram elaboradas pelo Prof. Renildo. As de ENEM e vestibulares indicam a prova de origem; “adaptada” quer dizer que o texto foi reescrito mantendo dados e gabarito.</p>`},
  olimpiadas(){app.innerHTML=`<p class="crumb"><a href="#inicio">Início</a> › Olimpíadas</p><h1>🏅 Olimpíadas</h1>
   <p class="lead">Aqui você vai se preparar para as olimpíadas científicas com o Prof. Renildo: teoria, provas anteriores resolvidas, simuladores e desafios práticos.</p>
@@ -1363,13 +1366,13 @@ const pages={
   <p class="note">Em breve. Enquanto isso, a base de tudo está nos capítulos de <a href="#t-lancamentos">Lançamentos</a>, <a href="#t-newton">Leis de Newton</a>, <a href="#t-impulso">Impulso</a> e <a href="#t-gravitacao">Gravitação</a>.</p>`},
  'linha-do-tempo'(){const M=new Map();T.forEach(t=>((t.B||{}).hist||{p:[]}).p.forEach(p=>{const k=p[0];if(!M.has(k))M.set(k,{p,ch:[]});const e=M.get(k);e.ch.push(t);if(p[2]<e.p[2])e.p=p}));
   const L=[...M.values()].sort((a,b)=>a.p[2]-b.p[2]);
-  app.innerHTML=`<h1>Linha do tempo da Mecânica</h1><p class="lead">De Aristóteles à Lua: as pessoas que construíram, ao longo de mais de dois mil anos, a Física deste livro.</p>
-  <ol class="tline">${L.map(e=>`<li><span class="ty">${e.p[2]<0?-e.p[2]+' a.C.':e.p[2]}</span><div class="tc"><b>${e.p[0]}</b> <small>${e.p[1]}</small><p>${e.p[3]}</p><div class="tchips">${e.ch.map(t=>`<a href="#t-${t.id}">Cap. ${t.n} · ${t.titulo}</a>`).join('')}</div></div></li>`).join('')}</ol>
+  app.innerHTML=`<h1>Linha do tempo da Física</h1><p class="lead">De Aristóteles à Lua: as pessoas que construíram, ao longo de mais de dois mil anos, a Física deste livro.</p>
+  <ol class="tline">${L.map(e=>`<li><span class="ty">${e.p[2]<0?-e.p[2]+' a.C.':e.p[2]}</span><div class="tc"><b>${e.p[0]}</b> <small>${e.p[1]}</small><p>${e.p[3]}</p><div class="tchips">${e.ch.map(t=>`<a href="#t-${t.id}">${serN(t)}ª · Cap. ${t.n} · ${t.titulo}</a>`).join('')}</div></div></li>`).join('')}</ol>
   <p class="note">Os anos marcam a obra ou descoberta citada no capítulo; datas antigas são aproximadas.</p>`},
  formulario(){app.innerHTML=`<h1>Formulário</h1><p class="lead">Todas as fórmulas do livro, capítulo por capítulo. Toque no capítulo para ver a teoria e a dedução.</p>
-  ${blocos.map(b=>`<h2>${b}</h2><div class="grid">${T.filter(t=>t.bloco===b).map(t=>`<div class="card fcard"><a href="#t-${t.id}" class="tag">Cap. ${t.n} · ${t.titulo}</a><div>${fmls(t).map(f=>`<div class="f">${f}</div>`).join('')}</div></div>`).join('')}</div>`).join('')}`},
+  ${SERIES.map(S=>`<h2 class="sertit">${S.nome} · ${S.vol}</h2>${blocosS(S.s).map(b=>`<h2>${b}</h2><div class="grid">${TS(S.s).filter(t=>t.bloco===b).map(t=>`<div class="card fcard"><a href="#t-${t.id}" class="tag">Cap. ${t.n} · ${t.titulo}</a><div>${fmls(t).map(f=>`<div class="f">${f}</div>`).join('')}</div></div>`).join('')}</div>`).join('')}`).join('')}`},
  t(id){const t=byId(id);if(!t)return pages.inicio();curT=t;const i=T.indexOf(t),pv=T[i-1],nx=T[i+1],B=t.B||{},L=t.sims||[t.sim];
-  app.innerHTML=`<div class="crumb"><a href="#aulas">Mecânica</a> › ${t.bloco} › Capítulo ${t.n}</div>
+  app.innerHTML=`<div class="crumb"><a href="#aulas">${serOf(t).nome} · ${serOf(t).vol}</a> › ${t.bloco} › Capítulo ${t.n}</div>
   <div class="thead">${ico(t.id)}<div><span class="tag">Capítulo ${t.n}</span><h1>${t.titulo}</h1></div></div><p class="lead">${t.resumo}</p>
   <div class="sub">${SECS.map(([s,l])=>`<button type="button" data-go="${s}">${l}</button>`).join('')}</div>
   <section id="sec-abre" class="abre"><span class="tag">Para começar</span><p>${B.abre||t.resumo}</p><button type="button" class="lnk rapido" data-go="sec-resumo">⚡ Sem tempo? Veja o resumo em 1 minuto</button>${usoHTML(t)}</section>${videoHTML(t)}
@@ -1414,26 +1417,26 @@ function capPrint(t){const B=t.B||{},H=(window.HISTORIAS||{})[t.id],L=(t.sims||[
  ${B.deduc?`<h3 class="psec">De onde vem a fórmula</h3>${B.deduc.map(d=>`<div class="pblk"><h4>${d.t}</h4><ol class="pded">${d.p.map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('')}`:''}
  ${o.sim&&L.length?`<h3 class="psec">Laboratório</h3>${L.map(x=>snapSim(x.id,x.cfg)).join('')}`:''}
  <h3 class="psec">Exemplos resolvidos</h3>${t.exemplos.map((x,j)=>`<div class="pblk"><b>Exemplo ${j+1}.</b> ${x.e}${o.exr?`<div class="psol"><b>Resolução:</b> ${x.r}</div>`:''}</div>`).join('')}
- <div class="pfolha"><div class="shead"><div class="l1">FÍSICA – ${t.titulo} – Lista ${t.n}</div><div class="l2"><span>NOME: ________________________</span><span>TURMA: ______</span><span>DATA: ______</span></div><div class="l3"><span>${t.bloco} · 1ª série</span><span>PROF. Renildo</span></div></div>${byLv}</div>
+ <div class="pfolha"><div class="shead"><div class="l1">FÍSICA – ${t.titulo} – Lista ${t.n}</div><div class="l2"><span>NOME: ________________________</span><span>TURMA: ______</span><span>DATA: ______</span></div><div class="l3"><span>${t.bloco} · ${serOf(t).nome}</span><span>PROF. Renildo</span></div></div>${byLv}</div>
  ${B.resumo?`<h3 class="psec">Resumo do capítulo</h3><ul class="pres2">${B.resumo.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}<div class="rf">${fmls(t).map(f=>`<div class="f">${f}</div>`).join('')}</div>
  ${o.gab?`<div class="pgab"><h3 class="psec">Gabarito · Lista ${t.n}</h3><div class="pgrid">${t.lista.map((q,i)=>q.o?`<span><b>${i+1}</b> ${ABC[q.c]}</span>`:'').join('')}</div>${t.lista.some(q=>!q.o)&&!o.res?'<p class="note">Questões abertas: veja as resoluções no livro digital.</p>':''}
   ${o.res?`<ol class="pres3">${t.lista.map(q=>`<li>${q.o?`<b>${ABC[q.c]})</b> `:''}${q.r||''}</li>`).join('')}</ol>`:''}</div>`:''}
  </section>`}
-function papelHTML(){const L=POPT.cap?T.filter(t=>t.id===POPT.cap):T;
- return `${POPT.cap?'':`<section class="pcapa"><span>Apostila · 1ª série</span><h1>Física<br><em>Mecânica</em></h1><p>Toda fórmula tem uma história.</p><b>Prof. José Renildo Moura Soares</b></section>
- <section class="psum"><h2>Sumário</h2>${blocos.map((b,u)=>`<h4>Unidade ${u+1} · ${b}</h4><ol>${T.filter(t=>t.bloco===b).map(t=>`<li value="${t.n}">${t.titulo}</li>`).join('')}</ol>`).join('')}</section>`}
+function papelHTML(){const S0=SERIES.find(x=>'serie'+x.s===POPT.cap)||SERIES[0],full=!POPT.cap||/^serie\d$/.test(POPT.cap),L=full?TS(S0.s):T.filter(t=>t.id===POPT.cap),blocos=blocosS(S0.s);
+ return `${!full?'':`<section class="pcapa"><span>Apostila · ${S0.nome}</span><h1>Física<br><em>${S0.vol}</em></h1><p>Toda fórmula tem uma história.</p><b>Prof. José Renildo Moura Soares</b></section>
+ <section class="psum"><h2>Sumário</h2>${blocos.map((b,u)=>`<h4>Unidade ${u+1} · ${b}</h4><ol>${L.filter(t=>t.bloco===b).map(t=>`<li value="${t.n}">${t.titulo}</li>`).join('')}</ol>`).join('')}</section>`}
  ${L.map(capPrint).join('')}`}
-pages.imprimir=function(id){POPT.cap=id&&byId(id)?id:"";
+pages.imprimir=function(id){POPT.cap=id&&(byId(id)||/^serie\d$/.test(id))?id:"";
  const ck=(k,l)=>`<label class="pck"><input type="checkbox" data-po="${k}" ${POPT[k]?'checked':''}> ${l}</label>`;
  app.innerHTML=`<div class="pctl noprint"><h1>Apostila para imprimir</h1><p class="lead">Monte o PDF do livro inteiro ou de um capítulo. Os simuladores entram como figuras de exemplo.</p>
- <div class="card"><label for="pcap"><b>O que imprimir</b></label><select id="pcap"><option value="">Livro completo (capa, sumário e todos os capítulos)</option>${T.map(t=>`<option value="${t.id}" ${POPT.cap===t.id?'selected':''}>Capítulo ${t.n} · ${t.titulo}</option>`).join('')}</select>
+ <div class="card"><label for="pcap"><b>O que imprimir</b></label><select id="pcap">${SERIES.map(S=>`<optgroup label="${S.nome} · ${S.vol}"><option value="${S.s===1?'':'serie'+S.s}" ${(POPT.cap||'')===(S.s===1?'':'serie'+S.s)?'selected':''}>Livro completo da ${S.nome} (capa, sumário e capítulos)</option>${TS(S.s).map(t=>`<option value="${t.id}" ${POPT.cap===t.id?'selected':''}>Capítulo ${t.n} · ${t.titulo}</option>`).join('')}</optgroup>`).join('')}</select>
  <div class="pcks">${ck('hist','Histórias')}${ck('sim','Figuras dos simuladores')}${ck('exr','Resolução dos exemplos')}${ck('gab','Gabarito das listas')}${ck('res','Resolução das questões')}</div>
  <button type="button" class="btn pri" id="pgo">Baixar apostila para imprimir</button><p class="note" id="pst">Baixa um arquivo que abre no navegador já pronto para imprimir. Na tela de impressão, escolha a impressora ou “Salvar como PDF”.</p></div></div>
  <div id="papel" class="papel"><p class="note">Montando a apostila…</p></div>`;
  const draw=()=>{$('#papel').innerHTML=papelHTML()};setTimeout(draw,30);
  $('#pcap').addEventListener('change',e=>{POPT.cap=e.target.value;$('#papel').innerHTML='<p class="note">Montando a apostila…</p>';setTimeout(draw,30)});
  app.querySelectorAll('[data-po]').forEach(x=>x.addEventListener('change',()=>{POPT[x.dataset.po]=x.checked?1:0;draw()}));
- $('#pgo').addEventListener('click',async()=>{const t=POPT.cap&&byId(POPT.cap),nome=t?`Fisica - Cap ${t.n} - ${t.titulo}`:'Fisica - Mecanica - Apostila Prof. Renildo',st=$('#pst');
+ $('#pgo').addEventListener('click',async()=>{const t=POPT.cap&&byId(POPT.cap),nome=t?`Fisica - ${serN(t)}a serie - Cap ${t.n} - ${t.titulo}`:`Fisica - ${POPT.cap==='serie2'?'2a serie':'Mecanica'} - Apostila Prof. Renildo`,st=$('#pst');
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
   const doc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(nome)}</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>${css}\n.pbar2{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px max(4vw,16px);background:#0d1b2a;border-bottom:1px solid #24405e}.pbar2 button{min-height:46px;padding:8px 18px;border-radius:12px;border:0;background:#3fd0e8;color:#0d1b2a;font:700 16px sans-serif}.pbar2 span{color:#93aac4}</style></head><body><div class="pbar2 noprint"><button type="button" onclick="print()">Imprimir / salvar em PDF</button><span>Na tela de impressão, escolha a impressora ou “Salvar como PDF”.</span></div><main><div class="papel">${$('#papel').innerHTML}</div></main><script>addEventListener('load',()=>setTimeout(()=>{try{print()}catch(e){}},700))<\/script></body></html>`;
   if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));a.download=nome+'.html';document.body.appendChild(a);a.click();a.remove();st.textContent='Arquivo baixado. Abra-o no navegador para imprimir ou salvar em PDF.';return}
@@ -1507,6 +1510,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-kit],[data
  const id=b.dataset.kit||b.dataset.kitr;if(b.dataset.kitr)delete kitAns[id];else kitAns[id]=+b.dataset.j;try{localStorage.setItem('fis-kit',JSON.stringify(kitAns))}catch(er){}
  const sec=document.getElementById('kit-'+id);if(sec){const tmp=document.createElement('div');tmp.innerHTML=kitCard(kitById(id));sec.replaceWith(tmp.firstElementChild)}
  const nav=document.querySelector(`.kitnav [data-kgo="${id}"]`);if(nav)nav.classList.toggle('ok',kitAns[id]===kitById(id).q.c)});
+Object.assign(SIMS,window.mkSims2?window.mkSims2({txt,ink,arrow,hud,line,dot,blob,fmt,INK,cloud,C,VIEW:()=>VIEW}):{});Object.assign(PHET,EX2.phet||{});Object.assign(ICON,EX2.icon||{});Object.assign(KITMAP,EX2.kit||{});Object.assign(USO,EX2.uso||{});
 function usoHTML(t){const u=USO[t.id],k=KITMAP[t.id]||[];return (u?`<div class="uso"><b>🌍 Para que serve?</b><ul>${u.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+(k.length?`<div class="kitlink"><span>🧰 Travou na conta? Revise:</span>${k.map(id=>{const q=kitById(id);return `<a href="#kit-${id}">${q.ico} ${q.t}</a>`}).join('')}</div>`:'')}
 
 function route(){mounted=[];window._gameJump=null;curT=null;readColors();const h0=location.hash.slice(1)||'inicio',h=h0.startsWith('imprimir')?'imprimir':h0,m=h.match(/^([tsl])-(.+)$/);
