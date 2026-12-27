@@ -57,6 +57,13 @@ window.RESOLUCOES={
 },
 "conceitos": {
 "ex-0": "videos/res/conceitos-ex-0.mp4?v=2219922",
+"l-0": "videos/res/conceitos-l-0.mp4?v=1685201",
+"l-1": "videos/res/conceitos-l-1.mp4?v=1795403",
+"l-2": "videos/res/conceitos-l-2.mp4?v=2107214",
+"l-3": "videos/res/conceitos-l-3.mp4?v=1188033",
+"l-4": "videos/res/conceitos-l-4.mp4?v=1302826",
+"l-5": "videos/res/conceitos-l-5.mp4?v=1783906",
+"l-6": "videos/res/conceitos-l-6.mp4?v=1608181",
 "n1-0": "videos/res/conceitos-n1-0.mp4?v=1558123",
 "n1-1": "videos/res/conceitos-n1-1.mp4?v=1191854",
 "n1-2": "videos/res/conceitos-n1-2.mp4?v=1366553",
@@ -101,6 +108,8 @@ window.RESOLUCOES={
 "gravitacao": {
 "ex-0": "videos/res/gravitacao-ex-0.mp4?v=1144905",
 "ex-1": "videos/res/gravitacao-ex-1.mp4?v=1264854",
+"l-0": "videos/res/gravitacao-l-0.mp4?v=1638903",
+"l-1": "videos/res/gravitacao-l-1.mp4?v=1618255",
 "n1-0": "videos/res/gravitacao-n1-0.mp4?v=993369",
 "n1-1": "videos/res/gravitacao-n1-1.mp4?v=1305952",
 "n1-2": "videos/res/gravitacao-n1-2.mp4?v=1260046",
@@ -131,6 +140,8 @@ window.RESOLUCOES={
 "impulso": {
 "ex-0": "videos/res/impulso-ex-0.mp4?v=1776824",
 "ex-1": "videos/res/impulso-ex-1.mp4?v=1738145",
+"l-0": "videos/res/impulso-l-0.mp4?v=1671251",
+"l-1": "videos/res/impulso-l-1.mp4?v=1823738",
 "n1-0": "videos/res/impulso-n1-0.mp4?v=1094478",
 "n1-1": "videos/res/impulso-n1-1.mp4?v=1250566",
 "n1-2": "videos/res/impulso-n1-2.mp4?v=1022314",
@@ -147,6 +158,7 @@ window.RESOLUCOES={
 "lancamentos": {
 "ex-0": "videos/res/lancamentos-ex-0.mp4?v=3475778",
 "ex-1": "videos/res/lancamentos-ex-1.mp4?v=2704074",
+"l-0": "videos/res/lancamentos-l-0.mp4?v=1591928",
 "n1-0": "videos/res/lancamentos-n1-0.mp4?v=2344442",
 "n1-1": "videos/res/lancamentos-n1-1.mp4?v=1423107",
 "n1-2": "videos/res/lancamentos-n1-2.mp4?v=1413282",
@@ -177,6 +189,13 @@ window.RESOLUCOES={
 "mu": {
 "ex-0": "videos/res/mu-ex-0.mp4?v=1888495",
 "ex-1": "videos/res/mu-ex-1.mp4?v=2646291",
+"l-0": "videos/res/mu-l-0.mp4?v=2744276",
+"l-1": "videos/res/mu-l-1.mp4?v=2053316",
+"l-2": "videos/res/mu-l-2.mp4?v=1867455",
+"l-3": "videos/res/mu-l-3.mp4?v=3257994",
+"l-4": "videos/res/mu-l-4.mp4?v=1865065",
+"l-5": "videos/res/mu-l-5.mp4?v=2074765",
+"l-6": "videos/res/mu-l-6.mp4?v=2540004",
 "n1-0": "videos/res/mu-n1-0.mp4?v=2064124",
 "n1-1": "videos/res/mu-n1-1.mp4?v=1551121",
 "n1-2": "videos/res/mu-n1-2.mp4?v=1790785",
@@ -189,6 +208,12 @@ window.RESOLUCOES={
 "muv": {
 "ex-0": "videos/res/muv-ex-0.mp4?v=3459789",
 "ex-1": "videos/res/muv-ex-1.mp4?v=3974075",
+"l-0": "videos/res/muv-l-0.mp4?v=1732005",
+"l-1": "videos/res/muv-l-1.mp4?v=2432134",
+"l-2": "videos/res/muv-l-2.mp4?v=1952366",
+"l-3": "videos/res/muv-l-3.mp4?v=2312937",
+"l-4": "videos/res/muv-l-4.mp4?v=2363337",
+"l-5": "videos/res/muv-l-5.mp4?v=2142947",
 "n1-0": "videos/res/muv-n1-0.mp4?v=1763487",
 "n1-1": "videos/res/muv-n1-1.mp4?v=1779948",
 "n1-2": "videos/res/muv-n1-2.mp4?v=1630563",
@@ -200,6 +225,7 @@ window.RESOLUCOES={
 "newton": {
 "ex-0": "videos/res/newton-ex-0.mp4?v=2086374",
 "ex-1": "videos/res/newton-ex-1.mp4?v=1466703",
+"l-0": "videos/res/newton-l-0.mp4?v=1481241",
 "n1-0": "videos/res/newton-n1-0.mp4?v=1578878",
 "n1-1": "videos/res/newton-n1-1.mp4?v=1414925",
 "n1-2": "videos/res/newton-n1-2.mp4?v=1395278",
@@ -215,6 +241,8 @@ window.RESOLUCOES={
 "queda": {
 "ex-0": "videos/res/queda-ex-0.mp4?v=3241252",
 "ex-1": "videos/res/queda-ex-1.mp4?v=3602949",
+"l-0": "videos/res/queda-l-0.mp4?v=1915550",
+"l-1": "videos/res/queda-l-1.mp4?v=2659200",
 "n1-0": "videos/res/queda-n1-0.mp4?v=2414159",
 "n1-1": "videos/res/queda-n1-1.mp4?v=1567995",
 "n1-2": "videos/res/queda-n1-2.mp4?v=1452608",
