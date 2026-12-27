@@ -125,17 +125,17 @@ window.RESOLUCOES={
 "n3-5": "videos/res/gravitacao-n3-5.mp4?v=1695390"
 },
 "hidrostatica": {
-"ex-0": "videos/res/hidrostatica-ex-0.mp4?v=1209058",
-"ex-1": "videos/res/hidrostatica-ex-1.mp4?v=1302474",
-"n1-0": "videos/res/hidrostatica-n1-0.mp4?v=1093142",
-"n1-1": "videos/res/hidrostatica-n1-1.mp4?v=1113500",
-"n1-2": "videos/res/hidrostatica-n1-2.mp4?v=1451858",
-"n2-0": "videos/res/hidrostatica-n2-0.mp4?v=1900026",
-"n2-1": "videos/res/hidrostatica-n2-1.mp4?v=1332975",
-"n2-2": "videos/res/hidrostatica-n2-2.mp4?v=1265541",
-"n2-3": "videos/res/hidrostatica-n2-3.mp4?v=1932269",
-"n3-0": "videos/res/hidrostatica-n3-0.mp4?v=1658434",
-"n3-1": "videos/res/hidrostatica-n3-1.mp4?v=2247916"
+"ex-0": "videos/res/hidrostatica-ex-0.mp4?v=1197556",
+"ex-1": "videos/res/hidrostatica-ex-1.mp4?v=1290325",
+"n1-0": "videos/res/hidrostatica-n1-0.mp4?v=1270130",
+"n1-1": "videos/res/hidrostatica-n1-1.mp4?v=1439665",
+"n1-2": "videos/res/hidrostatica-n1-2.mp4?v=1438883",
+"n2-0": "videos/res/hidrostatica-n2-0.mp4?v=1923362",
+"n2-1": "videos/res/hidrostatica-n2-1.mp4?v=1946197",
+"n2-2": "videos/res/hidrostatica-n2-2.mp4?v=1252625",
+"n2-3": "videos/res/hidrostatica-n2-3.mp4?v=2418319",
+"n3-0": "videos/res/hidrostatica-n3-0.mp4?v=2182383",
+"n3-1": "videos/res/hidrostatica-n3-1.mp4?v=2235126"
 },
 "impulso": {
 "ex-0": "videos/res/impulso-ex-0.mp4?v=2213901",
