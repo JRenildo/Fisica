@@ -92,18 +92,18 @@ window.RESOLUCOES={
 "n3-5": "videos/res/energia-n3-5.mp4?v=2970693"
 },
 "estatica": {
-"ex-0": "videos/res/estatica-ex-0.mp4?v=1464627",
-"ex-1": "videos/res/estatica-ex-1.mp4?v=1446087",
-"n1-0": "videos/res/estatica-n1-0.mp4?v=998518",
-"n1-1": "videos/res/estatica-n1-1.mp4?v=1282325",
-"n1-2": "videos/res/estatica-n1-2.mp4?v=1195195",
-"n2-0": "videos/res/estatica-n2-0.mp4?v=1825978",
-"n2-1": "videos/res/estatica-n2-1.mp4?v=1193907",
-"n2-2": "videos/res/estatica-n2-2.mp4?v=1315549",
-"n2-3": "videos/res/estatica-n2-3.mp4?v=1814531",
-"n3-0": "videos/res/estatica-n3-0.mp4?v=1951273",
-"n3-1": "videos/res/estatica-n3-1.mp4?v=1343975",
-"n3-2": "videos/res/estatica-n3-2.mp4?v=1518018"
+"ex-0": "videos/res/estatica-ex-0.mp4?v=1993680",
+"ex-1": "videos/res/estatica-ex-1.mp4?v=1834717",
+"n1-0": "videos/res/estatica-n1-0.mp4?v=985993",
+"n1-1": "videos/res/estatica-n1-1.mp4?v=1269702",
+"n1-2": "videos/res/estatica-n1-2.mp4?v=1775241",
+"n2-0": "videos/res/estatica-n2-0.mp4?v=2100730",
+"n2-1": "videos/res/estatica-n2-1.mp4?v=1182103",
+"n2-2": "videos/res/estatica-n2-2.mp4?v=1678511",
+"n2-3": "videos/res/estatica-n2-3.mp4?v=2114763",
+"n3-0": "videos/res/estatica-n3-0.mp4?v=2107779",
+"n3-1": "videos/res/estatica-n3-1.mp4?v=1331901",
+"n3-2": "videos/res/estatica-n3-2.mp4?v=1505516"
 },
 "gravitacao": {
 "ex-0": "videos/res/gravitacao-ex-0.mp4?v=1696235",
