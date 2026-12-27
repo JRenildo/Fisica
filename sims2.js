@@ -2,7 +2,7 @@
    são do livro (index.html) e só são usadas quando o simulador é desenhado. */
 window.mkSims2 = function (LBK) {
 const S2 = {};
-const {txt,ink,arrow,hud,line,dot,blob,fmt,INK,cloud,C} = LBK;
+const {txt,ink,arrow,hud,line,dot,blob,fmt,INK,cloud,C,person} = LBK;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, k) => a + (b - a) * k;
 function rr(c, x, y, w, h, r, fill, lw) { c.beginPath(); c.roundRect(x, y, w, h, r); if (fill) { c.fillStyle = fill; c.fill(); } ink(c, lw || 2.4); }
@@ -230,5 +230,225 @@ S2.motor = {nome:'Máquina térmica e geladeira', sub:'Fonte quente, fonte fria 
   hud(c,12,mid-40,lab)},
  res:s=>{const eC=1-s.T2/s.T1;if(s.modo===0){const e=eC*s.r/100;return[[fmt(e*100,1)+'%','rendimento η'],[fmt(eC*100,1)+'%','limite de Carnot'],[fmt(1000*e,0)+' J','trabalho por 1000 J']]}const eCar=s.T2/(s.T1-s.T2),e=eCar*s.r/100;return[[fmt(e,2),'eficiência e'],[fmt(1000/e,0)+' J','trabalho para tirar 1000 J'],[fmt(1000+1000/e,0)+' J','calor jogado fora']]},
  nota:'Como motor, a máquina nunca transforma todo o calor em trabalho: sempre sobra Q₂ para a fonte fria (2ª lei). Aumente T₁ ou diminua T₂ e o limite de Carnot sobe. Como geladeira, ela gasta trabalho para levar calor do frio para o quente.'};
+
+/* ================= ÓPTICA ================= */
+function ray(c,x1,y1,x2,y2,col,w,dash){c.save();c.strokeStyle=col;c.lineWidth=w||2.4;c.setLineDash(dash||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore();if(!dash){const mx=(x1+x2)/2,my=(y1+y2)/2,a=Math.atan2(y2-y1,x2-x1);c.fillStyle=col;c.beginPath();c.moveTo(mx+7*Math.cos(a),my+7*Math.sin(a));c.lineTo(mx-5*Math.cos(a)+5*Math.sin(a),my-5*Math.sin(a)-5*Math.cos(a));c.lineTo(mx-5*Math.cos(a)-5*Math.sin(a),my-5*Math.sin(a)+5*Math.cos(a));c.fill()}}
+function extend(x1,y1,x2,y2,W,H){// prolonga o segmento até sair da tela
+ const dx=x2-x1,dy=y2-y1;let t=1e9;if(dx>0)t=Math.min(t,(W-x1)/dx);if(dx<0)t=Math.min(t,-x1/dx);if(dy>0)t=Math.min(t,(H-y1)/dy);if(dy<0)t=Math.min(t,-y1/dy);if(!isFinite(t)||t>1e8)t=1;return[x1+dx*t,y1+dy*t]}
+function seta(c,x,y0,y1,col,dash,lw){c.save();c.setLineDash(dash?[6,5]:[]);line(c,x,y0,x,y1,col,lw||4);c.restore();const d=y1<y0?-1:1;c.fillStyle=col;c.beginPath();c.moveTo(x,y1);c.lineTo(x-7,y1-9*d);c.lineTo(x+7,y1-9*d);c.fill()}
+const RC=['#ffd84a','#4be3a0','#ff6b8a'];
+
+/* ---------- Câmara escura e sombras ---------- */
+S2.camara = {nome:'Câmara escura e sombras', sub:'A luz em linha reta forma imagens invertidas e sombras', tema:'optica', serie:'2ª série', tall:true, live:true,
+ ctr:[['modo','Experimento',['Câmara escura','Sombra e penumbra'],0],['p','Distância do objeto',1,6,0.5,2,'m'],['q','Comprimento da caixa / tamanho da lâmpada',0.2,1.2,0.05,0.8,'m']],
+ draw(c,W,H,s){const y0=H*.55;
+  if(s.modo===0){const o=1.8,k=Math.min((W-60)/(s.p+s.q+.6),70),xh=30+(s.p+.3)*k,xo=xh-s.p*k,xb=xh+s.q*k,i=o*s.q/s.p;
+   const yt=y0-o*k*.5,yb=y0+o*k*.5;
+   // objeto: árvore
+   c.beginPath();c.rect(xo-4,y0-o*k*.15,8,o*k*.65);c.fillStyle='#8a5a34';c.fill();ink(c,2);blob(c,[[xo,yt+o*k*.18,o*k*.2],[xo-o*k*.13,yt+o*k*.3,o*k*.15],[xo+o*k*.13,yt+o*k*.3,o*k*.15]],'#3fae5a',2);
+   line(c,xo-40,yb,xo+40,yb,'#3d6b3d',3);
+   // caixa
+   rr(c,xh,y0-o*k*.6,xb-xh,o*k*1.2,4,'rgba(52,60,90,.95)',3);line(c,xb-3,y0-o*k*.55,xb-3,y0+o*k*.55,'#f3f0e0',4);c.fillStyle='#000';c.fillRect(xh-3,y0-4,6,8);
+   ray(c,xo,yt,xh,y0,RC[0],2.2);ray(c,xh,y0,xb,y0+(y0-yt)*s.q/s.p,RC[0],2.2);
+   ray(c,xo,yb,xh,y0,RC[1],2.2);ray(c,xh,y0,xb,y0-(yb-y0)*s.q/s.p,RC[1],2.2);
+   // imagem invertida (árvore de cabeça para baixo)
+   const ih=i*k;c.save();c.translate(xb-6,y0);c.scale(1,-1);c.globalAlpha=.85;c.fillStyle='#8a5a34';c.fillRect(-3,-ih*.15,6,ih*.65);blob(c,[[0,-ih*.5+ih*.18,ih*.2],[-ih*.13,-ih*.5+ih*.3,ih*.15],[ih*.13,-ih*.5+ih*.3,ih*.15]],'#3fae5a',1.2);c.restore();
+   hud(c,12,12,[['o/i = p/p′',C.ok,15],['i = '+fmt(o,1)+' × '+fmt(s.q,2)+' / '+fmt(s.p,1)+' = '+fmt(i*100,0)+' cm',C.sun,14],['imagem invertida',C.mute,12]])}
+  else{const k=Math.min((W-80)/(s.p+3.2),60),xl=40,xd=xl+s.p*k,xs=xd+2.5*k,L=s.q*k*1.2,r=.5*k;
+   // lâmpada extensa
+   rr(c,xl-10,y0-L/2,20,L,8,'#fff3a0',2.4);c.fillStyle='rgba(255,240,150,.08)';c.fillRect(xl,0,W,H);
+   // disco opaco
+   rr(c,xd-5,y0-r,10,2*r,3,'#555',2.4);line(c,xs,20,xs,H-20,C.mute,3);
+   const proj=(ya,yb)=>ya+(yb-ya)*(xs-xl)/(xd-xl);
+   const umT=proj(y0-L/2,y0-r),umB=proj(y0+L/2,y0+r),peT=proj(y0+L/2,y0-r),peB=proj(y0-L/2,y0+r);
+   c.fillStyle='rgba(80,80,110,.55)';c.fillRect(xs-12,Math.min(peT,umT),12,Math.abs(umT-peT));c.fillRect(xs-12,Math.min(peB,umB),12,Math.abs(umB-peB));
+   if(umB>umT){c.fillStyle='#05070d';c.fillRect(xs-12,umT,12,umB-umT)}
+   [[y0-L/2,y0-r,RC[0]],[y0+L/2,y0+r,RC[0]],[y0+L/2,y0-r,RC[2]],[y0-L/2,y0+r,RC[2]]].forEach(([a,b,col])=>{const yy=proj(a,b);ray(c,xl,a,xs,yy,col,1.6)});
+   txt(c,'sombra',xs+8,(umT+umB)/2+4,C.ink,13);txt(c,'penumbra',xs+8,Math.min(peT,umT)-4,C.mute,12);
+   hud(c,12,12,[['Fonte extensa → sombra + penumbra',C.ok,13],['Diminua a lâmpada: a penumbra some',C.mute,12]])}},
+ res(s){return s.modo===0?[[fmt(1.8*s.q/s.p*100,0)+' cm','imagem de árvore de 1,8 m'],['invertida','orientação']]:[['fonte extensa','sombra e penumbra']]},
+ nota:'Na câmara escura, cada ponto do objeto manda um raio em linha reta pelo furo: a imagem sai invertida. Afaste a árvore e a imagem diminui. Nas sombras, uma lâmpada grande cria a penumbra, região que recebe luz só de parte da lâmpada: é o que acontece nos eclipses.'};
+
+/* ---------- Espelho plano ---------- */
+S2.espelhoplano = {nome:'Espelho plano: arraste o objeto e o olho', sub:'Leis da reflexão, imagem simétrica e associação de espelhos', tema:'espelhosplanos', serie:'2ª série', tall:true, live:true,
+ ctr:[['modo','Experimento',['Um espelho','Dois espelhos'],0],['ang','Ângulo entre os espelhos',['90°','72°','60°','45°'],0]],
+ init(s){if(!s.ob){s.ob={x:.25,y:.35};s.ol={x:.3,y:.75}}},
+ pointer(ev,x,y,s,W,H){if(s.modo!==0)return false;if(ev==='down'){const d=(q)=>Math.hypot(q.x*W*.5-x,q.y*H-y);s.dr=d(s.ob)<35?'ob':d(s.ol)<35?'ol':null;return !!s.dr}if(!s.dr)return false;if(ev==='up'){s.dr=null;return true}s[s.dr]={x:clamp(x/(W*.5),.05,.92),y:clamp(y/H,.08,.92)};return true},
+ draw(c,W,H,s){if(s.modo===0){const mx=W*.5,o={x:s.ob.x*mx,y:s.ob.y*H},e={x:s.ol.x*mx,y:s.ol.y*H},im={x:2*mx-o.x,y:o.y};
+   c.fillStyle='rgba(160,210,255,.12)';c.fillRect(mx,0,W-mx,H);line(c,mx,10,mx,H-10,'#bfe6ff',5);for(let y=20;y<H;y+=18)line(c,mx+3,y,mx+12,y+10,'#7a8aa0',1.5);
+   // ponto de reflexão: reta olho → imagem cruza o espelho
+   const t=(mx-e.x)/(im.x-e.x),ry=e.y+(im.y-e.y)*t;
+   ray(c,o.x,o.y,mx,ry,RC[0],3);ray(c,mx,ry,e.x,e.y,RC[0],3);ray(c,mx,ry,im.x,im.y,'rgba(255,216,74,.6)',2,[6,5]);
+   line(c,mx-60,ry,mx+10,ry,C.mute,1.5,[4,4]);
+   const ai=Math.atan2(Math.abs(o.y-ry),mx-o.x)*180/Math.PI,ar=Math.atan2(Math.abs(e.y-ry),mx-e.x)*180/Math.PI;
+   txt(c,'i = '+fmt(90-ai,0)+'°',mx-62,ry-(o.y<ry?8:-18),C.sun,13);txt(c,'r = '+fmt(90-ar,0)+'°',mx-62,ry+(e.y>ry?20:-8),C.ok,13);
+   line(c,o.x,o.y,im.x,im.y,'rgba(255,255,255,.18)',1.5,[3,6]);
+   flameObj(c,o.x,o.y,1);c.save();c.globalAlpha=.55;flameObj(c,im.x,im.y,1);c.restore();txt(c,'imagem (virtual)',im.x,im.y+40,C.mute,12,true,'center');
+   eye(c,e.x,e.y);txt(c,'arraste a vela e o olho',12,H-12,C.mute,12);
+   hud(c,W-180,12,[['distância ao espelho',C.mute,12],['objeto: '+fmt((mx-o.x)/40,1)+' u',C.sun,13],['imagem: '+fmt((im.x-mx)/40,1)+' u',C.sun,13],['i = r sempre',C.ok,13]])}
+  else{const A=[90,72,60,45][s.ang],cx=W/2,cy=H*.6,R=Math.min(W,H)*.42,n=360/A-1,a0=-90-A/2;
+   const m1=a0*Math.PI/180,m2=(a0+A)*Math.PI/180;[m1,m2].forEach(m=>line(c,cx,cy,cx+Math.cos(m)*R,cy+Math.sin(m)*R,'#bfe6ff',5));
+   const th0=(a0+A*.35);const ang=[];for(let k=-6;k<=6;k++){ang.push(2*k*A+th0);ang.push(2*k*A+2*a0-th0+0)}
+   const seen=new Set();ang.forEach(a=>{const b=((a%360)+360)%360;const key=Math.round(b*10);if(seen.has(key))return;seen.add(key);const isObj=Math.abs(b-((th0%360)+360)%360)<.5;const x=cx+Math.cos(b*Math.PI/180)*R*.6,y=cy+Math.sin(b*Math.PI/180)*R*.6;c.save();c.globalAlpha=isObj?1:.5;flameObj(c,x,y,.8);c.restore()});
+   hud(c,12,12,[['n = 360°/α − 1',C.ok,15],['= 360/'+A+' − 1 = '+n+' imagens',C.sun,15]])}},
+ res(s){const A=[90,72,60,45][s.ang];return s.modo===0?[['i = r','lei da reflexão'],['simétrica','imagem']]:[[String(360/A-1),'imagens com '+A+'°']]},
+ nota:'Arraste a vela e o olho: o raio sai da vela, bate no espelho e chega ao olho com ângulos iguais. Prolongado para trás, ele parece vir da imagem, que está à mesma distância do espelho que a vela. Com dois espelhos em ângulo, aparecem várias imagens (caleidoscópio).'};
+function flameObj(c,x,y,s){rr(c,x-7*s,y,14*s,30*s,3,'#f4f0e0',2);flame(c,x,y+2,.6*s,performance.now()/1000)}
+function eye(c,x,y){c.beginPath();c.ellipse(x,y,18,11,0,0,7);c.fillStyle='#fff';c.fill();ink(c,2.4);c.beginPath();c.arc(x+5,y,6,0,7);c.fillStyle='#3a7bd5';c.fill();c.beginPath();c.arc(x+6,y,2.6,0,7);c.fillStyle='#111';c.fill()}
+
+/* ---------- Espelhos esféricos e lentes (traçado de raios) ---------- */
+function optico(lente){return{nome:lente?'Lentes: traçado de raios':'Espelhos esféricos: traçado de raios', sub:'Mova o objeto e veja a imagem pelos raios notáveis', tema:lente?'lentes':'espelhosesfericos', serie:'2ª série', tall:true, live:true,
+ ctr:[['tp','Tipo',lente?['Convergente','Divergente']:['Côncavo','Convexo'],0],['p','Distância do objeto',4,60,1,30,'cm'],['f','Distância focal (módulo)',5,25,1,10,'cm']],
+ draw(c,W,H,s){const f=s.tp===0?s.f:-s.f,p=s.p,pp=Math.abs(p-f)<.05?1e5:1/(1/f-1/p),A=-pp/p,y0=H*.55,o=34;
+  const span=lente?Math.max(p,Math.min(Math.abs(pp),70))*2.2:Math.max(p,2*Math.abs(f))+Math.min(Math.abs(pp),60)+10,k=Math.min((W-40)/(lente?span:span+10),12);
+  const xv=lente?W*.5:W-60-(pp<0?Math.min(-pp,60)*k:0),X=d=>lente?xv+d*k:xv-d*k;// lente: + para a direita; espelho: + para a esquerda (frente)
+  line(c,10,y0,W-10,y0,'rgba(255,255,255,.25)',1.5);
+  // elemento óptico
+  if(lente){c.beginPath();const h=110;if(s.tp===0){c.moveTo(xv,y0-h);c.quadraticCurveTo(xv+16,y0,xv,y0+h);c.quadraticCurveTo(xv-16,y0,xv,y0-h)}else{c.moveTo(xv-10,y0-h);c.lineTo(xv+10,y0-h);c.quadraticCurveTo(xv+2,y0,xv+10,y0+h);c.lineTo(xv-10,y0+h);c.quadraticCurveTo(xv-2,y0,xv-10,y0-h)}c.fillStyle='rgba(150,220,255,.35)';c.fill();ink(c,2.4,'#bfe6ff')}
+  else{const Rp=2*s.f*k*3,h=110,cxm=s.tp===0?xv-Rp:xv+Rp,a=Math.asin(Math.min(1,h/Rp));c.beginPath();if(s.tp===0)c.arc(cxm,y0,Rp,-a,a);else c.arc(cxm,y0,Rp,Math.PI-a,Math.PI+a);c.strokeStyle='#bfe6ff';c.lineWidth=5;c.stroke();for(let i=-5;i<=5;i++){const yy=y0+i*20;line(c,xv+(s.tp===0?4:4),yy,xv+12,yy+8,'#7a8aa0',1.5)}}
+  // focos
+  const mk=(d,l)=>{const x=X(d);if(x<5||x>W-5)return;dot(c,x,y0,4,C.coral);txt(c,l,x,y0+18,C.coral,12,true,'center')};
+  if(lente){mk(-s.f,'F');mk(s.f,'F′');mk(-2*s.f,'A');mk(2*s.f,'A′')}else{mk(s.tp===0?s.f:-s.f,'F');mk(s.tp===0?2*s.f:-2*s.f,'C')}
+  dot(c,xv,y0,3,'#fff');
+  // objeto
+  const xo=lente?X(-p):X(p),yt=y0-o;seta(c,xo,y0,yt,C.sun);
+  // imagem
+  const real=pp>0,inf=Math.abs(pp)>5e4,xi=lente?X(pp):X(pp),yi=y0+(-A)*(-o)*-1;// altura = A*o
+  const hi=A*o;
+  // raios
+  const out=(hx,hy,tx,ty,col,virt)=>{// raio de saída a partir de (hx,hy) na direção do ponto (tx,ty) ou oposta (virt)
+   let dx=tx-hx,dy=ty-hy;if(virt){dx=-dx;dy=-dy}const e=extend(hx,hy,hx+dx,hy+dy,W,H);ray(c,hx,hy,e[0],e[1],col,2.4);if(virt)ray(c,hx,hy,tx,ty,col,1.4,[5,5])};
+  if(lente){// 1 paralelo
+   ray(c,xo,yt,xv,yt,RC[0]);if(s.tp===0)out(xv,yt,X(s.f),y0,RC[0],false);else out(xv,yt,X(-s.f),y0,RC[0],true);
+   // 2 centro
+   {const e=extend(xo,yt,xv,y0,W,H);ray(c,xo,yt,xv,y0,RC[1]);ray(c,xv,y0,e[0],e[1],RC[1]);if(!real&&!inf)ray(c,xv,y0,xi,y0-hi,RC[1],1.4,[5,5])}
+   // 3 pelo foco objeto → paralelo
+   {const fx=s.tp===0?X(-s.f):X(s.f);const m=(y0-yt)/(fx-xo);const hy=yt+m*(xv-xo);if(Math.abs(fx-xo)>2&&Math.abs(hy-y0)<140){ray(c,xo,yt,xv,hy,RC[2]);ray(c,xv,hy,W-10,hy,RC[2]);if(!real&&!inf)ray(c,xv,hy,xi,hy,RC[2],1.4,[5,5]);if(s.tp===1)ray(c,xv,hy,fx,y0,RC[2],1.2,[3,5])}}}
+  else{// espelho: frente à esquerda
+   ray(c,xo,yt,xv,yt,RC[0]);if(s.tp===0)out(xv,yt,X(s.f),y0,RC[0],false);else out(xv,yt,X(-s.f),y0,RC[0],true);
+   {ray(c,xo,yt,xv,y0,RC[1]);const e=extend(xv,y0,xo,2*y0-yt,W,H);ray(c,xv,y0,e[0],e[1],RC[1]);if(!real&&!inf){const e2=[xv+(xv-xo),yt];ray(c,xv,y0,xi,y0-hi,RC[1],1.4,[5,5])}}
+   {const cx2=s.tp===0?X(2*s.f):X(-2*s.f),m=(yt-y0)/(xo-cx2),hy=y0+m*(xv-cx2);if(Math.abs(hy-y0)<140&&Math.abs(xo-cx2)>2){ray(c,xo,yt,xv,hy,RC[2]);const e=extend(xv,hy,xo,yt,W,H);ray(c,xv,hy,e[0],e[1],RC[2]);if(!real&&!inf)ray(c,xv,hy,cx2,y0,RC[2],1.2,[3,5])}}}
+  if(!inf&&Math.abs(hi)<H)seta(c,xi,y0,y0-hi,real?C.ok:'#9ad8ff',!real,4);
+  const car=inf?'imprópria (no infinito)':(real?'real':'virtual')+', '+(A>0?'direita':'invertida')+', '+(Math.abs(A)>1.02?'maior':Math.abs(A)<.98?'menor':'do mesmo tamanho');
+  hud(c,12,12,[['1/f = 1/p + 1/p′',C.ok,14],['f = '+fmt(f,0)+' cm · p = '+fmt(p,0)+' cm',C.mute,12],['p′ = '+(inf?'∞':fmt(pp,1)+' cm'),C.sun,15],['A = −p′/p = '+(inf?'—':fmt(A,2)),C.sun,14],[car,'#cfe3f5',13]])},
+ res(s){const f=s.tp===0?s.f:-s.f,pp=Math.abs(s.p-f)<.05?Infinity:1/(1/f-1/s.p);return[[isFinite(pp)?fmt(pp,1)+' cm':'∞','p′ (imagem)'],[isFinite(pp)?fmt(-pp/s.p,2):'—','aumento A'],[isFinite(pp)?(pp>0?'real':'virtual'):'imprópria','natureza']]},
+ nota:lente?'Raio amarelo: paralelo ao eixo, sai pelo foco. Verde: pelo centro, não desvia. Vermelho: pelo foco, sai paralelo. Onde os raios (ou seus prolongamentos tracejados) se cruzam está a imagem. Coloque o objeto entre o foco e a lente: é a lupa.':'Raio amarelo: paralelo ao eixo, reflete pelo foco. Verde: no vértice, reflete simétrico. Vermelho: pelo centro, volta sobre si. No côncavo, ponha o objeto entre F e o espelho: imagem virtual e maior (espelho de maquiagem). O convexo dá sempre imagem menor.'}}
+S2.espelhoesferico=optico(false);S2.lente=optico(true);
+
+/* ---------- Refração (Snell) ---------- */
+const MEIOS=[['Ar',1],['Água',1.33],['Vidro',1.5],['Diamante',2.42]];
+S2.snell = {nome:'Refração: lei de Snell e reflexão total', sub:'Mude os meios e o ângulo; procure o ângulo limite', tema:'refracao', serie:'2ª série', tall:true, live:true,
+ ctr:[['m1','Meio de cima',MEIOS.map(m=>m[0]),0],['m2','Meio de baixo',MEIOS.map(m=>m[0]),1],['th','Ângulo de incidência',0,89,1,40,'°']],
+ draw(c,W,H,s){const n1=MEIOS[s.m1][1],n2=MEIOS[s.m2][1],y0=H*.5,x0=W*.5,R=Math.min(W,H)*.45,t1=s.th*Math.PI/180,sn=n1*Math.sin(t1)/n2;
+  const tint=n=>'rgba(90,170,255,'+(0.05+(n-1)*.18).toFixed(2)+')';c.fillStyle=tint(n1);c.fillRect(0,0,W,y0);c.fillStyle=tint(n2);c.fillRect(0,y0,W,H-y0);line(c,0,y0,W,y0,'#bfe6ff',2.5);
+  txt(c,MEIOS[s.m1][0]+' (n = '+fmt(n1,2)+')',12,y0-12,'#cfe3f5',13);txt(c,MEIOS[s.m2][0]+' (n = '+fmt(n2,2)+')',12,y0+24,'#cfe3f5',13);
+  line(c,x0,y0-R,x0,y0+R,C.mute,1.5,[5,5]);txt(c,'normal',x0+6,y0-R+12,C.mute,11);
+  const xi=x0-R*Math.sin(t1),yi=y0-R*Math.cos(t1);ray(c,xi,yi,x0,y0,'#ffd84a',3.5);
+  const tot=sn>1,refl=tot?1:Math.pow((n1-n2)/(n1+n2),2)+.08;
+  ray(c,x0,y0,x0+R*Math.sin(t1),y0-R*Math.cos(t1),'rgba(255,216,74,'+(tot?1:Math.min(.6,refl+.15)).toFixed(2)+')',tot?3.5:2);
+  if(!tot){const t2=Math.asin(sn);ray(c,x0,y0,x0+R*Math.sin(t2),y0+R*Math.cos(t2),'#ffb020',3.5);
+   c.strokeStyle=C.ok;c.lineWidth=2;c.beginPath();c.arc(x0,y0,46,Math.PI/2-t2,Math.PI/2,false);c.stroke();txt(c,'θ₂ = '+fmt(t2*180/Math.PI,1)+'°',x0+14,y0+70,C.ok,14)}
+  c.strokeStyle=C.sun;c.lineWidth=2;c.beginPath();c.arc(x0,y0,46,-Math.PI/2-t1,-Math.PI/2,false);c.stroke();txt(c,'θ₁ = '+s.th+'°',x0-110,y0-56,C.sun,14);
+  const L=n1>n2?Math.asin(n2/n1)*180/Math.PI:null;
+  hud(c,W-230,12,[['n₁·sen θ₁ = n₂·sen θ₂',C.ok,14],[fmt(n1,2)+' × '+fmt(Math.sin(t1),3)+' = '+fmt(n1*Math.sin(t1),3),'#cfe3f5',12],[tot?'REFLEXÃO TOTAL!':'sen θ₂ = '+fmt(sn,3),tot?C.coral:C.sun,14],[L?'ângulo limite L = '+fmt(L,1)+'°':'aqui não há ângulo limite',C.mute,12]])},
+ res(s){const n1=MEIOS[s.m1][1],n2=MEIOS[s.m2][1],sn=n1*Math.sin(s.th*Math.PI/180)/n2;return[[sn>1?'—':fmt(Math.asin(sn)*180/Math.PI,1)+'°','ângulo de refração'],[n1>n2?fmt(Math.asin(n2/n1)*180/Math.PI,1)+'°':'—','ângulo limite'],[fmt(3e5/n2,0)+' km/s','velocidade da luz embaixo']]},
+ nota:'Do ar para a água o raio se aproxima da normal. Agora inverta: água em cima e ar embaixo, e aumente o ângulo. Acima do ângulo limite a luz não sai mais: reflexão total, como numa fibra óptica.'};
+
+/* ================= ONDULATÓRIA ================= */
+function spring(c,x1,y,x2,h,coils){c.beginPath();c.moveTo(x1,y);const n=coils*2,dx=(x2-x1-16)/n;c.lineTo(x1+8,y);for(let i=0;i<n;i++)c.lineTo(x1+8+dx*(i+.5),y+(i%2?h:-h));c.lineTo(x2-8,y);c.lineTo(x2,y);c.strokeStyle='#cfd8e3';c.lineWidth=3;c.stroke()}
+function bars(c,x,y,h,L){L.forEach(([v,col,lab],i)=>{const xx=x+i*44;rr(c,xx,y,30,h,4,'rgba(255,255,255,.06)',1.5);c.fillStyle=col;c.fillRect(xx+2,y+h-v*(h-4)-2,26,v*(h-4));txt(c,lab,xx+15,y+h+16,col,12,true,'center')})}
+
+/* ---------- MHS: mola e pêndulo ---------- */
+S2.mhs = {nome:'MHS: massa-mola e pêndulo', sub:'O movimento, a sombra do círculo, o gráfico x(t) e a energia', tema:'mhs', serie:'2ª série', tall:true,
+ ctr:[['tp','Sistema',['Massa-mola','Pêndulo simples'],0],['m','Massa',0.2,2,0.1,0.5,'kg'],['k','Constante da mola k',10,200,5,50,'N/m'],['L','Comprimento do pêndulo',0.5,3,0.1,1,'m']],
+ init(s){s.hist=[]},
+ w(s){return s.tp===0?Math.sqrt(s.k/s.m):Math.sqrt(10/s.L)},
+ step(s,dt){const x=Math.cos(this.w(s)*s.t);s.hist.push([s.t,x]);while(s.hist.length&&s.t-s.hist[0][0]>6)s.hist.shift()},
+ draw(c,W,H,s){const w=this.w(s),T=2*Math.PI/w,ph=w*s.t,x=Math.cos(ph),v=-Math.sin(ph),n=W<560;
+  const top=n?20:30,sy=n?H*.3:H*.32;
+  if(s.tp===0){const x0=40,cx=W*.5,A=Math.min(W*.22,140),bx=cx+x*A;
+   c.fillStyle='#7a5a3a';c.fillRect(x0-14,sy-50,14,100);ink(c,0);line(c,x0,sy+32,W-30,sy+32,'#5a6476',3);
+   spring(c,x0,sy,bx-26,12,10);rr(c,bx-26,sy-26,52,52,6,'#ff8a3d',2.8);txt(c,fmt(s.m,1)+' kg',bx,sy+5,INK,13,true,'center');
+   line(c,cx,sy+40,cx,sy+56,C.mute,2);txt(c,'x = 0',cx,sy+70,C.mute,12,true,'center');txt(c,'−A',cx-A,sy+70,C.mute,12,true,'center');txt(c,'+A',cx+A,sy+70,C.mute,12,true,'center');
+   if(LBK.VIEW().vec){arrow(c,bx,sy-36,bx+v*A*.5,sy-36,C.ok,3,'v');arrow(c,bx,sy+44,bx-x*A*.5,sy+44,C.coral,3,'F')}
+}
+  else{const px=W*.5,L=Math.min(H*.42,60+s.L*55),th0=.35,th=th0*x,bx=px+L*Math.sin(th),by=top+L*Math.cos(th);
+   line(c,px-60,top,px+60,top,'#7a5a3a',6);line(c,px,top,bx,by,'#cfd8e3',2.5);line(c,px,top,px,top+L+20,C.mute,1.5,[4,5]);
+   blob(c,[[bx,by,14+s.m*4]],'#ff8a3d',2.4);if(LBK.VIEW().vec)arrow(c,bx,by,bx+v*Math.cos(th)*40,by-v*Math.sin(th)*40,C.ok,3,'v')}
+  // gráfico x(t)
+  const gx=30,gy=n?H*.56:H*.6,gw=W-60,gh=n?H*.24:H*.22;axes(c,gx,gy,gw,gh,'t','x');line(c,gx,gy+gh/2,gx+gw,gy+gh/2,'rgba(255,255,255,.15)',1);
+  c.strokeStyle=C.sun;c.lineWidth=3;c.beginPath();s.hist.forEach((p,i)=>{const X=gx+gw-(s.t-p[0])/6*gw,Y=gy+gh/2-p[1]*gh*.42;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();
+  for(let k=1;k*T<6;k++){const X=gx+gw-((s.t%T)+(k-1)*T)/6*gw;if(X>gx)line(c,X,gy+4,X,gy+gh,'rgba(255,255,255,.12)',1,[2,4])}
+  bars(c,W-110,12,70,[[x*x,'#ff6b8a','Ep'],[v*v,C.ok,'Ec']]);
+  hud(c,12,n?H-96:12,[[s.tp===0?'T = 2π√(m/k)':'T = 2π√(L/g)',C.ok,14],['T = '+fmt(T,2)+' s · f = '+fmt(1/T,2)+' Hz',C.sun,14],[s.tp===0?'mude m e k':'a massa não muda o período!','#cfe3f5',12]])},
+ res(s){const T=2*Math.PI/S2.mhs.w(s);return[[fmt(T,2)+' s','período T'],[fmt(1/T,2)+' Hz','frequência'],[s.tp===0?'m e k':'L e g','depende de']]},
+ nota:'Na mola, aumente a massa e o período cresce; endureça a mola (k maior) e ele diminui. No pêndulo, mude a massa: o período não muda! Só o comprimento importa. Veja as barras: a energia passa de potencial (extremos) para cinética (centro) o tempo todo.'};
+
+/* ---------- Onda numa corda ---------- */
+S2.onda = {nome:'Onda: transversal e longitudinal', sub:'Mude a frequência e a velocidade e veja o comprimento de onda', tema:'ondas', serie:'2ª série', tall:true, live:true,
+ ctr:[['tp','Tipo de onda',['Transversal (corda)','Longitudinal (som, mola)'],0],['f','Frequência',0.2,3,0.1,1,'Hz'],['v','Velocidade no meio',0.5,4,0.1,2,'m/s'],['A','Amplitude',5,40,1,25,'cm']],
+ draw(c,W,H,s){const ppm=Math.min(W/4.2,140),lam=s.v/s.f,k=2*Math.PI/lam,w=2*Math.PI*s.f,y0=H*.42,x0=20,N=60,len=(W-40)/ppm;
+  txt(c,s.tp===0?'cada ponto sobe e desce; a onda anda →':'cada ponto vai e vem; a onda anda →',W/2,30,C.mute,13,true,'center');
+  if(s.tp===0){c.strokeStyle='#cfd8e3';c.lineWidth=2;c.beginPath();for(let i=0;i<=200;i++){const X=i/200*len,yy=y0-s.A/100*ppm*Math.sin(w*s.t-k*X)*(X<s.v*s.t?1:0);i?c.lineTo(x0+X*ppm,yy):c.moveTo(x0+X*ppm,yy)}c.stroke();
+   for(let i=0;i<=N;i++){const X=i/N*len,on=X<s.v*s.t,yy=y0-s.A/100*ppm*Math.sin(w*s.t-k*X)*(on?1:0);dot(c,x0+X*ppm,yy,i===Math.round(N*.35)?7:3.5,i===Math.round(N*.35)?C.coral:'#9ad8ff')}
+   const xr=x0+Math.round(N*.35)/N*len*ppm;line(c,xr,y0-s.A/100*ppm-10,xr,y0+s.A/100*ppm+10,'rgba(255,107,138,.4)',1.5,[3,4])}
+  else{for(let i=0;i<=N*1.5;i++){const X=i/(N*1.5)*len,on=X<s.v*s.t,dx=.25*s.A/100*Math.sin(w*s.t-k*X)*(on?1:0),xx=x0+(X+dx)*ppm;line(c,xx,y0-50,xx,y0+50,i===Math.round(N*.5)?C.coral:'#9ad8ff',i===Math.round(N*.5)?4:2)}}
+  // λ
+  if(lam*ppm<W-60){const xa=x0+ppm*.3,xb=xa+lam*ppm;line(c,xa,y0+90,xb,y0+90,C.sun,2.5);line(c,xa,y0+82,xa,y0+98,C.sun,2.5);line(c,xb,y0+82,xb,y0+98,C.sun,2.5);txt(c,'λ = '+fmt(lam,2)+' m',(xa+xb)/2,y0+114,C.sun,14,true,'center')}
+  else txt(c,'λ = '+fmt(lam,2)+' m (maior que a tela)',x0,y0+114,C.sun,14);
+  hud(c,12,H-92,[['v = λ·f',C.ok,15],[fmt(s.v,1)+' = '+fmt(lam,2)+' × '+fmt(s.f,1),C.sun,14],['frequência ↑ → λ ↓','#cfe3f5',12]])},
+ res:s=>[[fmt(s.v/s.f,2)+' m','comprimento de onda λ'],[fmt(1/s.f,2)+' s','período T'],[fmt(s.v,1)+' m/s','velocidade (do meio)']],
+ nota:'Acompanhe o ponto vermelho: ele só sobe e desce (ou vai e vem), não viaja com a onda. Dobre a frequência sem mudar a velocidade: o comprimento de onda cai pela metade, porque v = λ·f.'};
+
+/* ---------- Interferência de duas fontes ---------- */
+S2.interferencia = {nome:'Interferência: duas fontes na água', sub:'Ondas que se reforçam e se anulam (como na experiência de Young)', tema:'fenomenos', serie:'2ª série', tall:true, live:true,
+ ctr:[['lam','Comprimento de onda',12,60,2,30,'px'],['d','Distância entre as fontes',20,220,5,110,'px']],
+ draw(c,W,H,s){const cell=5,nx=Math.ceil(W/cell),ny=Math.ceil(H/cell),k=2*Math.PI/s.lam,wt=s.t*6,x1=W*.14,y1=H/2-s.d/2,y2=H/2+s.d/2;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=i*cell,y=j*cell,r1=Math.hypot(x-x1,y-y1),r2=Math.hypot(x-x1,y-y2),h=(Math.sin(k*r1-wt)/Math.sqrt(1+r1/80)+Math.sin(k*r2-wt)/Math.sqrt(1+r2/80))*.5;const b=Math.round(clamp(110+h*120,0,255));c.fillStyle='rgb('+Math.round(b*.25)+','+Math.round(b*.6)+','+b+')';c.fillRect(x,y,cell,cell)}
+  [y1,y2].forEach(y=>{dot(c,x1,y,7,C.sun)});
+  // intensidade no anteparo (direita)
+  const xs=W-24;rr(c,xs-6,10,20,H-20,4,'rgba(255,255,255,.08)',1.5);for(let y=12;y<H-12;y+=2){const r1=Math.hypot(xs-x1,y-y1),r2=Math.hypot(xs-x1,y-y2),I=Math.pow(Math.cos(Math.PI*(r1-r2)/s.lam),2);c.fillStyle='rgba(255,230,120,'+I.toFixed(2)+')';c.fillRect(xs-4,y,16,2)}
+  txt(c,'anteparo',xs+4,H-4,C.mute,11,true,'right');
+  hud(c,12,12,[['construtiva: Δ = 0, λ, 2λ...',C.sun,13],['destrutiva: Δ = λ/2, 3λ/2...','#9ad8ff',13],['λ menor ou d maior → franjas mais juntas',C.mute,12]])},
+ res:s=>[[s.lam+' px','λ'],[s.d+' px','distância entre fontes'],[fmt(s.d/s.lam,1),'d/λ']],
+ nota:'As faixas onde a água quase não se mexe são linhas de interferência destrutiva (crista encontra vale). Na tira da direita, as franjas claras e escuras são o que Young viu com a luz. Aumente a distância entre as fontes: as franjas ficam mais juntas.'};
+
+/* ---------- Ondas estacionárias: corda e tubos ---------- */
+S2.estacionaria = {nome:'Ondas estacionárias: corda e tubos', sub:'Harmônicos, nós e ventres', tema:'fenomenos', serie:'2ª série', tall:true, live:true,
+ ctr:[['modo','Onde',['Corda','Tubo aberto','Tubo fechado'],0],['n','Harmônico',1,6,1,1,''],['L','Comprimento',0.3,1.5,0.05,0.65,'m'],['v','Velocidade da onda',100,500,10,340,'m/s']],
+ nh(s){return s.modo===2?2*s.n-1:s.n},
+ f(s){const m=this.nh(s);return s.modo===2?m*s.v/(4*s.L):m*s.v/(2*s.L)},
+ draw(c,W,H,s){const m=this.nh(s),x0=40,x1=W-40,y0=H*.45,A=Math.min(70,H*.18),ph=Math.cos(s.t*8);
+  const lamFrac=s.modo===2?4/m:2/m;// λ em unidades de L
+  const shape=u=>s.modo===0?Math.sin(Math.PI*m*u):s.modo===1?Math.cos(Math.PI*m*u):Math.cos(Math.PI*m*u/2);
+  if(s.modo>0){rr(c,x0-6,y0-A-26,x1-x0+12,2*A+52,14,'rgba(255,220,150,.12)',3);if(s.modo===2){c.fillStyle='#7a5a3a';c.fillRect(x1,y0-A-26,14,2*A+52)}txt(c,s.modo===1?'aberto nas duas pontas':'fechado à direita',x0,y0-A-36,C.mute,12)}
+  else{rr(c,x0-20,y0-30,18,60,3,'#7a5a3a',2);rr(c,x1+2,y0-30,18,60,3,'#7a5a3a',2)}
+  // envelope
+  [1,-1].forEach(sg=>{c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=1.5;c.setLineDash([4,5]);c.beginPath();for(let i=0;i<=200;i++){const u=i/200,X=x0+u*(x1-x0),Y=y0-sg*A*shape(u);i?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([])});
+  c.strokeStyle=s.modo===0?'#cfd8e3':C.sun;c.lineWidth=s.modo===0?3:3.5;c.beginPath();for(let i=0;i<=200;i++){const u=i/200,X=x0+u*(x1-x0),Y=y0-A*shape(u)*ph;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();
+  // nós e ventres
+  {const per=s.modo===2?2/m:1/m,off=s.modo===0?0:per/2;const mark=(u,lab,col)=>{if(u<-1e-6||u>1+1e-6)return;const X=x0+u*(x1-x0);if(lab==='N')dot(c,X,y0,5,col);txt(c,lab,X,y0+A+22,col,12,true,'center')};for(let j=-1;j<=2*m+1;j++){mark(off+j*per,'N',C.coral);mark(off+j*per+per/2,'V',C.ok)}}
+  const f=this.f(s);
+  hud(c,12,H-104,[[s.modo===0?'corda: L = n·λ/2':s.modo===1?'tubo aberto: L = n·λ/2':'tubo fechado: L = n·λ/4 (n ímpar)',C.ok,13],[(s.modo===2?'f = n·v/(4L)':'f = n·v/(2L)')+' , n = '+m,'#cfe3f5',13],['f = '+fmt(f,1)+' Hz · λ = '+fmt(lamFrac*s.L,2)+' m',C.sun,15]])},
+ res(s){const S=S2.estacionaria;return[[fmt(S.f(s),1)+' Hz','frequência'],[String(S.nh(s)),'harmônico'],[fmt(S.f(s)/S.nh(s),1)+' Hz','fundamental']]},
+ nota:'N são nós (não vibram) e V ventres (vibram ao máximo). Na corda, as pontas presas são nós. No tubo aberto, as pontas são ventres; no fechado, a ponta tampada é nó e só aparecem harmônicos ímpares. Encurte o comprimento: a frequência sobe (som mais agudo).'};
+
+/* ---------- Efeito Doppler ---------- */
+S2.doppler = {nome:'Efeito Doppler: a sirene que passa', sub:'Ondas apertadas na frente, esticadas atrás', tema:'acustica', serie:'2ª série', tall:true,
+ ctr:[['vf','Velocidade da fonte',0,450,10,100,'m/s'],['f0','Frequência da sirene',200,1000,10,500,'Hz']],
+ init(s){s.W=[];s.acc=0;s.xs=0},
+ step(s,dt){const vpx=60;s.xs+=s.vf/340*vpx*dt;s.acc+=dt;if(s.acc>.35){s.acc=0;s.W.push({x:s.xs,t:s.t})}s.W=s.W.filter(w=>s.t-w.t<9)},
+ draw(c,W,H,s){const vpx=60,y=H*.45,ox=30,X=x=>ox+((x%(W-60))+(W-60))%(W-60);const xs=ox+s.xs;if(xs>W-40){s.xs=0;s.W=[]}
+  s.W.forEach(w=>{const r=(s.t-w.t)*vpx;c.strokeStyle='rgba(120,200,255,'+Math.max(0,.8-r/500).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.arc(ox+w.x,y,r,0,7);c.stroke()});
+  // ambulância
+  rr(c,xs-26,y-14,52,28,6,'#ffffff',2.4);c.fillStyle='#e33';c.fillRect(xs-4,y-10,8,20);c.fillRect(xs-10,y-4,20,8);rr(c,xs-6,y-22,12,8,3,'#3fa0ff',1.5);
+  const fF=s.vf<340?s.f0*340/(340-s.vf):null,fB=s.f0*340/(340+s.vf);
+  person(c,W-50,y+70,70,{dir:-1});person(c,40,y+70,70,{dir:1,shirt:'#3fa0ff'});
+  txt(c,fF?fmt(fF,0)+' Hz (agudo)':'estrondo sônico!',W-50,y+96,C.coral,13,true,'center');txt(c,fmt(fB,0)+' Hz (grave)',60,y+96,'#9ad8ff',13,true,'center');
+  if(s.vf>=340)txt(c,'fonte mais rápida que o som: cone de Mach',W/2,30,C.sun,14,true,'center');
+  hud(c,12,12,[['f′ = f·v/(v ∓ v_f)',C.ok,14],['na frente: '+(fF?fmt(fF,0)+' Hz':'—'),C.coral,13],['atrás: '+fmt(fB,0)+' Hz','#9ad8ff',13]])},
+ res(s){const fF=s.vf<340?s.f0*340/(340-s.vf):null;return[[fF?fmt(fF,0)+' Hz':'—','quem está na frente ouve'],[fmt(s.f0*340/(340+s.vf),0)+' Hz','quem está atrás ouve'],[fmt(s.vf/340,2),'número de Mach']]},
+ nota:'Na frente da ambulância as ondas ficam apertadas (λ menor, frequência maior, som mais agudo); atrás, esticadas (som mais grave). Passe de 340 m/s: a fonte alcança as próprias ondas e forma um cone, o estrondo sônico dos aviões supersônicos.'};
+
 return S2;
 };

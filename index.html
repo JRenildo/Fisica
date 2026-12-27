@@ -1510,7 +1510,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-kit],[data
  const id=b.dataset.kit||b.dataset.kitr;if(b.dataset.kitr)delete kitAns[id];else kitAns[id]=+b.dataset.j;try{localStorage.setItem('fis-kit',JSON.stringify(kitAns))}catch(er){}
  const sec=document.getElementById('kit-'+id);if(sec){const tmp=document.createElement('div');tmp.innerHTML=kitCard(kitById(id));sec.replaceWith(tmp.firstElementChild)}
  const nav=document.querySelector(`.kitnav [data-kgo="${id}"]`);if(nav)nav.classList.toggle('ok',kitAns[id]===kitById(id).q.c)});
-Object.assign(SIMS,window.mkSims2?window.mkSims2({txt,ink,arrow,hud,line,dot,blob,fmt,INK,cloud,C,VIEW:()=>VIEW}):{});Object.assign(PHET,EX2.phet||{});Object.assign(ICON,EX2.icon||{});Object.assign(KITMAP,EX2.kit||{});Object.assign(USO,EX2.uso||{});
+Object.assign(SIMS,window.mkSims2?window.mkSims2({txt,ink,arrow,hud,line,dot,blob,fmt,INK,cloud,C,person,VIEW:()=>VIEW}):{});Object.assign(PHET,EX2.phet||{});Object.assign(ICON,EX2.icon||{});Object.assign(KITMAP,EX2.kit||{});Object.assign(USO,EX2.uso||{});
 function usoHTML(t){const u=USO[t.id],k=KITMAP[t.id]||[];return (u?`<div class="uso"><b>🌍 Para que serve?</b><ul>${u.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+(k.length?`<div class="kitlink"><span>🧰 Travou na conta? Revise:</span>${k.map(id=>{const q=kitById(id);return `<a href="#kit-${id}">${q.ico} ${q.t}</a>`}).join('')}</div>`:'')}
 
 function route(){mounted=[];window._gameJump=null;curT=null;readColors();const h0=location.hash.slice(1)||'inicio',h=h0.startsWith('imprimir')?'imprimir':h0,m=h.match(/^([tsl])-(.+)$/);
