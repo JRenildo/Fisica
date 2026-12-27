@@ -25,18 +25,18 @@ window.RESOLUCOES={
 "n3-3": "videos/res/aplicacoes-n3-3.mp4?v=1592593"
 },
 "atrito": {
-"ex-0": "videos/res/atrito-ex-0.mp4?v=1781015",
-"ex-1": "videos/res/atrito-ex-1.mp4?v=1452784",
-"n1-0": "videos/res/atrito-n1-0.mp4?v=1238634",
-"n1-1": "videos/res/atrito-n1-1.mp4?v=1308833",
-"n1-2": "videos/res/atrito-n1-2.mp4?v=1311502",
-"n2-0": "videos/res/atrito-n2-0.mp4?v=1967362",
-"n2-1": "videos/res/atrito-n2-1.mp4?v=1632054",
-"n2-2": "videos/res/atrito-n2-2.mp4?v=1466623",
-"n2-3": "videos/res/atrito-n2-3.mp4?v=2296130",
-"n3-0": "videos/res/atrito-n3-0.mp4?v=1834848",
-"n3-1": "videos/res/atrito-n3-1.mp4?v=1884014",
-"n3-2": "videos/res/atrito-n3-2.mp4?v=2075647"
+"ex-0": "videos/res/atrito-ex-0.mp4?v=2568918",
+"ex-1": "videos/res/atrito-ex-1.mp4?v=2034155",
+"n1-0": "videos/res/atrito-n1-0.mp4?v=1466200",
+"n1-1": "videos/res/atrito-n1-1.mp4?v=1297031",
+"n1-2": "videos/res/atrito-n1-2.mp4?v=1299179",
+"n2-0": "videos/res/atrito-n2-0.mp4?v=2646603",
+"n2-1": "videos/res/atrito-n2-1.mp4?v=1920209",
+"n2-2": "videos/res/atrito-n2-2.mp4?v=2214426",
+"n2-3": "videos/res/atrito-n2-3.mp4?v=2806209",
+"n3-0": "videos/res/atrito-n3-0.mp4?v=1822232",
+"n3-1": "videos/res/atrito-n3-1.mp4?v=1872106",
+"n3-2": "videos/res/atrito-n3-2.mp4?v=3542199"
 },
 "circular": {
 "ex-0": "videos/res/circular-ex-0.mp4?v=1710366",
@@ -242,5 +242,8 @@ window.RESOLUCOES={
 "n3-2": "videos/res/vetores-n3-2.mp4?v=1190785",
 "n3-3": "videos/res/vetores-n3-3.mp4?v=2627600",
 "n3-4": "videos/res/vetores-n3-4.mp4?v=2213123"
+},
+"zlista": {
+"ok": "videos/res/zlista-ok.mp4?v=1839267"
 }
 };
