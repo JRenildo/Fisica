@@ -9,6 +9,23 @@ window.VIDEOS={
 
 /* Resoluções em vídeo (voz do Prof. Renildo): chave = 'n1-<índice>' ou 'n2-<índice>' da lista do capítulo */
 window.RESOLUCOES={
+"acustica": {
+"ex-0": "videos/res/acustica-ex-0.mp4?v=1635683",
+"ex-1": "videos/res/acustica-ex-1.mp4?v=2634639",
+"ex-2": "videos/res/acustica-ex-2.mp4?v=2237639",
+"l-0": "videos/res/acustica-l-0.mp4?v=954874",
+"l-1": "videos/res/acustica-l-1.mp4?v=1075803",
+"l-2": "videos/res/acustica-l-2.mp4?v=1317929",
+"l-3": "videos/res/acustica-l-3.mp4?v=1470291",
+"l-4": "videos/res/acustica-l-4.mp4?v=1175846",
+"l-5": "videos/res/acustica-l-5.mp4?v=1242635",
+"n1-0": "videos/res/acustica-n1-0.mp4?v=784434",
+"n1-1": "videos/res/acustica-n1-1.mp4?v=846303",
+"n1-2": "videos/res/acustica-n1-2.mp4?v=831768",
+"n2-0": "videos/res/acustica-n2-0.mp4?v=1565277",
+"n2-1": "videos/res/acustica-n2-1.mp4?v=1974139",
+"n2-2": "videos/res/acustica-n2-2.mp4?v=1916704"
+},
 "aplicacoes": {
 "ex-0": "videos/res/aplicacoes-ex-0.mp4?v=2405897",
 "ex-1": "videos/res/aplicacoes-ex-1.mp4?v=2321149",
