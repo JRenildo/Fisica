@@ -425,6 +425,23 @@ window.RESOLUCOES={
 "n3-2": "videos/res/queda-n3-2.mp4?v=2218208",
 "n3-3": "videos/res/queda-n3-3.mp4?v=5590946"
 },
+"refracao": {
+"ex-0": "videos/res/refracao-ex-0.mp4?v=1462058",
+"ex-1": "videos/res/refracao-ex-1.mp4?v=2273721",
+"ex-2": "videos/res/refracao-ex-2.mp4?v=1341783",
+"ex-3": "videos/res/refracao-ex-3.mp4?v=1427265",
+"l-0": "videos/res/refracao-l-0.mp4?v=1365353",
+"l-1": "videos/res/refracao-l-1.mp4?v=1143323",
+"l-2": "videos/res/refracao-l-2.mp4?v=995570",
+"l-3": "videos/res/refracao-l-3.mp4?v=944281",
+"l-4": "videos/res/refracao-l-4.mp4?v=1335105",
+"n1-0": "videos/res/refracao-n1-0.mp4?v=1036617",
+"n1-1": "videos/res/refracao-n1-1.mp4?v=912476",
+"n1-2": "videos/res/refracao-n1-2.mp4?v=939129",
+"n2-0": "videos/res/refracao-n2-0.mp4?v=1266012",
+"n2-1": "videos/res/refracao-n2-1.mp4?v=1415803",
+"n2-2": "videos/res/refracao-n2-2.mp4?v=1587500"
+},
 "termometria": {
 "ex-0": "videos/res/termometria-ex-0.mp4?v=1839503",
 "ex-1": "videos/res/termometria-ex-1.mp4?v=2308205",
