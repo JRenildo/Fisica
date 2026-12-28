@@ -126,6 +126,22 @@ window.RESOLUCOES={
 "n3-4": "videos/res/energia-n3-4.mp4?v=1603911",
 "n3-5": "videos/res/energia-n3-5.mp4?v=2970693"
 },
+"espelhosplanos": {
+"ex-0": "videos/res/espelhosplanos-ex-0.mp4?v=1271436",
+"ex-1": "videos/res/espelhosplanos-ex-1.mp4?v=1477522",
+"ex-2": "videos/res/espelhosplanos-ex-2.mp4?v=1238056",
+"l-0": "videos/res/espelhosplanos-l-0.mp4?v=1304229",
+"l-1": "videos/res/espelhosplanos-l-1.mp4?v=1526965",
+"l-2": "videos/res/espelhosplanos-l-2.mp4?v=1167004",
+"l-3": "videos/res/espelhosplanos-l-3.mp4?v=1160203",
+"l-4": "videos/res/espelhosplanos-l-4.mp4?v=1245014",
+"n1-0": "videos/res/espelhosplanos-n1-0.mp4?v=899728",
+"n1-1": "videos/res/espelhosplanos-n1-1.mp4?v=958830",
+"n1-2": "videos/res/espelhosplanos-n1-2.mp4?v=1057792",
+"n2-0": "videos/res/espelhosplanos-n2-0.mp4?v=1055474",
+"n2-1": "videos/res/espelhosplanos-n2-1.mp4?v=1507929",
+"n2-2": "videos/res/espelhosplanos-n2-2.mp4?v=1225295"
+},
 "estatica": {
 "ex-0": "videos/res/estatica-ex-0.mp4?v=1993680",
 "ex-1": "videos/res/estatica-ex-1.mp4?v=1901664",
