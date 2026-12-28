@@ -243,6 +243,22 @@ window.RESOLUCOES={
 "n3-4": "videos/res/lancamentos-n3-4.mp4?v=1677856",
 "n3-5": "videos/res/lancamentos-n3-5.mp4?v=1815017"
 },
+"maquinas": {
+"ex-0": "videos/res/maquinas-ex-0.mp4?v=2170684",
+"ex-1": "videos/res/maquinas-ex-1.mp4?v=1603875",
+"ex-2": "videos/res/maquinas-ex-2.mp4?v=2013148",
+"l-0": "videos/res/maquinas-l-0.mp4?v=1419653",
+"l-1": "videos/res/maquinas-l-1.mp4?v=1489176",
+"l-2": "videos/res/maquinas-l-2.mp4?v=1791301",
+"l-3": "videos/res/maquinas-l-3.mp4?v=1491442",
+"l-4": "videos/res/maquinas-l-4.mp4?v=1501173",
+"n1-0": "videos/res/maquinas-n1-0.mp4?v=1537790",
+"n1-1": "videos/res/maquinas-n1-1.mp4?v=965814",
+"n1-2": "videos/res/maquinas-n1-2.mp4?v=1334851",
+"n2-0": "videos/res/maquinas-n2-0.mp4?v=1405616",
+"n2-1": "videos/res/maquinas-n2-1.mp4?v=1954494",
+"n2-2": "videos/res/maquinas-n2-2.mp4?v=1405368"
+},
 "medidas": {
 "ex-0": "videos/res/medidas-ex-0.mp4?v=1839267",
 "ex-1": "videos/res/medidas-ex-1.mp4?v=1681307",
