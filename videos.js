@@ -324,6 +324,24 @@ window.RESOLUCOES={
 "n3-2": "videos/res/newton-n3-2.mp4?v=1619408",
 "n3-3": "videos/res/newton-n3-3.mp4?v=1724357"
 },
+"optica": {
+"ex-0": "videos/res/optica-ex-0.mp4?v=1867386",
+"ex-1": "videos/res/optica-ex-1.mp4?v=1750045",
+"ex-2": "videos/res/optica-ex-2.mp4?v=1265458",
+"l-0": "videos/res/optica-l-0.mp4?v=1391095",
+"l-1": "videos/res/optica-l-1.mp4?v=1708910",
+"l-2": "videos/res/optica-l-2.mp4?v=1662937",
+"l-3": "videos/res/optica-l-3.mp4?v=1250864",
+"l-4": "videos/res/optica-l-4.mp4?v=1173179",
+"l-5": "videos/res/optica-l-5.mp4?v=1358847",
+"l-6": "videos/res/optica-l-6.mp4?v=1735320",
+"n1-0": "videos/res/optica-n1-0.mp4?v=884612",
+"n1-1": "videos/res/optica-n1-1.mp4?v=905842",
+"n1-2": "videos/res/optica-n1-2.mp4?v=957898",
+"n2-0": "videos/res/optica-n2-0.mp4?v=1593933",
+"n2-1": "videos/res/optica-n2-1.mp4?v=1159188",
+"n2-2": "videos/res/optica-n2-2.mp4?v=1681622"
+},
 "primeiralei": {
 "ex-0": "videos/res/primeiralei-ex-0.mp4?v=2103819",
 "ex-1": "videos/res/primeiralei-ex-1.mp4?v=2459984",
