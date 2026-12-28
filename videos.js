@@ -188,6 +188,23 @@ window.RESOLUCOES={
 "n2-1": "videos/res/fases-n2-1.mp4?v=1192872",
 "n2-2": "videos/res/fases-n2-2.mp4?v=1358251"
 },
+"fenomenos": {
+"ex-0": "videos/res/fenomenos-ex-0.mp4?v=2343436",
+"ex-1": "videos/res/fenomenos-ex-1.mp4?v=1782117",
+"ex-2": "videos/res/fenomenos-ex-2.mp4?v=2021091",
+"l-0": "videos/res/fenomenos-l-0.mp4?v=1080492",
+"l-1": "videos/res/fenomenos-l-1.mp4?v=1202506",
+"l-2": "videos/res/fenomenos-l-2.mp4?v=951236",
+"l-3": "videos/res/fenomenos-l-3.mp4?v=1215740",
+"l-4": "videos/res/fenomenos-l-4.mp4?v=1203757",
+"l-5": "videos/res/fenomenos-l-5.mp4?v=2178759",
+"n1-0": "videos/res/fenomenos-n1-0.mp4?v=985029",
+"n1-1": "videos/res/fenomenos-n1-1.mp4?v=883066",
+"n1-2": "videos/res/fenomenos-n1-2.mp4?v=910583",
+"n2-0": "videos/res/fenomenos-n2-0.mp4?v=2822591",
+"n2-1": "videos/res/fenomenos-n2-1.mp4?v=1410416",
+"n2-2": "videos/res/fenomenos-n2-2.mp4?v=1366518"
+},
 "gases": {
 "ex-0": "videos/res/gases-ex-0.mp4?v=1829709",
 "ex-1": "videos/res/gases-ex-1.mp4?v=2015145",
