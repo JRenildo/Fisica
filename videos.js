@@ -140,6 +140,22 @@ window.RESOLUCOES={
 "n3-1": "videos/res/estatica-n3-1.mp4?v=1331901",
 "n3-2": "videos/res/estatica-n3-2.mp4?v=1505516"
 },
+"fases": {
+"ex-0": "videos/res/fases-ex-0.mp4?v=2184762",
+"ex-1": "videos/res/fases-ex-1.mp4?v=2255753",
+"ex-2": "videos/res/fases-ex-2.mp4?v=2220159",
+"l-0": "videos/res/fases-l-0.mp4?v=1027109",
+"l-1": "videos/res/fases-l-1.mp4?v=1440051",
+"l-2": "videos/res/fases-l-2.mp4?v=1651588",
+"l-3": "videos/res/fases-l-3.mp4?v=1524355",
+"l-4": "videos/res/fases-l-4.mp4?v=1200522",
+"n1-0": "videos/res/fases-n1-0.mp4?v=1238295",
+"n1-1": "videos/res/fases-n1-1.mp4?v=918059",
+"n1-2": "videos/res/fases-n1-2.mp4?v=1333153",
+"n2-0": "videos/res/fases-n2-0.mp4?v=1420186",
+"n2-1": "videos/res/fases-n2-1.mp4?v=1192872",
+"n2-2": "videos/res/fases-n2-2.mp4?v=1358251"
+},
 "gravitacao": {
 "ex-0": "videos/res/gravitacao-ex-0.mp4?v=1696235",
 "ex-1": "videos/res/gravitacao-ex-1.mp4?v=1593591",
