@@ -389,6 +389,23 @@ window.RESOLUCOES={
 "n3-2": "videos/res/newton-n3-2.mp4?v=1619408",
 "n3-3": "videos/res/newton-n3-3.mp4?v=1724357"
 },
+"ondas": {
+"ex-0": "videos/res/ondas-ex-0.mp4?v=1967681",
+"ex-1": "videos/res/ondas-ex-1.mp4?v=1609839",
+"ex-2": "videos/res/ondas-ex-2.mp4?v=2666003",
+"l-0": "videos/res/ondas-l-0.mp4?v=2085706",
+"l-1": "videos/res/ondas-l-1.mp4?v=1496646",
+"l-2": "videos/res/ondas-l-2.mp4?v=1294024",
+"l-3": "videos/res/ondas-l-3.mp4?v=1447951",
+"l-4": "videos/res/ondas-l-4.mp4?v=1757313",
+"l-5": "videos/res/ondas-l-5.mp4?v=1809426",
+"n1-0": "videos/res/ondas-n1-0.mp4?v=871310",
+"n1-1": "videos/res/ondas-n1-1.mp4?v=889174",
+"n1-2": "videos/res/ondas-n1-2.mp4?v=1276387",
+"n2-0": "videos/res/ondas-n2-0.mp4?v=1669547",
+"n2-1": "videos/res/ondas-n2-1.mp4?v=1669295",
+"n2-2": "videos/res/ondas-n2-2.mp4?v=1227545"
+},
 "optica": {
 "ex-0": "videos/res/optica-ex-0.mp4?v=1867386",
 "ex-1": "videos/res/optica-ex-1.mp4?v=1750045",
