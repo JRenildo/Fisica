@@ -329,7 +329,10 @@ body.apres .askb,body.apres .askp{display:none!important}@media print{.askb,.ask
 .fontes ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}.fontes li{margin:6px 0;line-height:1.5}.fontes a{color:var(--blue);font-weight:700}
 .maisp{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 -8px 30px rgba(0,0,0,.5)}.maisp[hidden]{display:none}.maisp a,.maisp button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:var(--panel2);color:var(--ink);font-size:13px;font-weight:700;text-align:center}.maisp span{font-size:24px}@media(min-width:861px){.maisp{display:none!important}}body.maisab .askb,body.maisab .askp{display:none!important}nav.bot button[aria-expanded=true]{color:var(--blue);background:rgba(63,208,232,.12)}
 @media print{.abar,.abtn{display:none!important}}
-.vres{margin-top:10px}.vres summary{cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,122,69,.14);color:var(--coral,#ff7a45);list-style:none}.vres summary::-webkit-details-marker{display:none}.vres video{display:block;width:100%;max-width:760px;margin-top:10px;border-radius:14px;background:#000;aspect-ratio:16/9}</style>
+.vres{margin-top:10px}.vres summary{cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,122,69,.14);color:var(--coral,#ff7a45);list-style:none}.vres summary::-webkit-details-marker{display:none}.vres video{display:block;width:100%;max-width:760px;margin-top:10px;border-radius:14px;background:#000;aspect-ratio:16/9}.hero{position:relative;border-radius:22px;overflow:hidden;background:#0e1a2c;height:clamp(230px,32vw,330px);margin:4px 0 14px;border:1px solid rgba(255,255,255,.08)}.hero canvas{position:absolute;inset:0;width:100%;height:100%}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,16,30,.9) 0%,rgba(9,16,30,.55) 42%,rgba(9,16,30,0) 78%),linear-gradient(0deg,rgba(9,16,30,.88) 0%,rgba(9,16,30,0) 60%);pointer-events:none}.hcap{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;z-index:1}.hero .tag{margin:0}.hero h1{font-size:clamp(32px,6.4vw,60px);line-height:1.02;margin:8px 0 10px;color:#fff;letter-spacing:-.015em;text-shadow:0 2px 18px rgba(0,0,0,.55);animation:hin .7s ease both}.hsim{color:#ffd23f;font-weight:700;font-size:15px;display:inline-block;padding:4px 0}@keyframes hin{from{opacity:0;transform:translateY(14px)}}@media (prefers-reduced-motion:reduce){.hero h1{animation:none}}
+.aq{position:relative;height:clamp(300px,42vw,420px);border-radius:22px;overflow:hidden;border:3px solid #1d2238;margin:14px 0}.aq canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+@media print{.hero{height:auto;background:none;border:0}.hero canvas,.hero:after,.hsim{display:none!important}.hcap{position:static;padding:0}.hero h1{color:#000;text-shadow:none}}
+</style>
 </head>
 <body><a class="pular" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">Pular para o conteúdo</a>
 <header><div class="top">
@@ -1375,7 +1378,7 @@ const pages={
   ${SERIES.map(S=>`<h2 class="sertit">${S.nome} · ${S.vol}</h2>${blocosS(S.s).map(b=>`<h2>${b}</h2><div class="grid">${TS(S.s).filter(t=>t.bloco===b).map(t=>`<div class="card fcard"><a href="#t-${t.id}" class="tag">Cap. ${t.n} · ${t.titulo}</a><div>${fmls(t).map(f=>`<div class="f">${f}</div>`).join('')}</div></div>`).join('')}</div>`).join('')}`).join('')}`},
  t(id){const t=byId(id);if(!t)return pages.inicio();curT=t;const i=T.indexOf(t),pv=T[i-1],nx=T[i+1],B=t.B||{},L=t.sims||[t.sim];
   app.innerHTML=`<div class="crumb"><a href="#aulas">${serOf(t).nome} · ${serOf(t).vol}</a> › ${t.bloco} › Capítulo ${t.n}</div>
-  <div class="thead">${ico(t.id)}<div><span class="tag">Capítulo ${t.n}</span><h1>${t.titulo}</h1></div></div><p class="lead">${t.resumo}</p>
+  ${(()=>{const L0=L[0],sid=L0&&(L0.id||L0);const ok=sid&&SIMS[sid]&&!SIMS[sid].mount;return`<div class="hero"${ok?` data-hero="${sid}"`:''}><div class="hcap"><span class="tag">Capítulo ${t.n} · ${t.bloco}</span><h1>${t.titulo}</h1>${ok?`<a class="hsim" href="#s-${sid}">▶ Abrir o simulador: ${SIMS[sid].nome}</a>`:''}</div></div>`})()}<p class="lead">${t.resumo}</p>
   <div class="sub">${SECS.map(([s,l])=>`<button type="button" data-go="${s}">${l}</button>`).join('')}</div>
   <section id="sec-abre" class="abre"><span class="tag">Para começar</span><p>${B.abre||t.resumo}</p><button type="button" class="lnk rapido" data-go="sec-resumo">⚡ Sem tempo? Veja o resumo em 1 minuto</button>${usoHTML(t)}</section>${videoHTML(t)}
   <section id="sec-aula"><h2>Teoria e história</h2><p class="note" style="margin-top:0">Toda fórmula tem uma história: os trechos em destaque contam como cada ideia surgiu.</p>${t.aula.map((s,i)=>{const P=((window.TECIDA||{})[t.id]||{})[i];return `<div class="block"><h3 class="bh">${s.h}</h3>${P?`<div class="ponte"><span class="cy">${P[0]}</span><p>${P[1]}</p></div>`:''}${s.t}</div>`}).join('')}
@@ -1515,8 +1518,50 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-kit],[data
 Object.assign(SIMS,window.mkSims2?window.mkSims2({txt,ink,arrow,hud,line,dot,blob,fmt,INK,cloud,C,person,VIEW:()=>VIEW}):{});Object.assign(PHET,EX2.phet||{});Object.assign(ICON,EX2.icon||{});Object.assign(KITMAP,EX2.kit||{});Object.assign(USO,EX2.uso||{});
 function usoHTML(t){const u=USO[t.id],k=KITMAP[t.id]||[];return (u?`<div class="uso"><b>🌍 Para que serve?</b><ul>${u.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+(k.length?`<div class="kitlink"><span>🧰 Travou na conta? Revise:</span>${k.map(id=>{const q=kitById(id);return `<a href="#kit-${id}">${q.ico} ${q.t}</a>`}).join('')}</div>`:'')}
 
+/* ---- abertura do capítulo: o simulador do capítulo rodando atrás do título ---- */
+function mountHero(el,id){const S=SIMS[id];if(!S||S.mount||!S.draw||!S.ctr)return;const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');el.prepend(cv);
+ const st={t:2,spd:1,vw:{vec:1,val:0,grid:0},auto:1};S.ctr.forEach(r=>st[r[0]]=Array.isArray(r[2])?r[3]:r[5]);try{S.init&&S.init(st)}catch(e){}
+ let vis=true;try{new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(el)}catch(e){}
+ const draw=()=>{const r=cv.getBoundingClientRect();if(r.width<2)return;const d=Math.min(2,devicePixelRatio||1),k=Math.min(r.width/700,r.height/480);
+  if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+  const c=cv.getContext('2d');c.setTransform(d*k,0,0,d*k,0,0);c.clearRect(0,0,r.width/k,r.height/k);VIEW=st.vw;try{S.draw(c,r.width/k,r.height/k,st)}catch(e){}VIEW={vec:1,val:1}};
+ if(reduce&&S.step)for(let i=0;i<60;i++)try{S.step(st,1/20)}catch(e){}
+ const m={draw,tick(dt){if(!vis||reduce)return;st.t+=dt;try{S.step&&S.step(st,dt)}catch(e){}draw()}};mounted.push(m);requestAnimationFrame(draw)}
+
+/* ---- página perdida: o 404 boia (empuxo) ---- */
+pages.perdido=()=>{app.innerHTML=`<div class="crumb"><a href="#inicio">Início</a> › Página perdida</div>
+ <div class="tag">Erro 404</div><h1>Esta página se perdeu no mar</h1>
+ <p class="lead">O endereço que você abriu não existe (ou mudou de lugar). Mas tudo que é menos denso que a água volta à tona: <b>toque num número, afunde e solte</b>. Quem traz de volta é o empuxo.</p>
+ <div class="aq"><canvas aria-label="Os números 4, 0 e 4 boiando na água; arraste para afundar" role="img"></canvas></div>
+ <p class="simnote">E = ρ<sub>água</sub> · g · V<sub>submerso</sub>. Cada número tem 60% da densidade da água: em equilíbrio, fica com 60% do corpo embaixo d'água. Afundado, o empuxo fica maior que o peso e ele sobe, passa do ponto e oscila (um MHS amortecido!).</p>
+ <p><a class="btn" href="#inicio">← Voltar ao início</a> &nbsp; <a class="btn" href="#aulas">Ver o sumário</a> &nbsp; <a class="btn" href="#s-empuxo">Simulador de empuxo</a></p>`;
+ const cv=app.querySelector('.aq canvas');const D=[{ch:'4',y:0,v:0},{ch:'0',y:0,v:0},{ch:'4',y:0,v:0}];let drag=-1,W=600,H=320,first=true,T=0;
+ const geo=()=>{const s=Math.min(W/4.3,130),wl=H*.42;return{s,wl,xs:[W/2-s*1.15,W/2,W/2+s*1.15]}};
+ const draw=()=>{const r=cv.getBoundingClientRect();if(r.width<2)return;const d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+  const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);const{s,wl,xs}=geo();if(first){first=false;D.forEach((q,i)=>{q.y=wl-s*(.6+(i-1)*.35)+s;q.v=0})}
+  let g=c.createLinearGradient(0,0,0,wl);g.addColorStop(0,'#ffb877');g.addColorStop(1,'#ffe1b0');c.fillStyle=g;c.fillRect(0,0,W,wl+2);
+  c.fillStyle='#ffd23f';c.beginPath();c.arc(W*.82,wl*.42,s*.32,0,7);c.fill();
+  // números (parte de trás da água primeiro)
+  D.forEach((q,i)=>{const x=xs[i],top=q.y-s,rot=Math.sin(T*1.3+i*2)*.04+(q.v*.0006);c.save();c.translate(x,top+s/2);c.rotate(rot);c.font='900 '+(s*1.18).toFixed(0)+'px Atkinson Hyperlegible,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=Math.max(4,s*.07);c.strokeStyle='#1d2238';c.strokeText(q.ch,0,s*.04);c.fillStyle='#e9f6ff';c.fillText(q.ch,0,s*.04);c.restore()});
+  // água por cima
+  c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=8)c.lineTo(x,wl+Math.sin(x*.03+T*2)*4+Math.sin(x*.011-T)*3);c.lineTo(W,H);c.closePath();g=c.createLinearGradient(0,wl,0,H);g.addColorStop(0,'rgba(40,150,230,.62)');g.addColorStop(1,'rgba(10,50,120,.92)');c.fillStyle=g;c.fill();
+  c.beginPath();for(let x=0;x<=W;x+=8)c.lineTo(x,wl+Math.sin(x*.03+T*2)*4+Math.sin(x*.011-T)*3);c.strokeStyle='#e9f6ff';c.lineWidth=3;c.stroke();
+  for(let i=0;i<14;i++){const ph=(T*.25+i*.137)%1,bx=(i*97.3)%W+Math.sin(T*2+i)*6,by=H-ph*(H-wl-6);c.globalAlpha=.6*(1-ph*.6);c.beginPath();c.arc(bx,by,2+((i*7)%4),0,7);c.strokeStyle='#e9f6ff';c.lineWidth=1.5;c.stroke()}c.globalAlpha=1;
+  const fx=(T*40)%(W+120)-60,fy=H*.82;c.fillStyle='#ff8a3d';c.beginPath();c.ellipse(fx,fy,18,10,0,0,7);c.fill();c.beginPath();c.moveTo(fx-16,fy);c.lineTo(fx-30,fy-9);c.lineTo(fx-30,fy+9);c.fill();c.fillStyle='#1d2238';c.beginPath();c.arc(fx+9,fy-2,2,0,7);c.fill();
+  // forças
+  D.forEach((q,i)=>{const x=xs[i]+s*.42,cy=q.y-s/2,sub=Math.max(0,Math.min(s,q.y-wl))/s,P=s*.45,E=P*sub/.6;arrow(c,x,cy,x,cy+P,'#ff5a5a',3,i===2?'P':'');if(E>2)arrow(c,x+10,cy,x+10,cy-E,'#3fd0e8',3,i===2?'E':'')});
+  hud(c,10,10,[['E = ρ · g · V submerso','#fff',13]])};
+ const step=dt=>{T+=dt;const{s,wl}=geo(),gg=900;D.forEach((q,i)=>{if(i===drag)return;const sub=Math.max(0,Math.min(s,q.y-wl))/s,a=gg*(1-sub/.6)-q.v*(sub>0?2.2:.3);q.v+=a*dt;q.y+=q.v*dt;q.y=Math.min(q.y,H+s*.3)})};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e),{s,xs}=geo();xs.forEach((cx,i)=>{if(Math.abs(x-cx)<s*.55&&y>D[i].y-s*1.1&&y<D[i].y+10)drag=i});if(drag>=0){cv.setPointerCapture(e.pointerId);D[drag].v=0}});
+ cv.addEventListener('pointermove',e=>{if(drag<0)return;const[,y]=pos(e),{s}=geo();D[drag].y=Math.max(s*.4,Math.min(H+s*.2,y+s*.5))});
+ const up=()=>{drag=-1};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ if(reduce){D.forEach(q=>{q.v=0});draw();}
+ mounted.push({draw,tick(dt){if(reduce)return;step(Math.min(dt,1/30));draw()}});requestAnimationFrame(draw)};
 function route(){mounted=[];window._gameJump=null;curT=null;readColors();const h0=location.hash.slice(1)||'inicio',h=h0.startsWith('imprimir')?'imprimir':h0,m=h.match(/^([tsl])-(.+)$/);
- if(h==='imprimir')pages.imprimir(h0.slice(9));else if(h.startsWith('kit'))pages.kit(h.slice(4));else if(m)pages[m[1]](m[2]);else(pages[h]||pages.inicio)();
+ const lost=(!m&&!pages[h]&&h!=='imprimir'&&!h.startsWith('kit')&&!document.getElementById(h))||(m&&m[1]==='t'&&!byId(m[2]))||(m&&m[1]==='s'&&!SIMS[m[2]]);
+ if(lost)pages.perdido();else if(h==='imprimir')pages.imprimir(h0.slice(9));else if(h.startsWith('kit'))pages.kit(h.slice(4));else if(m)pages[m[1]](m[2]);else(pages[h]||pages.inicio)();
+ {const hz=app.querySelector('[data-hero]');if(hz)mountHero(hz,hz.dataset.hero)}
  const cur=m&&m[1]==='t'?h:(m?{s:'simuladores',l:'listas'}[m[1]]:(h.startsWith('kit')?'kit':pages[h]?h:'inicio'));
  side.innerHTML=sideHTML(cur);setToc(!!(m&&m[1]==='t'));
  const sec=m?{t:'aulas',s:'simuladores',l:'listas'}[m[1]]:h;

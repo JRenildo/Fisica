@@ -169,20 +169,25 @@ S2.aquecimento = {nome:'Do gelo ao vapor: curva de aquecimento', sub:'Gelo a −
 const MK=[['Cobre',400,'#e0884a'],['Alumínio',235,'#d8dee6'],['Ferro',80,'#9fb3c8'],['Vidro',0.8,'#bfe6f2'],['Madeira',0.15,'#b07a45'],['Isopor',0.035,'#f4f4f4']];
 S2.conducao = {nome:'Condução do calor numa barra', sub:'Lei de Fourier: material, área, comprimento e diferença de temperatura', tema:'propagacao', serie:'2ª série', tall:true, live:true,
  ctr:[['mat','Material',MK.map(m=>m[0]),0],['dT','Diferença de temperatura',0,100,5,80,'°C'],['A','Área da seção',1,10,1,4,'cm²'],['L','Comprimento',10,100,5,40,'cm']],
- init(s){s.P=[];s.acc=0},
+ init(s){s.P=[];s.acc=0;s.Tb=null},
+ heat(s,dt){const N=40,key=s.mat+'|'+s.L+'|'+s.dT;if(!s.Tb||s.hk!==key){if(!s.Tb||s.hk.split('|')[0]!==String(s.mat)||s.hk.split('|')[1]!==String(s.L))s.Tb=new Array(N).fill(0);s.hk=key;s.hacc=0}
+  const T=s.Tb,f=clamp((Math.log10(MK[s.mat][1])+1.6)/4.2,.015,1)/Math.pow(s.L/40,2);s.hacc+=dt*f*160;let it=0;while(s.hacc>1&&it<240){s.hacc--;it++;T[0]=s.dT;T[N-1]=0;const o=T.slice();for(let i=1;i<N-1;i++)T[i]=o[i]+.45*(o[i-1]-2*o[i]+o[i+1])}T[0]=s.dT;T[N-1]=0},
  phi(s){const k=MK[s.mat][1];return k*(s.A*1e-4)*s.dT/(s.L*1e-2)},
- step(s,dt){const ph=this.phi(s),rate=clamp(Math.log10(1+ph*100)*4,0,20);s.acc+=rate*dt;while(s.acc>1){s.acc--;s.P.push({x:0,y:Math.random()})}s.P.forEach(p=>p.x+=dt*(.25+rate*.03));s.P=s.P.filter(p=>p.x<1)},
+ step(s,dt){const ph=this.phi(s),rate=clamp(Math.log10(1+ph*100)*4,0,20);s.acc+=rate*dt;while(s.acc>1){s.acc--;s.P.push({x:0,y:Math.random()})}s.P.forEach(p=>p.x+=dt*(.25+rate*.03));s.P=s.P.filter(p=>p.x<1);this.heat(s,dt)},
  draw(c,W,H,s){const m=MK[s.mat],ph=this.phi(s),y=H*.42,bx=W*.18,bw=W*.64*(s.L/100*.7+.3),bh=8+s.A*4,t=s.t;
   // fontes
   rr(c,bx-70,y-70,70,140,12,'#ff6a3d',2.8);txt(c,'quente',bx-35,y-80,C.coral,13,true,'center');txt(c,'T + '+s.dT+'°',bx-35,y+5,INK,14,true,'center');
   rr(c,bx+bw,y-70,70,140,12,'#7cc8ff',2.8);txt(c,'frio',bx+bw+35,y-80,C.blue,13,true,'center');txt(c,'T',bx+bw+35,y+5,INK,14,true,'center');
-  const gr=c.createLinearGradient(bx,0,bx+bw,0);gr.addColorStop(0,s.dT>0?'#ff7a45':m[2]);gr.addColorStop(1,m[2]);c.beginPath();c.roundRect(bx,y-bh/2,bw,bh,4);c.fillStyle=gr;c.fill();ink(c,2.6);
+  if(!s.Tb)S2.conducao.heat(s,0);const TB=s.Tb,NN=TB.length,hc=v=>{const k=clamp(v/100,0,1),st=[[40,70,200],[60,190,255],[80,220,140],[255,215,60],[255,120,40],[230,40,40]],q=k*(st.length-1),i=Math.min(st.length-2,Math.floor(q)),u=q-i;return'rgb('+st[i].map((a,j)=>Math.round(a+(st[i+1][j]-a)*u)).join(',')+')'};
+  c.save();c.beginPath();c.roundRect(bx,y-bh/2,bw,bh,4);c.clip();const gr=c.createLinearGradient(bx,0,bx+bw,0);for(let i=0;i<NN;i++)gr.addColorStop(i/(NN-1),hc(TB[i]));c.fillStyle=gr;c.fillRect(bx,y-bh/2,bw,bh);c.globalAlpha=.25;c.fillStyle=m[2];c.fillRect(bx,y-bh/2,bw,bh*.35);c.globalAlpha=1;c.restore();c.beginPath();c.roundRect(bx,y-bh/2,bw,bh,4);ink(c,2.6);
+  if(LBK.VIEW().val){const lw=Math.min(180,bw*.8),lx=bx+bw/2-lw/2,ly=y+92;const lg=c.createLinearGradient(lx,0,lx+lw,0);for(let i=0;i<=10;i++)lg.addColorStop(i/10,hc(i*10));c.fillStyle=lg;c.fillRect(lx,ly,lw,8);ink(c,1);txt(c,'+0°',lx-5,ly+8,C.mute,11,true,'right');txt(c,'+100°',lx+lw+5,ly+8,C.mute,11,true,'left');txt(c,'câmera térmica',lx+lw/2,ly+22,C.mute,11,true,'center');
+   const mid=TB[Math.floor(NN/2)];}
   c.fillStyle='#ffd84a';s.P.forEach(p=>{c.beginPath();c.arc(bx+p.x*bw,y-bh/2+4+p.y*(bh-8),3,0,7);c.fill()});
-  txt(c,m[0]+' · k = '+String(m[1]).replace('.',',')+' W/(m·°C)',bx+bw/2,y+bh/2+30,C.ink,14,true,'center');
+  txt(c,m[0]+' · k = '+String(m[1]).replace('.',',')+' W/(m·°C)',bx+bw/2,y+84,C.ink,14,true,'center');
   arrow(c,bx+10,y-bh/2-24,bx+bw-10,y-bh/2-24,C.sun,3);txt(c,'φ',bx+bw/2,y-bh/2-32,C.sun,16,true,'center');
-  hud(c,14,H-112,[['φ = k·A·ΔT / L',C.ok,15],['= '+String(m[1]).replace('.',',')+' × '+fmt(s.A*1e-4,4)+' × '+s.dT+' / '+fmt(s.L/100,2),'#cfe3f5',12],['= '+(ph>=1?fmt(ph,1):fmt(ph,4))+' W',C.sun,16]])},
+  hud(c,14,Math.max(H-130,y+128),[['🌡 meio da barra: +'+fmt(s.Tb?s.Tb[20]:0,1)+'°','#ffd84a',13],['φ = k·A·ΔT / L',C.ok,15],['= '+String(m[1]).replace('.',',')+' × '+fmt(s.A*1e-4,4)+' × '+s.dT+' / '+fmt(s.L/100,2),'#cfe3f5',12],['= '+(ph>=1?fmt(ph,1):fmt(ph,4))+' W',C.sun,16]])},
  res(s){const ph=S2.conducao.phi(s);return[[(ph>=1?fmt(ph,1):fmt(ph,4))+' W','fluxo de calor φ'],[fmt(ph*60,1)+' J','calor por minuto'],[MK[s.mat][0],'material']]},
- nota:'Troque o cobre por madeira ou isopor e veja o fluxo despencar: é por isso que cabo de panela é de madeira e caixa térmica é de isopor. Barra mais grossa conduz mais; barra mais comprida, menos.'};
+ nota:'As cores são como numa câmera térmica: veja o calor avançar pela barra. No cobre ele corre; na madeira e no isopor quase não sai do lugar. Troque o cobre por madeira ou isopor e veja o fluxo despencar: é por isso que cabo de panela é de madeira e caixa térmica é de isopor. Barra mais grossa conduz mais; barra mais comprida, menos.'};
 
 /* ---------- 6. Transformações gasosas no gráfico p × V ---------- */
 const PR=['Isobárica','Isotérmica','Isovolumétrica','Adiabática','Ciclo'];
@@ -349,6 +354,44 @@ function optico(lente){return{nome:lente?'Lentes: traçado de raios':'Espelhos e
  res(s){const f=s.tp===0?s.f:-s.f,pp=Math.abs(s.p-f)<.05?Infinity:1/(1/f-1/s.p);return[[isFinite(pp)?fmt(pp,1)+' cm':'∞','p′ (imagem)'],[isFinite(pp)?fmt(-pp/s.p,2):'—','aumento A'],[isFinite(pp)?(pp>0?'real':'virtual'):'imprópria','natureza']]},
  nota:lente?'Raio amarelo: paralelo ao eixo, sai pelo foco. Verde: pelo centro, não desvia. Vermelho: pelo foco, sai paralelo. Onde os raios (ou seus prolongamentos tracejados) se cruzam está a imagem. Coloque o objeto entre o foco e a lente: é a lupa.':'Raio amarelo: paralelo ao eixo, reflete pelo foco. Verde: no vértice, reflete simétrico. Vermelho: pelo centro, volta sobre si. No côncavo, ponha o objeto entre F e o espelho: imagem virtual e maior (espelho de maquiagem). O convexo dá sempre imagem menor.'}}
 S2.espelhoesferico=optico(false);S2.lente=optico(true);
+/* ---------- Tabela de Snellen: o olho e os óculos ---------- */
+S2.snellen = {nome:'Tabela de Snellen: teste de vista e óculos', sub:'Escolha o olho, mude o grau da lente e veja as letras ficarem nítidas', tema:'lentes', serie:'2ª série', tall:true, live:true,
+ ctr:[['def','Olho da pessoa',['Míope','Hipermetrope','Normal'],0],['g','Grau do problema',0.5,4,0.25,2,'di'],['L','Lente dos óculos',-5,5,0.25,0,'di'],['dist','Olhando para',['Longe (quadro)','Perto (livro)'],0]],
+ E(s){return s.def===0?s.g:s.def===1?-s.g:0},
+ foco(s){const V=s.dist===0?-0.17:-4,b=this.E(s)+s.L+V,acc=clamp(-b,0,4);return{e:b+acc,acc}},
+ ROWS:['E','F P','T O Z','L P E D','P E C F D','E D F C Z P','F E L O P Z D'],SZ:[1,.62,.46,.36,.28,.22,.17],AC:['20/200','20/100','20/70','20/50','20/40','20/30','20/20'],
+ linha(s,hh){const b=Math.abs(this.foco(s).e)*3.2;let k=-1;this.SZ.forEach((z,i)=>{if(b<z*hh*.2)k=i});return k},
+ draw(c,W,H,s){const S=S2.snellen,n=W<560,F=S.foco(s),e=F.e,t=s.t;
+  // ---- tabela ----
+  const cw=n?Math.min(W-40,300):Math.min(W*.42,330),ch=n?H*.5:H-90,cx0=n?(W-cw)/2:W-cw-30,cy0=n?16:40;
+  rr(c,cx0,cy0,cw,ch,10,'#fbfaf4',3);const hh=(ch-50)/3.25,blur=Math.abs(e)*3.2,ok=S.linha(s,hh);s._ok=ok;
+  let y=cy0+14;c.textAlign='center';
+  S.ROWS.forEach((r,i)=>{const fs=S.SZ[i]*hh;y+=fs*1.02+4;c.font=fs.toFixed(1)+'px Georgia,"Times New Roman",serif';
+   const draw1=(dx,dy,a)=>{c.globalAlpha=a;c.fillStyle='#1d2238';c.fillText(r,cx0+cw/2+dx,y+dy)};
+   if(blur<.5)draw1(0,0,1);else{const N=12;for(let j=0;j<N;j++){const a=j/N*6.283;draw1(Math.cos(a)*blur,Math.sin(a)*blur,.17)}for(let j=0;j<6;j++){const a=j/6*6.283+.5;draw1(Math.cos(a)*blur*.5,Math.sin(a)*blur*.5,.16)}draw1(0,0,.12)}
+   c.globalAlpha=1;if(LBK.VIEW().val){c.font='bold 10px Atkinson Hyperlegible,sans-serif';c.fillStyle=i<=ok?'#2a9d5c':'#b0a99a';c.textAlign='right';c.fillText(S.AC[i],cx0+cw-6,y-2);c.textAlign='center'}});
+  c.textAlign='left';c.globalAlpha=1;
+  // ---- olho e raios ----
+  const ex=n?W*.56:W*.3,ey=n?cy0+ch+(H-cy0-ch)/2-6:H*.48,R=n?Math.min(52,(H-cy0-ch)/2-22):Math.min(92,W*.11),xc=ex-R*.78,xr=ex+R*.97,gx=xc-R*.95;
+  c.beginPath();c.arc(ex,ey,R,0,7);c.fillStyle='#fffaf0';c.fill();ink(c,2.8);
+  c.beginPath();c.arc(ex,ey,R*.93,-.9,.9);c.strokeStyle='#ff8a8a';c.lineWidth=4;c.stroke();if(!n)txt(c,'retina',xr+8,ey-R*.55,'#ff8a8a',12);
+  c.beginPath();c.ellipse(xc,ey,R*.13,R*.42,0,0,7);c.fillStyle='rgba(120,200,255,.55)';c.fill();ink(c,2);if(!n)txt(c,'cristalino',xc-28,ey+R*.62,C.mute,12);
+  const xf=clamp(xr-e*R*.32,xc+R*.25,xr+R*1.6),srcx=s.dist===0?null:gx-R*1.1;
+  [-.32,0,.32].forEach((k,i)=>{const yh=ey+k*R,col=RC[i];let ya=yh,xa=n?6:30;if(srcx!==null){xa=srcx;ya=ey}
+   ray(c,xa,ya,xc,yh,col,2);const sl=(ey-yh)/(xf-xc),xe=Math.min(xf,xr),ye=yh+sl*(xe-xc);line(c,xc,yh,xe,ye,col,2);if(xf<xr){line(c,xf,ey,xr,ey+(ey-yh)*(xr-xf)/(xf-xc),col,1.6)}});
+  dot(c,xf,ey,4.5,'#fff');
+  if(Math.abs(e)>.12){const sp=Math.abs(e)*R*.1;c.strokeStyle='#ffd84a';c.lineWidth=6;c.beginPath();c.moveTo(xr,ey-sp);c.lineTo(xr,ey+sp);c.stroke()}
+  if(srcx!==null){txt(c,'📖',srcx-12,ey+6,'#fff',18)}
+  // óculos
+  if(Math.abs(s.L)>.01){const lh=R*.75,cv=clamp(s.L/5,-1,1)*R*.16;c.beginPath();c.moveTo(gx-7-(cv<0?-cv:0),ey-lh);c.quadraticCurveTo(gx-7-cv*1.6,ey,gx-7-(cv<0?-cv:0),ey+lh);c.lineTo(gx+7+(cv<0?-cv:0),ey+lh);c.quadraticCurveTo(gx+7+cv*1.6,ey,gx+7+(cv<0?-cv:0),ey-lh);c.closePath();c.fillStyle='rgba(180,230,255,.45)';c.fill();ink(c,2.2);
+   txt(c,(s.L>0?'+':'')+fmt(s.L,2)+' di',gx,ey-lh-8,s.L<0?C.blue:C.coral,13,true,'center')}
+  // situação
+  const ttl=Math.abs(e)<.15?'✓ Foco na retina: nítido!':e>0?'Foco ANTES da retina: embaçado':'Foco DEPOIS da retina: embaçado';
+  if(n)txt(c,ttl,W/2,H-8,Math.abs(e)<.15?C.ok:C.sun,13,true,'center');
+  else hud(c,16,H-118,[[ttl,Math.abs(e)<.15?C.ok:C.sun,15],['erro de foco = '+(e>0?'+':'')+fmt(e,2)+' di','#cfe3f5',13],['esforço do cristalino = '+fmt(F.acc,2)+' di','#cfe3f5',13],[ok>=0?'lê até '+S.AC[ok]:'não lê nem o E grande',C.sun,14]])},
+ res(s){const S=S2.snellen,F=S.foco(s),k=S.linha(s,100);return[[k>=0?S.AC[k]:'—','linha que consegue ler'],[(F.e>0?'+':'')+fmt(F.e,2)+' di','erro de foco'],[s.def===2?'nenhuma':((S.E(s)>0?'−':'+')+fmt(Math.abs(S.E(s)),2)+' di'),'óculos ideais (longe)']]},
+ nota:'Míope: o olho junta os raios demais e o foco cai antes da retina; a lente divergente (grau negativo) corrige. Hipermetrope: o foco cai depois da retina; para longe o cristalino até compensa com esforço, mas de perto não dá, e a lente convergente (grau positivo) resolve. Teste: míope de −2 di olhando o livro de perto enxerga sem óculos!'};
+
 
 /* ---------- Refração (Snell) ---------- */
 const MEIOS=[['Ar',1],['Água',1.33],['Vidro',1.5],['Diamante',2.42]];

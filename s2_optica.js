@@ -232,7 +232,7 @@ window.addCap2({
 window.addCap2({
  id:'lentes', n:13, bloco:'Óptica', titulo:'Lentes esféricas e a visão',
  resumo:'Lentes convergentes e divergentes, raios notáveis, imagens, equação de Gauss, vergência (grau), o olho humano, defeitos da visão e instrumentos ópticos.',
- sims:[{id:'lente'}],
+ sims:[{id:'lente'},{id:'snellen'}],
  icon:'<path d="M16 3c4 4 4 22 0 26c-4-4-4-22 0-26z"/><path d="M2 16h28"/>',
  uso:['Entender o “grau” dos óculos e a diferença entre miopia e hipermetropia','Lupa, câmera do celular, projetor e microscópio','Imagens em lentes: tema frequente em vestibulares'],
  kit:['frac','isolar'],
