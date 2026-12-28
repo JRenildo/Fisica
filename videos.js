@@ -308,6 +308,23 @@ window.RESOLUCOES={
 "n3-2": "videos/res/newton-n3-2.mp4?v=1619408",
 "n3-3": "videos/res/newton-n3-3.mp4?v=1724357"
 },
+"primeiralei": {
+"ex-0": "videos/res/primeiralei-ex-0.mp4?v=2103819",
+"ex-1": "videos/res/primeiralei-ex-1.mp4?v=2459984",
+"ex-2": "videos/res/primeiralei-ex-2.mp4?v=2024602",
+"l-0": "videos/res/primeiralei-l-0.mp4?v=1564171",
+"l-1": "videos/res/primeiralei-l-1.mp4?v=1424147",
+"l-2": "videos/res/primeiralei-l-2.mp4?v=1494724",
+"l-3": "videos/res/primeiralei-l-3.mp4?v=1176941",
+"l-4": "videos/res/primeiralei-l-4.mp4?v=1443560",
+"l-5": "videos/res/primeiralei-l-5.mp4?v=1637684",
+"n1-0": "videos/res/primeiralei-n1-0.mp4?v=964092",
+"n1-1": "videos/res/primeiralei-n1-1.mp4?v=1310230",
+"n1-2": "videos/res/primeiralei-n1-2.mp4?v=1300917",
+"n2-0": "videos/res/primeiralei-n2-0.mp4?v=1880969",
+"n2-1": "videos/res/primeiralei-n2-1.mp4?v=1370201",
+"n2-2": "videos/res/primeiralei-n2-2.mp4?v=1860905"
+},
 "propagacao": {
 "ex-0": "videos/res/propagacao-ex-0.mp4?v=2054393",
 "ex-1": "videos/res/propagacao-ex-1.mp4?v=1860146",
