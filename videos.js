@@ -275,6 +275,23 @@ window.RESOLUCOES={
 "n3-4": "videos/res/lancamentos-n3-4.mp4?v=1677856",
 "n3-5": "videos/res/lancamentos-n3-5.mp4?v=1815017"
 },
+"lentes": {
+"ex-0": "videos/res/lentes-ex-0.mp4?v=2177257",
+"ex-1": "videos/res/lentes-ex-1.mp4?v=1492443",
+"ex-2": "videos/res/lentes-ex-2.mp4?v=1747754",
+"l-0": "videos/res/lentes-l-0.mp4?v=1500925",
+"l-1": "videos/res/lentes-l-1.mp4?v=1194449",
+"l-2": "videos/res/lentes-l-2.mp4?v=1518188",
+"l-3": "videos/res/lentes-l-3.mp4?v=1498426",
+"l-4": "videos/res/lentes-l-4.mp4?v=1421383",
+"l-5": "videos/res/lentes-l-5.mp4?v=1221307",
+"n1-0": "videos/res/lentes-n1-0.mp4?v=893543",
+"n1-1": "videos/res/lentes-n1-1.mp4?v=958631",
+"n1-2": "videos/res/lentes-n1-2.mp4?v=1212023",
+"n2-0": "videos/res/lentes-n2-0.mp4?v=1263855",
+"n2-1": "videos/res/lentes-n2-1.mp4?v=2133868",
+"n2-2": "videos/res/lentes-n2-2.mp4?v=1659118"
+},
 "maquinas": {
 "ex-0": "videos/res/maquinas-ex-0.mp4?v=2170684",
 "ex-1": "videos/res/maquinas-ex-1.mp4?v=1603875",
