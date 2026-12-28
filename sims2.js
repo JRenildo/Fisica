@@ -18,6 +18,19 @@ function flame(c, x, y, s, t) {
   c.fillStyle = '#ff7a2f'; c.fill(); ink(c, 2);
   c.beginPath(); c.moveTo(x, y - 20 * s * f); c.bezierCurveTo(x + 8 * s, y - 9 * s, x + 7 * s, y, x, y); c.bezierCurveTo(x - 7 * s, y, x - 8 * s, y - 9 * s, x, y - 20 * s * f); c.fillStyle = '#ffd84a'; c.fill();
 }
+function sparks(c, x, y, w, t, n, col, up, sz) { // partículas leves, sem estado: sobem (up>0) ou descem
+  for (let i = 0; i < n; i++) {
+    const r = Math.sin(i * 91.7) * .5 + .5, ph = (t * (.35 + r * .3) + i / n) % 1, dx = Math.sin(t * 1.3 + i * 2.1) * 6;
+    c.globalAlpha = Math.sin(ph * Math.PI) * .85; c.fillStyle = col;
+    c.beginPath(); c.arc(x + (r - .5) * w + dx, y - up * ph, (sz || 2.4) * (1 - ph * .4), 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+}
+function steam(c, x, y, w, t, k) { // vapor subindo (k = 0..1 intensidade)
+  if (k <= 0) return;
+  for (let i = 0; i < 3; i++) { const ph = (t * .45 + i / 3) % 1; c.globalAlpha = (1 - ph) * .7 * k; cloud(c, x - w / 3 + i * w / 3 + Math.sin(t + i) * 5, y - ph * 50, .3 + ph * .35); }
+  c.globalAlpha = 1;
+}
 function tempCol(T) { // °C → cor
   const k = clamp((T + 20) / 140, 0, 1);
   const a = [63, 160, 255], b = [255, 205, 70], d = [255, 80, 60];
@@ -104,6 +117,7 @@ S2.calorimetro = {nome:'Calorímetro: misture água quente e fria', sub:'Quem ce
   const wa=bw*s.m1/(s.m1+s.m2);
   rr(c,bx,by,wa,bh,6,tempCol(Ta),2.4);rr(c,bx+wa,by,bw-wa,bh,6,tempCol(Tb),2.4);
   c.fillStyle='#b98b4a';c.fillRect(bx+wa-3,by,6,bh);ink(c,1);
+  steam(c,bx+wa*.5,by-26,Math.min(wa,120),t,clamp((Ta-40)/50,0,1));
   thermo(c,bx+wa*.5,by+14,bh*.5,(Ta)/100,'#ff5040');thermo(c,bx+wa+(bw-wa)*.5,by+14,bh*.5,(Tb)/100,'#ff5040');
   txt(c,fmt(Ta,1)+' °C',bx+wa*.5,by+bh-14,INK,15,true,'center');txt(c,fmt(Tb,1)+' °C',bx+wa+(bw-wa)*.5,by+bh-14,INK,15,true,'center');
   // calor fluindo
@@ -220,7 +234,8 @@ S2.motor = {nome:'Máquina térmica e geladeira', sub:'Fonte quente, fonte fria 
   let Q1,Q2,Wk,lab;if(!ger){Q1=1000;Wk=Q1*eC*s.r/100;Q2=Q1-Wk;lab=[['η de Carnot = 1 − T₂/T₁ = '+fmt(eC*100,1)+'%',C.mute,12],['η real = W/Q₁ = '+fmt(Wk/Q1*100,1)+'%',C.sun,15],['Q₁ = W + Q₂',C.ok,13]]}
   else{Q2=1000;const eCar=s.T2/(s.T1-s.T2),e=eCar*s.r/100;Wk=Q2/e;Q1=Q2+Wk;lab=[['eficiência máx = T₂/(T₁ − T₂) = '+fmt(eCar,2),C.mute,12],['e = Q₂/W = '+fmt(e,2),C.sun,15],['Q₁ = W + Q₂',C.ok,13]]}
   const bw=Math.min(W*.5,300);rr(c,cx-bw/2,top,bw,54,12,'#ff6a3d',3);txt(c,'FONTE QUENTE  T₁ = '+s.T1+' K',cx,top+33,INK,15,true,'center');
-  rr(c,cx-bw/2,bot-54,bw,54,12,'#7cc8ff',3);txt(c,'FONTE FRIA  T₂ = '+s.T2+' K',cx,bot-21,INK,15,true,'center');
+  sparks(c,cx,top+4,bw*.9,t,10,'#ffb347',26+s.T1/40,2.6);
+  rr(c,cx-bw/2,bot-54,bw,54,12,'#7cc8ff',3);sparks(c,cx,bot+20,bw*.9,t,8,'#e8f6ff',-14,2.2);txt(c,'FONTE FRIA  T₂ = '+s.T2+' K',cx,bot-21,INK,15,true,'center');
   // engrenagem
   c.save();c.translate(cx,mid);c.rotate(t*(ger?-1:1)*1.2);c.beginPath();for(let i=0;i<10;i++){const a=i/10*6.283;c.lineTo(Math.cos(a)*44,Math.sin(a)*44);c.lineTo(Math.cos(a+.2)*44,Math.sin(a+.2)*44);c.lineTo(Math.cos(a+.33)*34,Math.sin(a+.33)*34);c.lineTo(Math.cos(a+.6)*34,Math.sin(a+.6)*34)}c.closePath();c.fillStyle='#c8ccd4';c.fill();ink(c,2.6);c.beginPath();c.arc(0,0,10,0,7);c.fillStyle='#6b7385';c.fill();ink(c,2);c.restore();
   const wd=q=>3+q/1000*22;
@@ -232,7 +247,7 @@ S2.motor = {nome:'Máquina térmica e geladeira', sub:'Fonte quente, fonte fria 
  nota:'Como motor, a máquina nunca transforma todo o calor em trabalho: sempre sobra Q₂ para a fonte fria (2ª lei). Aumente T₁ ou diminua T₂ e o limite de Carnot sobe. Como geladeira, ela gasta trabalho para levar calor do frio para o quente.'};
 
 /* ================= ÓPTICA ================= */
-function ray(c,x1,y1,x2,y2,col,w,dash){c.save();c.strokeStyle=col;c.lineWidth=w||2.4;c.setLineDash(dash||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore();if(!dash){const mx=(x1+x2)/2,my=(y1+y2)/2,a=Math.atan2(y2-y1,x2-x1);c.fillStyle=col;c.beginPath();c.moveTo(mx+7*Math.cos(a),my+7*Math.sin(a));c.lineTo(mx-5*Math.cos(a)+5*Math.sin(a),my-5*Math.sin(a)-5*Math.cos(a));c.lineTo(mx-5*Math.cos(a)-5*Math.sin(a),my-5*Math.sin(a)+5*Math.cos(a));c.fill()}}
+function ray(c,x1,y1,x2,y2,col,w,dash){c.save();c.strokeStyle=col;c.lineCap='round';if(!dash){c.globalAlpha=.16;c.lineWidth=(w||2.4)*5;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.globalAlpha=.3;c.lineWidth=(w||2.4)*2.4;c.stroke();c.globalAlpha=1}c.lineWidth=w||2.4;c.setLineDash(dash||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore();if(!dash){const mx=(x1+x2)/2,my=(y1+y2)/2,a=Math.atan2(y2-y1,x2-x1);c.fillStyle=col;c.beginPath();c.moveTo(mx+7*Math.cos(a),my+7*Math.sin(a));c.lineTo(mx-5*Math.cos(a)+5*Math.sin(a),my-5*Math.sin(a)-5*Math.cos(a));c.lineTo(mx-5*Math.cos(a)-5*Math.sin(a),my-5*Math.sin(a)+5*Math.cos(a));c.fill()}}
 function extend(x1,y1,x2,y2,W,H){// prolonga o segmento até sair da tela
  const dx=x2-x1,dy=y2-y1;let t=1e9;if(dx>0)t=Math.min(t,(W-x1)/dx);if(dx<0)t=Math.min(t,-x1/dx);if(dy>0)t=Math.min(t,(H-y1)/dy);if(dy<0)t=Math.min(t,-y1/dy);if(!isFinite(t)||t>1e8)t=1;return[x1+dx*t,y1+dy*t]}
 function seta(c,x,y0,y1,col,dash,lw){c.save();c.setLineDash(dash?[6,5]:[]);line(c,x,y0,x,y1,col,lw||4);c.restore();const d=y1<y0?-1:1;c.fillStyle=col;c.beginPath();c.moveTo(x,y1);c.lineTo(x-7,y1-9*d);c.lineTo(x+7,y1-9*d);c.fill()}

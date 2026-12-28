@@ -599,7 +599,7 @@ queda:{nome:'Queda livre e lançamento vertical',ppm(W,H,s){const Hm=s.h0+s.v0**
   const pr=person(c,bxl+bw-16,Y(s.h0)-(s.h0>0?6:0),Math.max(46,Math.min(90,22*k)),{pose:tt<0.05?(s.v0>0?'throw':'drop'):'wave',dir:1,shirt:'#ff7a45'});
   line(c,bxl,Y(Hm),W-14,Y(Hm),'#fff',1.5,[5,5]);hud(c,W-170,Y(Hm)-34,[['H máx = '+fmt(Hm)+' m','#fff',13]]);
   for(let i=1;i<12;i++){const m=tf*i/12;if(m>tt)break;const hh=s.h0+s.v0*m-g*m*m/2;c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.arc(bx,Y(hh),3,0,7);c.fill()}
-  const by=Math.max(0,h);soccer(c,bx,Y(by)-9,9,tt*4);const v=s.v0-g*tt;arrow(c,bx+24,Y(by)-9,bx+24,Y(by)-9-v*1.6,'#1747d1',3,fmt(Math.abs(v),0)+' m/s');
+  const by=Math.max(0,h);if(tt>0&&tt<tf){for(let j=4;j>=1;j--){const tg=tt-j*.045;if(tg<=0)continue;const hg=Math.max(0,s.h0+s.v0*tg-g*tg*tg/2);c.globalAlpha=.42-j*.08;c.beginPath();c.arc(bx,Y(hg)-9,9-j*.6,0,7);c.fillStyle='#fff';c.fill();c.globalAlpha=1}}soccer(c,bx,Y(by)-9,9,tt*4);const v=s.v0-g*tt;arrow(c,bx+24,Y(by)-9,bx+24,Y(by)-9-v*1.6,'#1747d1',3,fmt(Math.abs(v),0)+' m/s');
   hud(c,10,10,[['t = '+fmt(tt)+' s','#fff',14],['h = '+fmt(Math.max(0,h))+' m','#ffc94a',14]])},
  res:s=>{const tf=(s.v0+Math.sqrt(s.v0**2+2*g*s.h0))/g;return[[fmt(s.v0/g)+' s','tempo de subida'],[fmt(tf)+' s','tempo até o chão'],[fmt(Math.sqrt(s.v0**2+2*g*s.h0))+' m/s','velocidade ao tocar o chão']]},
  nota:'Com velocidade inicial 0 temos queda livre. Os pontinhos marcam a posição em intervalos de tempo iguais: veja como se aproximam no topo.'},
@@ -647,6 +647,7 @@ obliquo:{nome:'Lançamento oblíquo',live:true,sub:'Arraste a ponta da seta lara
   c.beginPath();c.arc(tx,ty,s.aim?12:10,0,7);c.fillStyle=s.aim?'#ffd23f':'#ff7a45';c.fill();ink(c,2.4);c.fillStyle='#fff';c.beginPath();c.arc(tx-3,ty-3,2.5,0,7);c.fill();
   txt(c,s.v0+' m/s',tx+14,ty-10,s.pl===1?'#fff':INK,12,true);
   // bola
+  if(sh&&fly){const a2=sh.ang*D2R,T2=2*sh.v0*Math.sin(a2)/sh.G;for(let j=4;j>=1;j--){const tg=tt-j*T2*.03;if(tg<=0)continue;const gx2=sh.v0*Math.cos(a2)*tg,gy2=sh.v0*Math.sin(a2)*tg-sh.G*tg*tg/2;c.globalAlpha=.42-j*.08;c.beginPath();c.arc(X(gx2),Y(gy2)-8,8-j*.6,0,7);c.fillStyle='#fff';c.fill();c.globalAlpha=1}}
   if(sh){soccer(c,X(bx),Y(by)-8,8,tt*6);if(fly){arrow(c,X(bx),Y(by)-8,X(bx)+vx*2.2,Y(by)-8,'#1747d1',2.5,'vₓ');arrow(c,X(bx),Y(by)-8,X(bx),Y(by)-8-vy*2.2,'#c0392b',2.5,'vᵧ')}}else soccer(c,X(0)+12,gy-8,8,0);
   if(sh&&sh.done){const msg=sh.hit?'🎯 Acertou o alvo!':(sh.A<s.alvo?'Faltou ':'Passou ')+fmt(Math.abs(sh.A-s.alvo))+' m';const bounce=sh.hit?Math.abs(Math.sin((s.t-sh.tEnd)*8))*6:0;c.font='bold 22px Atkinson Hyperlegible,sans-serif';const w=c.measureText(msg).width+28;c.beginPath();c.roundRect(W/2-w/2,H*.38-28-bounce,w,40,12);c.fillStyle=sh.hit?'#4be3a0':'#fffaf0';c.fill();ink(c,2.5);txt(c,msg,W/2,H*.38-1-bounce,INK,22,true,'center')}
   hud(c,10,10,[['g = '+fmt(G,1).replace(',0','')+' m/s² ('+S.GN[s.pl]+')','#fff',13],['alcance previsto: '+fmt(s.v0*s.v0*Math.sin(2*a0)/G)+' m','#ffc94a',14],['acertos: '+s.hits+' de '+s.tries+' chutes','#4be3a0',13]])},
@@ -674,6 +675,7 @@ obliquo:{nome:'Lançamento oblíquo',live:true,sub:'Arraste a ponta da seta lara
   c.beginPath();c.arc(tx,ty,s.aim?12:10,0,7);c.fillStyle=s.aim?'#ffd23f':'#ff7a45';c.fill();ink(c,2.4);c.fillStyle='#fff';c.beginPath();c.arc(tx-3,ty-3,2.5,0,7);c.fill();
   txt(c,s.v0+' m/s',tx+14,ty-10,'#fff',12,true);
   // bola
+  if(sh&&fly){const a2=sh.ang*D2R,T2=2*sh.v0*Math.sin(a2)/sh.G;for(let j=4;j>=1;j--){const tg=tt-j*T2*.03;if(tg<=0)continue;const gx2=sh.v0*Math.cos(a2)*tg,gy2=sh.v0*Math.sin(a2)*tg-sh.G*tg*tg/2;c.globalAlpha=.42-j*.08;c.beginPath();c.arc(X(gx2),Y(gy2)-8,8-j*.6,0,7);c.fillStyle='#fff';c.fill();c.globalAlpha=1}}
   if(sh){realBall(c,X(bx),Y(by)-8,8,tt*6);if(fly){arrow(c,X(bx),Y(by)-8,X(bx)+vx*2.2,Y(by)-8,'#1747d1',2.5,'vₓ');arrow(c,X(bx),Y(by)-8,X(bx),Y(by)-8-vy*2.2,'#c0392b',2.5,'vᵧ')}}else realBall(c,X(0)+12,gy-8,8,0);
   if(sh&&sh.done){const msg=sh.hit?'🎯 Acertou o alvo!':(sh.A<s.alvo?'Faltou ':'Passou ')+fmt(Math.abs(sh.A-s.alvo))+' m';const bounce=sh.hit?Math.abs(Math.sin((s.t-sh.tEnd)*8))*6:0;c.font='bold 22px Atkinson Hyperlegible,sans-serif';const w=c.measureText(msg).width+28;c.beginPath();c.roundRect(W/2-w/2,H*.38-28-bounce,w,40,12);c.fillStyle=sh.hit?'#4be3a0':'#fffaf0';c.fill();ink(c,2.5);txt(c,msg,W/2,H*.38-1-bounce,INK,22,true,'center')}
   vignette(c,W,H,.3);realPanel(c,10,10,[['g = '+fmt(G,1).replace(',0','')+' m/s² ('+S.GN[s.pl]+')','#fff',13],['alcance previsto: '+fmt(s.v0*s.v0*Math.sin(2*a0)/G)+' m','#ffc94a',14],['acertos: '+s.hits+' de '+s.tries+' chutes','#4be3a0',13]])},
