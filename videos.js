@@ -156,6 +156,25 @@ window.RESOLUCOES={
 "n2-1": "videos/res/fases-n2-1.mp4?v=1192872",
 "n2-2": "videos/res/fases-n2-2.mp4?v=1358251"
 },
+"gases": {
+"ex-0": "videos/res/gases-ex-0.mp4?v=1829709",
+"ex-1": "videos/res/gases-ex-1.mp4?v=2015145",
+"ex-2": "videos/res/gases-ex-2.mp4?v=2080862",
+"l-0": "videos/res/gases-l-0.mp4?v=1915832",
+"l-1": "videos/res/gases-l-1.mp4?v=1692751",
+"l-2": "videos/res/gases-l-2.mp4?v=1418487",
+"l-3": "videos/res/gases-l-3.mp4?v=1801547",
+"l-4": "videos/res/gases-l-4.mp4?v=1640143",
+"l-5": "videos/res/gases-l-5.mp4?v=1304784",
+"l-6": "videos/res/gases-l-6.mp4?v=1614982",
+"l-7": "videos/res/gases-l-7.mp4?v=1944344",
+"n1-0": "videos/res/gases-n1-0.mp4?v=1010749",
+"n1-1": "videos/res/gases-n1-1.mp4?v=1170933",
+"n1-2": "videos/res/gases-n1-2.mp4?v=1173829",
+"n2-0": "videos/res/gases-n2-0.mp4?v=1668871",
+"n2-1": "videos/res/gases-n2-1.mp4?v=1756556",
+"n2-2": "videos/res/gases-n2-2.mp4?v=1550309"
+},
 "gravitacao": {
 "ex-0": "videos/res/gravitacao-ex-0.mp4?v=1696235",
 "ex-1": "videos/res/gravitacao-ex-1.mp4?v=1593591",
