@@ -126,6 +126,22 @@ window.RESOLUCOES={
 "n3-4": "videos/res/energia-n3-4.mp4?v=1603911",
 "n3-5": "videos/res/energia-n3-5.mp4?v=2970693"
 },
+"espelhosesfericos": {
+"ex-0": "videos/res/espelhosesfericos-ex-0.mp4?v=2278141",
+"ex-1": "videos/res/espelhosesfericos-ex-1.mp4?v=2363490",
+"ex-2": "videos/res/espelhosesfericos-ex-2.mp4?v=2154540",
+"l-0": "videos/res/espelhosesfericos-l-0.mp4?v=1308320",
+"l-1": "videos/res/espelhosesfericos-l-1.mp4?v=1159738",
+"l-2": "videos/res/espelhosesfericos-l-2.mp4?v=1874744",
+"l-3": "videos/res/espelhosesfericos-l-3.mp4?v=1768886",
+"l-4": "videos/res/espelhosesfericos-l-4.mp4?v=1047818",
+"n1-0": "videos/res/espelhosesfericos-n1-0.mp4?v=1056692",
+"n1-1": "videos/res/espelhosesfericos-n1-1.mp4?v=962372",
+"n1-2": "videos/res/espelhosesfericos-n1-2.mp4?v=927155",
+"n2-0": "videos/res/espelhosesfericos-n2-0.mp4?v=1897148",
+"n2-1": "videos/res/espelhosesfericos-n2-1.mp4?v=1898005",
+"n2-2": "videos/res/espelhosesfericos-n2-2.mp4?v=1194359"
+},
 "espelhosplanos": {
 "ex-0": "videos/res/espelhosplanos-ex-0.mp4?v=1271436",
 "ex-1": "videos/res/espelhosplanos-ex-1.mp4?v=1477522",
