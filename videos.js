@@ -255,6 +255,27 @@ window.RESOLUCOES={
 "n3-2": "videos/res/queda-n3-2.mp4?v=2218208",
 "n3-3": "videos/res/queda-n3-3.mp4?v=5590946"
 },
+"termometria": {
+"ex-0": "videos/res/termometria-ex-0.mp4?v=1839503",
+"ex-1": "videos/res/termometria-ex-1.mp4?v=2308205",
+"ex-2": "videos/res/termometria-ex-2.mp4?v=1908254",
+"l-0": "videos/res/termometria-l-0.mp4?v=1317280",
+"l-1": "videos/res/termometria-l-1.mp4?v=1415552",
+"l-2": "videos/res/termometria-l-2.mp4?v=1765597",
+"l-3": "videos/res/termometria-l-3.mp4?v=1471865",
+"l-4": "videos/res/termometria-l-4.mp4?v=1349271",
+"l-5": "videos/res/termometria-l-5.mp4?v=1643309",
+"l-6": "videos/res/termometria-l-6.mp4?v=1815658",
+"l-7": "videos/res/termometria-l-7.mp4?v=1293951",
+"l-8": "videos/res/termometria-l-8.mp4?v=1312510",
+"l-9": "videos/res/termometria-l-9.mp4?v=1811085",
+"n1-0": "videos/res/termometria-n1-0.mp4?v=1301745",
+"n1-1": "videos/res/termometria-n1-1.mp4?v=1372471",
+"n1-2": "videos/res/termometria-n1-2.mp4?v=1114850",
+"n2-0": "videos/res/termometria-n2-0.mp4?v=1962389",
+"n2-1": "videos/res/termometria-n2-1.mp4?v=1817703",
+"n2-2": "videos/res/termometria-n2-2.mp4?v=1637412"
+},
 "vetores": {
 "ex-0": "videos/res/vetores-ex-0.mp4?v=2562755",
 "ex-1": "videos/res/vetores-ex-1.mp4?v=1539643",
