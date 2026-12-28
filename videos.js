@@ -38,6 +38,23 @@ window.RESOLUCOES={
 "n3-1": "videos/res/atrito-n3-1.mp4?v=1872106",
 "n3-2": "videos/res/atrito-n3-2.mp4?v=3542199"
 },
+"calorimetria": {
+"ex-0": "videos/res/calorimetria-ex-0.mp4?v=1815608",
+"ex-1": "videos/res/calorimetria-ex-1.mp4?v=2040680",
+"ex-2": "videos/res/calorimetria-ex-2.mp4?v=1757909",
+"l-0": "videos/res/calorimetria-l-0.mp4?v=1894699",
+"l-1": "videos/res/calorimetria-l-1.mp4?v=2013960",
+"l-2": "videos/res/calorimetria-l-2.mp4?v=1979548",
+"l-3": "videos/res/calorimetria-l-3.mp4?v=1468926",
+"l-4": "videos/res/calorimetria-l-4.mp4?v=1810006",
+"l-5": "videos/res/calorimetria-l-5.mp4?v=1509935",
+"n1-0": "videos/res/calorimetria-n1-0.mp4?v=1519255",
+"n1-1": "videos/res/calorimetria-n1-1.mp4?v=1537289",
+"n1-2": "videos/res/calorimetria-n1-2.mp4?v=1089513",
+"n2-0": "videos/res/calorimetria-n2-0.mp4?v=1873171",
+"n2-1": "videos/res/calorimetria-n2-1.mp4?v=1804079",
+"n2-2": "videos/res/calorimetria-n2-2.mp4?v=1596846"
+},
 "circular": {
 "ex-0": "videos/res/circular-ex-0.mp4?v=2592545",
 "ex-1": "videos/res/circular-ex-1.mp4?v=2310081",
