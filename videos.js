@@ -74,6 +74,24 @@ window.RESOLUCOES={
 "n3-0": "videos/res/conceitos-n3-0.mp4?v=1984725",
 "n3-1": "videos/res/conceitos-n3-1.mp4?v=3280620"
 },
+"dilatacao": {
+"ex-0": "videos/res/dilatacao-ex-0.mp4?v=2408672",
+"ex-1": "videos/res/dilatacao-ex-1.mp4?v=1861404",
+"ex-2": "videos/res/dilatacao-ex-2.mp4?v=2277664",
+"l-0": "videos/res/dilatacao-l-0.mp4?v=1811971",
+"l-1": "videos/res/dilatacao-l-1.mp4?v=1386952",
+"l-2": "videos/res/dilatacao-l-2.mp4?v=1482794",
+"l-3": "videos/res/dilatacao-l-3.mp4?v=2264539",
+"l-4": "videos/res/dilatacao-l-4.mp4?v=1131800",
+"l-5": "videos/res/dilatacao-l-5.mp4?v=1408137",
+"l-6": "videos/res/dilatacao-l-6.mp4?v=1272271",
+"n1-0": "videos/res/dilatacao-n1-0.mp4?v=1205172",
+"n1-1": "videos/res/dilatacao-n1-1.mp4?v=1713263",
+"n1-2": "videos/res/dilatacao-n1-2.mp4?v=1316738",
+"n2-0": "videos/res/dilatacao-n2-0.mp4?v=2268260",
+"n2-1": "videos/res/dilatacao-n2-1.mp4?v=1206015",
+"n2-2": "videos/res/dilatacao-n2-2.mp4?v=1223776"
+},
 "energia": {
 "ex-0": "videos/res/energia-ex-0.mp4?v=1995898",
 "ex-1": "videos/res/energia-ex-1.mp4?v=1625336",
