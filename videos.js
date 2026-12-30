@@ -393,6 +393,24 @@ window.RESOLUCOES={
 "n3-3": "videos/res/impulso-n3-3.mp4?v=2731853",
 "n3-4": "videos/res/impulso-n3-4.mp4?v=2076110"
 },
+"kirchhoff": {
+"ex-0": "videos/res/kirchhoff-ex-0.mp4?v=1431789",
+"ex-1": "videos/res/kirchhoff-ex-1.mp4?v=1730260",
+"ex-2": "videos/res/kirchhoff-ex-2.mp4?v=2108181",
+"l-0": "videos/res/kirchhoff-l-0.mp4?v=1437310",
+"l-1": "videos/res/kirchhoff-l-1.mp4?v=1059640",
+"l-2": "videos/res/kirchhoff-l-2.mp4?v=1110186",
+"l-3": "videos/res/kirchhoff-l-3.mp4?v=1006601",
+"l-4": "videos/res/kirchhoff-l-4.mp4?v=1289365",
+"l-5": "videos/res/kirchhoff-l-5.mp4?v=1175646",
+"l-6": "videos/res/kirchhoff-l-6.mp4?v=1541273",
+"n1-0": "videos/res/kirchhoff-n1-0.mp4?v=864179",
+"n1-1": "videos/res/kirchhoff-n1-1.mp4?v=948946",
+"n1-2": "videos/res/kirchhoff-n1-2.mp4?v=990586",
+"n2-0": "videos/res/kirchhoff-n2-0.mp4?v=1507974",
+"n2-1": "videos/res/kirchhoff-n2-1.mp4?v=1239678",
+"n2-2": "videos/res/kirchhoff-n2-2.mp4?v=1354856"
+},
 "lancamentos": {
 "ex-0": "videos/res/lancamentos-ex-0.mp4?v=3475778",
 "ex-1": "videos/res/lancamentos-ex-1.mp4?v=2765837",
