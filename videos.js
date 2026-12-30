@@ -542,6 +542,28 @@ window.RESOLUCOES={
 "n2-1": "videos/res/optica-n2-1.mp4?v=1159188",
 "n2-2": "videos/res/optica-n2-2.mp4?v=1681622"
 },
+"potencia": {
+"ex-0": "videos/res/potencia-ex-0.mp4?v=1599866",
+"ex-1": "videos/res/potencia-ex-1.mp4?v=1954256",
+"ex-2": "videos/res/potencia-ex-2.mp4?v=2022647",
+"l-0": "videos/res/potencia-l-0.mp4?v=1539039",
+"l-1": "videos/res/potencia-l-1.mp4?v=1353643",
+"l-10": "videos/res/potencia-l-10.mp4?v=1716113",
+"l-2": "videos/res/potencia-l-2.mp4?v=1419066",
+"l-3": "videos/res/potencia-l-3.mp4?v=1503498",
+"l-4": "videos/res/potencia-l-4.mp4?v=1341938",
+"l-5": "videos/res/potencia-l-5.mp4?v=1635237",
+"l-6": "videos/res/potencia-l-6.mp4?v=1446271",
+"l-7": "videos/res/potencia-l-7.mp4?v=1482342",
+"l-8": "videos/res/potencia-l-8.mp4?v=1473006",
+"l-9": "videos/res/potencia-l-9.mp4?v=1426686",
+"n1-0": "videos/res/potencia-n1-0.mp4?v=863712",
+"n1-1": "videos/res/potencia-n1-1.mp4?v=992379",
+"n1-2": "videos/res/potencia-n1-2.mp4?v=1005142",
+"n2-0": "videos/res/potencia-n2-0.mp4?v=1574360",
+"n2-1": "videos/res/potencia-n2-1.mp4?v=1623507",
+"n2-2": "videos/res/potencia-n2-2.mp4?v=1412288"
+},
 "potencial": {
 "ex-0": "videos/res/potencial-ex-0.mp4?v=2647254",
 "ex-1": "videos/res/potencial-ex-1.mp4?v=2138033",
