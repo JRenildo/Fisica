@@ -325,6 +325,24 @@ window.RESOLUCOES={
 "n2-1": "videos/res/gases-n2-1.mp4?v=1756556",
 "n2-2": "videos/res/gases-n2-2.mp4?v=1550309"
 },
+"geradores": {
+"ex-0": "videos/res/geradores-ex-0.mp4?v=3061823",
+"ex-1": "videos/res/geradores-ex-1.mp4?v=1966459",
+"ex-2": "videos/res/geradores-ex-2.mp4?v=2160864",
+"l-0": "videos/res/geradores-l-0.mp4?v=1508438",
+"l-1": "videos/res/geradores-l-1.mp4?v=1595011",
+"l-2": "videos/res/geradores-l-2.mp4?v=1185205",
+"l-3": "videos/res/geradores-l-3.mp4?v=1164171",
+"l-4": "videos/res/geradores-l-4.mp4?v=1557213",
+"l-5": "videos/res/geradores-l-5.mp4?v=1374219",
+"l-6": "videos/res/geradores-l-6.mp4?v=2053680",
+"n1-0": "videos/res/geradores-n1-0.mp4?v=908908",
+"n1-1": "videos/res/geradores-n1-1.mp4?v=1061863",
+"n1-2": "videos/res/geradores-n1-2.mp4?v=993061",
+"n2-0": "videos/res/geradores-n2-0.mp4?v=1850946",
+"n2-1": "videos/res/geradores-n2-1.mp4?v=1374230",
+"n2-2": "videos/res/geradores-n2-2.mp4?v=1900725"
+},
 "gravitacao": {
 "ex-0": "videos/res/gravitacao-ex-0.mp4?v=1696235",
 "ex-1": "videos/res/gravitacao-ex-1.mp4?v=1593591",
