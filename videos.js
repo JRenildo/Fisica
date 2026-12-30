@@ -446,6 +446,24 @@ window.RESOLUCOES={
 "n2-1": "videos/res/lentes-n2-1.mp4?v=2133868",
 "n2-2": "videos/res/lentes-n2-2.mp4?v=1659118"
 },
+"magnetismo": {
+"ex-0": "videos/res/magnetismo-ex-0.mp4?v=2007792",
+"ex-1": "videos/res/magnetismo-ex-1.mp4?v=1955768",
+"ex-2": "videos/res/magnetismo-ex-2.mp4?v=1031336",
+"l-0": "videos/res/magnetismo-l-0.mp4?v=947101",
+"l-1": "videos/res/magnetismo-l-1.mp4?v=969363",
+"l-2": "videos/res/magnetismo-l-2.mp4?v=1405671",
+"l-3": "videos/res/magnetismo-l-3.mp4?v=1283513",
+"l-4": "videos/res/magnetismo-l-4.mp4?v=867272",
+"l-5": "videos/res/magnetismo-l-5.mp4?v=1023298",
+"l-6": "videos/res/magnetismo-l-6.mp4?v=1405615",
+"n1-0": "videos/res/magnetismo-n1-0.mp4?v=812529",
+"n1-1": "videos/res/magnetismo-n1-1.mp4?v=839613",
+"n1-2": "videos/res/magnetismo-n1-2.mp4?v=1023793",
+"n2-0": "videos/res/magnetismo-n2-0.mp4?v=1157251",
+"n2-1": "videos/res/magnetismo-n2-1.mp4?v=2023506",
+"n2-2": "videos/res/magnetismo-n2-2.mp4?v=1074767"
+},
 "maquinas": {
 "ex-0": "videos/res/maquinas-ex-0.mp4?v=2170684",
 "ex-1": "videos/res/maquinas-ex-1.mp4?v=1603875",
