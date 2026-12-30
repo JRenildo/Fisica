@@ -411,6 +411,25 @@ window.RESOLUCOES={
 "n3-3": "videos/res/impulso-n3-3.mp4?v=2731853",
 "n3-4": "videos/res/impulso-n3-4.mp4?v=2076110"
 },
+"inducao": {
+"ex-0": "videos/res/inducao-ex-0.mp4?v=1599086",
+"ex-1": "videos/res/inducao-ex-1.mp4?v=2339038",
+"ex-2": "videos/res/inducao-ex-2.mp4?v=1739232",
+"l-0": "videos/res/inducao-l-0.mp4?v=1001879",
+"l-1": "videos/res/inducao-l-1.mp4?v=1093895",
+"l-2": "videos/res/inducao-l-2.mp4?v=1450040",
+"l-3": "videos/res/inducao-l-3.mp4?v=1589347",
+"l-4": "videos/res/inducao-l-4.mp4?v=1042105",
+"l-5": "videos/res/inducao-l-5.mp4?v=1175409",
+"l-6": "videos/res/inducao-l-6.mp4?v=1897459",
+"l-7": "videos/res/inducao-l-7.mp4?v=1120315",
+"n1-0": "videos/res/inducao-n1-0.mp4?v=977419",
+"n1-1": "videos/res/inducao-n1-1.mp4?v=845644",
+"n1-2": "videos/res/inducao-n1-2.mp4?v=877151",
+"n2-0": "videos/res/inducao-n2-0.mp4?v=2615230",
+"n2-1": "videos/res/inducao-n2-1.mp4?v=1295600",
+"n2-2": "videos/res/inducao-n2-2.mp4?v=1705533"
+},
 "kirchhoff": {
 "ex-0": "videos/res/kirchhoff-ex-0.mp4?v=1431789",
 "ex-1": "videos/res/kirchhoff-ex-1.mp4?v=1730260",
