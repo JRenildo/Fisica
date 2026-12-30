@@ -651,6 +651,25 @@ window.RESOLUCOES={
 "n2-1": "videos/res/refracao-n2-1.mp4?v=1415803",
 "n2-2": "videos/res/refracao-n2-2.mp4?v=1587500"
 },
+"resistores": {
+"ex-0": "videos/res/resistores-ex-0.mp4?v=2434073",
+"ex-1": "videos/res/resistores-ex-1.mp4?v=2199134",
+"ex-2": "videos/res/resistores-ex-2.mp4?v=1779446",
+"l-0": "videos/res/resistores-l-0.mp4?v=1489632",
+"l-1": "videos/res/resistores-l-1.mp4?v=2030520",
+"l-2": "videos/res/resistores-l-2.mp4?v=1177163",
+"l-3": "videos/res/resistores-l-3.mp4?v=1621500",
+"l-4": "videos/res/resistores-l-4.mp4?v=1702963",
+"l-5": "videos/res/resistores-l-5.mp4?v=1090726",
+"l-6": "videos/res/resistores-l-6.mp4?v=1888869",
+"l-7": "videos/res/resistores-l-7.mp4?v=2006577",
+"n1-0": "videos/res/resistores-n1-0.mp4?v=1021208",
+"n1-1": "videos/res/resistores-n1-1.mp4?v=1030912",
+"n1-2": "videos/res/resistores-n1-2.mp4?v=1354501",
+"n2-0": "videos/res/resistores-n2-0.mp4?v=2416803",
+"n2-1": "videos/res/resistores-n2-1.mp4?v=2115584",
+"n2-2": "videos/res/resistores-n2-2.mp4?v=1105487"
+},
 "termometria": {
 "ex-0": "videos/res/termometria-ex-0.mp4?v=1839503",
 "ex-1": "videos/res/termometria-ex-1.mp4?v=2308205",
