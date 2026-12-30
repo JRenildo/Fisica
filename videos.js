@@ -306,6 +306,24 @@ window.RESOLUCOES={
 "n2-1": "videos/res/fenomenos-n2-1.mp4?v=1410416",
 "n2-2": "videos/res/fenomenos-n2-2.mp4?v=1366518"
 },
+"forcamag": {
+"ex-0": "videos/res/forcamag-ex-0.mp4?v=1938774",
+"ex-1": "videos/res/forcamag-ex-1.mp4?v=2250771",
+"ex-2": "videos/res/forcamag-ex-2.mp4?v=1587572",
+"l-0": "videos/res/forcamag-l-0.mp4?v=959931",
+"l-1": "videos/res/forcamag-l-1.mp4?v=1055364",
+"l-2": "videos/res/forcamag-l-2.mp4?v=937744",
+"l-3": "videos/res/forcamag-l-3.mp4?v=955786",
+"l-4": "videos/res/forcamag-l-4.mp4?v=1396733",
+"l-5": "videos/res/forcamag-l-5.mp4?v=1247210",
+"l-6": "videos/res/forcamag-l-6.mp4?v=1885300",
+"n1-0": "videos/res/forcamag-n1-0.mp4?v=1033006",
+"n1-1": "videos/res/forcamag-n1-1.mp4?v=932971",
+"n1-2": "videos/res/forcamag-n1-2.mp4?v=1053500",
+"n2-0": "videos/res/forcamag-n2-0.mp4?v=1288028",
+"n2-1": "videos/res/forcamag-n2-1.mp4?v=1569714",
+"n2-2": "videos/res/forcamag-n2-2.mp4?v=1764030"
+},
 "gases": {
 "ex-0": "videos/res/gases-ex-0.mp4?v=1829709",
 "ex-1": "videos/res/gases-ex-1.mp4?v=2015145",
