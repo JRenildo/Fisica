@@ -133,6 +133,24 @@ window.RESOLUCOES={
 "n3-0": "videos/res/conceitos-n3-0.mp4?v=1984725",
 "n3-1": "videos/res/conceitos-n3-1.mp4?v=3280620"
 },
+"coulomb": {
+"ex-0": "videos/res/coulomb-ex-0.mp4?v=2321145",
+"ex-1": "videos/res/coulomb-ex-1.mp4?v=1344272",
+"ex-2": "videos/res/coulomb-ex-2.mp4?v=2170182",
+"l-0": "videos/res/coulomb-l-0.mp4?v=1616706",
+"l-1": "videos/res/coulomb-l-1.mp4?v=1561341",
+"l-2": "videos/res/coulomb-l-2.mp4?v=1839593",
+"l-3": "videos/res/coulomb-l-3.mp4?v=1269635",
+"l-4": "videos/res/coulomb-l-4.mp4?v=2624198",
+"l-5": "videos/res/coulomb-l-5.mp4?v=1674689",
+"l-6": "videos/res/coulomb-l-6.mp4?v=2125147",
+"n1-0": "videos/res/coulomb-n1-0.mp4?v=1093797",
+"n1-1": "videos/res/coulomb-n1-1.mp4?v=828428",
+"n1-2": "videos/res/coulomb-n1-2.mp4?v=945432",
+"n2-0": "videos/res/coulomb-n2-0.mp4?v=2039869",
+"n2-1": "videos/res/coulomb-n2-1.mp4?v=1403961",
+"n2-2": "videos/res/coulomb-n2-2.mp4?v=1790060"
+},
 "dilatacao": {
 "ex-0": "videos/res/dilatacao-ex-0.mp4?v=2408672",
 "ex-1": "videos/res/dilatacao-ex-1.mp4?v=1861404",
