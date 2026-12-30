@@ -72,6 +72,24 @@ window.RESOLUCOES={
 "n2-1": "videos/res/calorimetria-n2-1.mp4?v=1804079",
 "n2-2": "videos/res/calorimetria-n2-2.mp4?v=1596846"
 },
+"campo": {
+"ex-0": "videos/res/campo-ex-0.mp4?v=2059720",
+"ex-1": "videos/res/campo-ex-1.mp4?v=1637694",
+"ex-2": "videos/res/campo-ex-2.mp4?v=1767074",
+"l-0": "videos/res/campo-l-0.mp4?v=1712765",
+"l-1": "videos/res/campo-l-1.mp4?v=1876253",
+"l-2": "videos/res/campo-l-2.mp4?v=1609758",
+"l-3": "videos/res/campo-l-3.mp4?v=1545859",
+"l-4": "videos/res/campo-l-4.mp4?v=1422330",
+"l-5": "videos/res/campo-l-5.mp4?v=1221801",
+"l-6": "videos/res/campo-l-6.mp4?v=1717468",
+"n1-0": "videos/res/campo-n1-0.mp4?v=940137",
+"n1-1": "videos/res/campo-n1-1.mp4?v=850677",
+"n1-2": "videos/res/campo-n1-2.mp4?v=920902",
+"n2-0": "videos/res/campo-n2-0.mp4?v=1691093",
+"n2-1": "videos/res/campo-n2-1.mp4?v=2436586",
+"n2-2": "videos/res/campo-n2-2.mp4?v=2016079"
+},
 "carga": {
 "ex-0": "videos/res/carga-ex-0.mp4?v=2439233",
 "ex-1": "videos/res/carga-ex-1.mp4?v=2004423",
