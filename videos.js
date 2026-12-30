@@ -519,6 +519,25 @@ window.RESOLUCOES={
 "n2-1": "videos/res/optica-n2-1.mp4?v=1159188",
 "n2-2": "videos/res/optica-n2-2.mp4?v=1681622"
 },
+"potencial": {
+"ex-0": "videos/res/potencial-ex-0.mp4?v=2647254",
+"ex-1": "videos/res/potencial-ex-1.mp4?v=2138033",
+"ex-2": "videos/res/potencial-ex-2.mp4?v=2210240",
+"l-0": "videos/res/potencial-l-0.mp4?v=1504718",
+"l-1": "videos/res/potencial-l-1.mp4?v=3326560",
+"l-2": "videos/res/potencial-l-2.mp4?v=1315071",
+"l-3": "videos/res/potencial-l-3.mp4?v=1537042",
+"l-4": "videos/res/potencial-l-4.mp4?v=1250893",
+"l-5": "videos/res/potencial-l-5.mp4?v=1472433",
+"l-6": "videos/res/potencial-l-6.mp4?v=1232983",
+"n1-0": "videos/res/potencial-n1-0.mp4?v=846736",
+"n1-1": "videos/res/potencial-n1-1.mp4?v=933012",
+"n1-2": "videos/res/potencial-n1-2.mp4?v=1346626",
+"n2-0": "videos/res/potencial-n2-0.mp4?v=1366300",
+"n2-1": "videos/res/potencial-n2-1.mp4?v=1406285",
+"n2-2": "videos/res/potencial-n2-2.mp4?v=1406913",
+"n3-0": "videos/res/potencial-n3-0.mp4?v=2352169"
+},
 "primeiralei": {
 "ex-0": "videos/res/primeiralei-ex-0.mp4?v=2103819",
 "ex-1": "videos/res/primeiralei-ex-1.mp4?v=2459984",
